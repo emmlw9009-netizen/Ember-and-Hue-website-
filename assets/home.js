@@ -135,7 +135,7 @@
       raf = 0;
       var f = Math.min(3, (now - last) / 16.67); last = now;
       if (state === 'scattered' && !drag && now - lastTouch > REJOIN) reassemble(now);
-      var half = size / 2, rad = size * 0.24, R = pitch * 2.4;
+      var half = size / 2, rad = size * 0.24, R = pitch * 3;
       var anyFree = false;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -159,11 +159,19 @@
           // position is set by the pointer
         } else if (!p.free){
           var bob = 0;
-          if (state === 'assembled' && !reduceMotion && !(drag && drag.p === p)) bob = Math.sin(now / 520 + p.m[1] * 0.9) * pitch * 0.09;
-          p.vx += (h[0] - p.x) * 0.05 * f; p.vy += (h[1] + bob - p.y) * 0.05 * f;
+          var lean = 0;
+          if (state === 'assembled' && !reduceMotion && !(drag && drag.p === p)){
+            bob = Math.sin(now / 480 - p.m[1] * 0.85 + p.m[0] * 0.35) * pitch * 0.28;
+            if (pointer.in && pointer.fine){
+              var reach = (7 - p.m[1]) / 7;
+              lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 0.9 * reach;
+              bob += Math.max(-1, Math.min(1, (pointer.y - cy) / (pitch * 8))) * pitch * 0.35 * reach;
+            }
+          }
+          p.vx += (h[0] + lean - p.x) * 0.05 * f; p.vy += (h[1] + bob - p.y) * 0.05 * f;
           if (pointer.in && pointer.fine && !drag && !reduceMotion){
             var dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
-            if (d < R && d > 0.01){ var k = (1 - d / R) * 1.5 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
+            if (d < R && d > 0.01){ var k = (1 - d / R) * 3.2 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
           }
           var dmp = Math.pow(0.8, f); p.vx *= dmp; p.vy *= dmp;
           p.va += -p.a * 0.08 * f; p.va *= Math.pow(0.78, f);
@@ -195,7 +203,10 @@
         ctx.shadowBlur = size * (0.25 + flare * 0.55 + Math.min(0.6, speed / 30));
         ctx.fillStyle = rgb(col, alpha);
         var breathe = (state === 'assembled' && !reduceMotion && !p.free) ? 1 + 0.045 * Math.sin(now / 700 - p.m[1] * 0.5) : 1;
-        var s = (drag && drag.p === p) ? size * 1.12 : size * breathe;
+        var near = 0;
+        if (pointer.in && pointer.fine && !p.free){ var dd = Math.hypot(p.x - pointer.x, p.y - pointer.y); if (dd < R) near = 1 - dd / R; }
+        if (near){ ctx.fillStyle = rgb([p.rgb[0] + (255 - p.rgb[0]) * near * 0.25, p.rgb[1] + (255 - p.rgb[1]) * near * 0.25, p.rgb[2] + (255 - p.rgb[2]) * near * 0.25], alpha); ctx.shadowBlur += near * size * 0.9; }
+        var s = (drag && drag.p === p) ? size * 1.12 : size * breathe * (1 + near * 0.16);
         ctx.shadowBlur += (breathe - 1) * size * 6;
         rrect(-s / 2, -s / 2, s, s * 0.24); ctx.fill();
         ctx.restore();
