@@ -76,14 +76,25 @@ p{margin:0;text-wrap:pretty}
 .nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{padding:72px 0 112px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+.hero{position:relative;isolation:isolate;padding:72px 0 104px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,#2A2933 1.1px,transparent 1.5px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 72% 50%,#000 20%,transparent 75%)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.hero-copy{user-select:text;-webkit-user-select:text}
 .hero h1{font-size:clamp(46px,6.6vw,92px);letter-spacing:-0.048em;line-height:.96;max-width:11ch}
 .hero-sub{margin-top:28px;font-size:20px;line-height:1.5;color:var(--mute);max-width:36ch}
 .hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
 .hero-note{margin-top:18px;font-size:15px;color:var(--mute)}
-.pixels{position:relative;width:100%;max-width:460px;aspect-ratio:1;justify-self:end;touch-action:pan-y;cursor:crosshair}
-.pixels canvas{width:100%;height:100%}
+.hero-play{display:flex;flex-direction:column;align-items:center;gap:22px}
+.mark-slot{width:100%;max-width:440px;aspect-ratio:1;touch-action:none}
+.play-bar{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.play-hint{font-size:14px;color:var(--mute)}
+.play-hint b{font-weight:500;color:var(--soft)}
+.play-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,241,236,.16);background:rgba(20,19,24,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--soft);font:500 14px/1 var(--sans);cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.chip:hover{border-color:rgba(243,241,236,.34);color:var(--ash)}
+.chip .dots{display:flex;gap:3px}
+.chip .dots i{width:8px;height:8px;border-radius:2px;transition:background-color .4s}
 
 /* sections */
 .section{padding:128px 0}
@@ -243,7 +254,9 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
 /* responsive */
 @media (max-width:980px){
   .hero .wrap,.try .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
-  .pixels{justify-self:center;max-width:440px}
+  .mark-slot{max-width:340px}
+  .hero-play{order:-1}
+  .hero::before{-webkit-mask-image:radial-gradient(ellipse 90% 50% at 50% 75%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 90% 50% at 50% 75%,#000 20%,transparent 75%)}
   .plans{grid-template-columns:minmax(0,1fr);max-width:540px}
   .steps{grid-template-columns:minmax(0,1fr);gap:56px}
 }
@@ -260,7 +273,12 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
   .site-head .wrap{height:60px}
   .wordmark{font-size:18px}
   .nav{gap:16px}
-  .hero{padding:40px 0 80px}
+  .hero{padding:16px 0 72px}
+  .hero .wrap{gap:28px}
+  .mark-slot{max-width:250px}
+  .hero-play{gap:14px}
+  .play-hint{font-size:13px}
+  .chip{min-height:40px;padding:0 14px;font-size:13px}
   .hero-sub{font-size:18px}
   .hero-actions .btn{flex:1 1 100%}
   .section{padding:88px 0}
@@ -338,9 +356,10 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <h1 id="hero-title">Your customers are searching. Be&nbsp;there.</h1>
         <p class="hero-sub">Ember &amp; Hue designs and builds fast, good-looking websites for local businesses, so a search turns into a visit, a call or a booking.</p>
         <div class="hero-actions">
@@ -349,8 +368,15 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
         </div>
         <p class="hero-note">The demo is free. You don't pay anything until you've seen a version you like.</p>
       </div>
-      <div class="pixels" id="pixels" role="img" aria-label="The Ember &amp; Hue logo, a pixel flame that is warm orange on the left and violet on the right">
-        <canvas aria-hidden="true"></canvas>
+      <div class="hero-play">
+        <div class="mark-slot" id="mark-slot" role="img" aria-label="The Ember &amp; Hue logo, a flame made of 30 colored pixels. Drag the pixels or click to break it apart and change its colors."></div>
+        <div class="play-bar">
+          <p class="play-hint">Drag the pieces, click to recolor. Now: <b id="pal-name">Ember &amp; Hue</b></p>
+          <div class="play-btns">
+            <button type="button" class="chip" id="play-break">Break it apart</button>
+            <button type="button" class="chip" id="play-color"><span class="dots" id="pal-dots" aria-hidden="true"><i></i><i></i><i></i></span>Change colors</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -578,19 +604,120 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
     el.appendChild(markSVG({c0: +p[0], c1: +p[1]}));
   });
 
-  /* Hero: the logo assembled from a live pixel grid */
+  /* Hero: the logo as 30 physical pieces you can break, throw and recolor */
   (function(){
-    var wrap = document.getElementById('pixels');
-    var cv = wrap.querySelector('canvas');
+    var hero = document.getElementById('hero');
+    var cv = document.getElementById('hero-canvas');
+    var slot = document.getElementById('mark-slot');
     var ctx = cv.getContext('2d');
     if (!ctx) return;
-    var N = 15, OFF = 4, SEAM = OFF + 3;
-    var heat = new Float32Array(N * N);
-    var markAt = {};
-    MARK.forEach(function(m){ markAt[(m[1] + OFF) * N + (m[0] + OFF)] = m; });
-    var W = 0, pitch = 0, size = 0, rad = 0, dpr = 1;
-    var t0 = null, raf = 0, APPEAR = 1500;
-    var BASE = '#1D1C23';
+    var breakBtn = document.getElementById('play-break');
+    var colorBtn = document.getElementById('play-color');
+    var palName = document.getElementById('pal-name');
+    var palDots = document.getElementById('pal-dots').children;
+
+    var PALETTES = [
+      {name:'Ember & Hue'},
+      {name:'Wildfire', warm:['#FFE29A','#B3261E'], seam:['#FFF4CC','#E85D04'], cool:['#FFC078','#C2410C']},
+      {name:'Neon', warm:['#FFB3F0','#C2189B'], seam:['#FFFFFF','#7B2CBF'], cool:['#9BF6FF','#0077B6']},
+      {name:'Lagoon', warm:['#B9FBC0','#2D6A4F'], seam:['#E9FFF9','#40916C'], cool:['#A0E7E5','#1F6F8B']},
+      {name:'Sunrise', warm:['#FFE5EC','#E63973'], seam:['#FFFFFF','#FF8FAB'], cool:['#FFF3B0','#E09F3E']},
+      {name:'Midnight', warm:['#E0E1FF','#4C1DB8'], seam:['#F8F9FA','#4361EE'], cool:['#BDE0FE','#2952C9']},
+      {name:'Ash', warm:['#F3F1EC','#6E6A78'], seam:['#FFFFFF','#A9A5B3'], cool:['#D7D4DE','#5E5B66']}
+    ];
+    function hex(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+    function mixHex(a, b, t){ var x = hex(a), y = hex(b); return [x[0]+(y[0]-x[0])*t, x[1]+(y[1]-x[1])*t, x[2]+(y[2]-x[2])*t]; }
+    function colorFor(pi, m){
+      var P = PALETTES[pi];
+      if (!P.warm) return hex(m[2]);
+      var g = m[0] < 3 ? P.warm : (m[0] > 3 ? P.cool : P.seam);
+      return mixHex(g[0], g[1], m[1] / 6);
+    }
+    function rgb(c, a){ return 'rgba(' + (c[0]|0) + ',' + (c[1]|0) + ',' + (c[2]|0) + ',' + a + ')'; }
+
+    var pal = 0, state = 'assembled', lastTouch = 0, REJOIN = 5200;
+    var W = 0, H = 0, dpr = 1, pitch = 40, size = 34, cx = 0, cy = 0;
+    var pointer = {x:-9999, y:-9999, in:false, fine:window.matchMedia('(pointer:fine)').matches};
+    var drag = null, down = null;
+    var start = performance.now();
+    var pieces = MARK.map(function(m, i){
+      var c = colorFor(0, m);
+      return {m:m, x:0, y:0, vx:0, vy:0, a:0, va:0, free:false, rejoinAt:0,
+              rgb:c.slice(), to:c.slice(), colorAt:0, born: reduceMotion ? 0 : start + (6 - m[1]) * 70 + Math.random() * 160, placed:false};
+    });
+
+    function home(p){ return [cx + (p.m[0] - 3) * pitch, cy + (p.m[1] - 3) * pitch]; }
+
+    function layout(){
+      var hr = hero.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+      if (!hr.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hr.width; H = hr.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      pitch = sr.width / 8.2; size = pitch * 0.86;
+      cx = sr.left - hr.left + sr.width / 2; cy = sr.top - hr.top + sr.height / 2;
+      pieces.forEach(function(p){
+        if (!p.placed){
+          var h = home(p);
+          if (reduceMotion){ p.x = h[0]; p.y = h[1]; }
+          else {
+            var ang = Math.random() * Math.PI * 2, r = Math.max(W, H) * (0.45 + Math.random() * 0.35);
+            p.x = h[0] + Math.cos(ang) * r; p.y = h[1] + Math.sin(ang) * r;
+            p.a = (Math.random() - 0.5) * 3;
+          }
+          p.placed = true;
+        }
+      });
+      wake();
+    }
+
+    function setPalette(next, ox, oy, now){
+      pal = next;
+      var P = PALETTES[pal];
+      palName.textContent = P.name;
+      pieces.forEach(function(p){
+        p.to = colorFor(pal, p.m);
+        p.colorAt = now + Math.hypot(p.x - ox, p.y - oy) * 0.9;
+      });
+      var sample = [MARK[12], MARK[14], MARK[16]];
+      for (var k = 0; k < 3; k++) palDots[k].style.background = rgb(colorFor(pal, sample[k]), 1);
+    }
+
+    function burst(ox, oy, now, strength){
+      state = 'scattered'; lastTouch = now;
+      breakBtn.textContent = 'Put it back together';
+      var sc = pitch / 40;
+      pieces.forEach(function(p){
+        if (p === (drag && drag.p)) return;
+        var dx = p.x - ox, dy = p.y - oy, d = Math.hypot(dx, dy) || 1;
+        var sp = (9 + Math.random() * 12) * sc * strength;
+        p.vx += dx / d * sp + (Math.random() - 0.5) * 6 * sc;
+        p.vy += dy / d * sp + (Math.random() - 0.5) * 6 * sc - 3 * sc;
+        p.va += (Math.random() - 0.5) * 0.6;
+        p.free = true; p.rejoinAt = 0;
+      });
+      wake();
+    }
+    function shock(ox, oy, now){
+      lastTouch = now;
+      var R = pitch * 7, sc = pitch / 40;
+      pieces.forEach(function(p){
+        var dx = p.x - ox, dy = p.y - oy, d = Math.hypot(dx, dy) || 1;
+        if (d < R){ var k = (1 - d / R) * 16 * sc; p.vx += dx / d * k; p.vy += dy / d * k; p.va += (Math.random() - 0.5) * 0.4; }
+      });
+      wake();
+    }
+    function reassemble(now){
+      state = 'assembled';
+      breakBtn.textContent = 'Break it apart';
+      pieces.slice().sort(function(a, b){ return b.m[1] - a.m[1]; }).forEach(function(p, i){ p.rejoinAt = now + i * 28; });
+      wake();
+    }
+    function remix(ox, oy){
+      var now = performance.now();
+      setPalette((pal + 1) % PALETTES.length, ox, oy, now);
+      if (state === 'assembled') burst(ox, oy, now, 1); else shock(ox, oy, now);
+    }
 
     function rrect(x, y, s, r){
       ctx.beginPath();
@@ -600,73 +727,159 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
       ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
       ctx.closePath();
     }
-    function ease(p){ return 1 - Math.pow(1 - p, 3); }
 
-    function draw(now){
-      if (t0 === null) t0 = now;
-      var t = reduceMotion ? 1e9 : now - t0;
-      var active = t < APPEAR + 600;
+    var raf = 0, last = 0, visible = true;
+    function wake(){ if (!raf && visible){ last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+    function frame(now){
+      raf = 0;
+      var f = Math.min(3, (now - last) / 16.67); last = now;
+      if (state === 'scattered' && !drag && now - lastTouch > REJOIN) reassemble(now);
+      var half = size / 2, rad = size * 0.24, R = pitch * 2.4;
+      var anyFree = false;
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, W);
-      for (var row = 0; row < N; row++){
-        for (var col = 0; col < N; col++){
-          var i = row * N + col;
-          var x = col * pitch + (pitch - size) / 2, y = row * pitch + (pitch - size) / 2;
-          var m = markAt[i];
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = BASE;
-          rrect(x, y, size, rad); ctx.fill();
-          var h = heat[i];
-          if (h > 0.01){
-            ctx.globalAlpha = Math.min(1, h) * 0.9;
-            ctx.fillStyle = col < SEAM ? '#E8743B' : (col > SEAM ? '#8B7CF6' : '#F6B042');
-            ctx.fill();
-            heat[i] = h * 0.93;
-            active = true;
-          } else { heat[i] = 0; }
-          if (m){
-            var delay = (6 - m[1]) * 120 + Math.abs(m[0] - 3) * 40;
-            var p = Math.max(0, Math.min(1, (t - delay) / 520));
-            if (p > 0){
-              var e = ease(p), s = size * (0.6 + 0.4 * e);
-              var lift = (1 - e) * pitch * 0.6;
-              ctx.globalAlpha = e;
-              ctx.fillStyle = m[2];
-              rrect(x + (size - s) / 2, y + (size - s) / 2 + lift, s, rad * s / size); ctx.fill();
-            }
+      ctx.clearRect(0, 0, W, H);
+
+      // where each piece belongs, shown while it is away
+      ctx.lineWidth = 1;
+      pieces.forEach(function(p){
+        var h = home(p);
+        if (Math.hypot(p.x - h[0], p.y - h[1]) > pitch * 0.6){
+          ctx.strokeStyle = 'rgba(243,241,236,0.10)';
+          rrect(h[0] - half + 0.5, h[1] - half + 0.5, size - 1, rad); ctx.stroke();
+        }
+      });
+
+      pieces.forEach(function(p){
+        if (now < p.born) return;
+        var h = home(p);
+        if (p.free && p.rejoinAt && now >= p.rejoinAt){ p.free = false; p.rejoinAt = 0; }
+        if (drag && drag.p === p){
+          // position is set by the pointer
+        } else if (!p.free){
+          p.vx += (h[0] - p.x) * 0.05 * f; p.vy += (h[1] - p.y) * 0.05 * f;
+          if (pointer.in && pointer.fine && !drag && !reduceMotion){
+            var dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
+            if (d < R && d > 0.01){ var k = (1 - d / R) * 1.5 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
+          }
+          var dmp = Math.pow(0.8, f); p.vx *= dmp; p.vy *= dmp;
+          p.va += -p.a * 0.08 * f; p.va *= Math.pow(0.78, f);
+        } else {
+          anyFree = true;
+          var fr = Math.pow(0.986, f); p.vx *= fr; p.vy *= fr; p.va *= Math.pow(0.985, f);
+        }
+        if (!(drag && drag.p === p)){
+          p.x += p.vx * f; p.y += p.vy * f; p.a += p.va * f;
+          if (p.free){
+            if (p.x < half){ p.x = half; p.vx = Math.abs(p.vx) * 0.72; }
+            if (p.x > W - half){ p.x = W - half; p.vx = -Math.abs(p.vx) * 0.72; }
+            if (p.y < half){ p.y = half; p.vy = Math.abs(p.vy) * 0.72; }
+            if (p.y > H - half){ p.y = H - half; p.vy = -Math.abs(p.vy) * 0.72; }
           }
         }
-      }
-      ctx.globalAlpha = 1;
-      raf = active ? requestAnimationFrame(draw) : 0;
-    }
-    function kick(){ if (!raf) raf = requestAnimationFrame(draw); }
-    function resize(){
-      var r = wrap.getBoundingClientRect();
-      if (!r.width) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr);
-      pitch = W / N; size = pitch * 0.84; rad = size * 0.24;
-      kick();
-    }
-    function warm(e){
-      var r = wrap.getBoundingClientRect();
-      var px = (e.clientX - r.left) / pitch, py = (e.clientY - r.top) / pitch;
-      var R = 2.2;
-      for (var row = Math.max(0, Math.floor(py - R)); row <= Math.min(N - 1, Math.ceil(py + R)); row++){
-        for (var col = Math.max(0, Math.floor(px - R)); col <= Math.min(N - 1, Math.ceil(px + R)); col++){
-          var d = Math.hypot(col + 0.5 - px, row + 0.5 - py);
-          if (d < R){ var i = row * N + col; heat[i] = Math.max(heat[i], 1 - d / R); }
+        if (now >= p.colorAt){ var t = Math.min(1, 0.14 * f); for (var c = 0; c < 3; c++) p.rgb[c] += (p.to[c] - p.rgb[c]) * t; }
+
+        var alpha = reduceMotion ? 1 : Math.min(1, (now - p.born) / 260);
+        var col = p.rgb, flare = 0;
+        if (state === 'assembled' && !reduceMotion && p.m[1] <= 2 && !p.free){
+          flare = Math.max(0, Math.sin(now / 420 + p.m[0] * 1.7 + p.m[1] * 2.3));
+          col = [p.rgb[0] + (255 - p.rgb[0]) * flare * 0.22, p.rgb[1] + (255 - p.rgb[1]) * flare * 0.22, p.rgb[2] + (255 - p.rgb[2]) * flare * 0.22];
         }
-      }
-      kick();
+        var speed = Math.hypot(p.vx, p.vy);
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.shadowColor = rgb(p.rgb, 0.55 + flare * 0.3);
+        ctx.shadowBlur = size * (0.25 + flare * 0.55 + Math.min(0.6, speed / 30));
+        ctx.fillStyle = rgb(col, alpha);
+        var s = (drag && drag.p === p) ? size * 1.12 : size;
+        rrect(-s / 2, -s / 2, s, s * 0.24); ctx.fill();
+        ctx.restore();
+      });
+
+      wake();
     }
-    wrap.addEventListener('pointermove', warm);
-    wrap.addEventListener('pointerdown', warm);
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(wrap);
-    else window.addEventListener('resize', resize);
-    resize();
+
+    function local(e){ var r = hero.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+    function hit(pt){
+      for (var i = pieces.length - 1; i >= 0; i--){
+        var p = pieces[i];
+        if (Math.abs(pt.x - p.x) < size * 0.7 && Math.abs(pt.y - p.y) < size * 0.7) return p;
+      }
+      return null;
+    }
+    function inCopy(e){ return !!(e.target.closest && e.target.closest('.hero-copy, .play-bar')); }
+
+    hero.addEventListener('pointerdown', function(e){
+      if (e.button > 0) return;
+      if (e.target.closest && e.target.closest('a, button, input, label')) return;
+      var pt = local(e), p = hit(pt);
+      if (!p && inCopy(e)) return;
+      down = {x: pt.x, y: pt.y, t: performance.now(), id: e.pointerId};
+      if (p){
+        e.preventDefault();
+        drag = {p: p, ox: p.x - pt.x, oy: p.y - pt.y, lx: pt.x, ly: pt.y, lt: performance.now()};
+        p.vx = p.vy = 0;
+        try { hero.setPointerCapture(e.pointerId); } catch(err){}
+        hero.style.cursor = 'grabbing';
+      }
+      lastTouch = performance.now();
+      wake();
+    });
+    hero.addEventListener('pointermove', function(e){
+      var pt = local(e);
+      pointer.x = pt.x; pointer.y = pt.y; pointer.in = true;
+      if (drag){
+        var now = performance.now(), dt = Math.max(1, now - drag.lt) / 16.67;
+        var nx = pt.x + drag.ox, ny = pt.y + drag.oy;
+        drag.p.vx = drag.p.vx * 0.4 + ((nx - drag.p.x) / dt) * 0.6;
+        drag.p.vy = drag.p.vy * 0.4 + ((ny - drag.p.y) / dt) * 0.6;
+        drag.p.x = nx; drag.p.y = ny; drag.p.a = drag.p.a * 0.85;
+        drag.lt = now; lastTouch = now;
+      } else if (pointer.fine){
+        hero.style.cursor = hit(pt) ? 'grab' : (inCopy(e) ? '' : 'pointer');
+      }
+      wake();
+    });
+    function release(e, cancelled){
+      var pt = local(e), now = performance.now();
+      var tap = down && !cancelled && Math.hypot(pt.x - down.x, pt.y - down.y) < 7 && now - down.t < 450;
+      if (drag){
+        var p = drag.p;
+        if (now - drag.lt > 80){ p.vx = 0; p.vy = 0; }
+        var cap = pitch * 1.2, sp = Math.hypot(p.vx, p.vy);
+        if (sp > cap){ p.vx *= cap / sp; p.vy *= cap / sp; }
+        p.free = state === 'scattered';
+        p.va = (Math.random() - 0.5) * 0.3;
+        drag = null;
+        hero.style.cursor = pointer.fine ? 'grab' : '';
+      }
+      if (tap) remix(pt.x, pt.y);
+      down = null; lastTouch = now;
+      wake();
+    }
+    hero.addEventListener('pointerup', function(e){ release(e, false); });
+    hero.addEventListener('pointercancel', function(e){ release(e, true); });
+    hero.addEventListener('pointerleave', function(){ pointer.in = false; });
+
+    breakBtn.addEventListener('click', function(){
+      var now = performance.now();
+      if (state === 'assembled') burst(cx, cy + pitch, now, 1.1); else reassemble(now);
+    });
+    colorBtn.addEventListener('click', function(){
+      var now = performance.now();
+      setPalette((pal + 1) % PALETTES.length, cx, cy, now);
+      if (state === 'scattered') lastTouch = now;
+      wake();
+    });
+
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) wake(); }).observe(hero);
+    }
+    if ('ResizeObserver' in window){ var ro = new ResizeObserver(layout); ro.observe(hero); ro.observe(slot); }
+    else window.addEventListener('resize', layout);
+    setPalette(0, 0, 0, 0);
+    layout();
   })();
 
   /* Phone sketch */
