@@ -37,7 +37,7 @@
 
     var pal = 0, state = 'assembled', lastTouch = 0, REJOIN = 5200;
     var calm = reduceMotion ? 0.6 : 1;
-    var sparks = [], MAX_SPARKS = window.matchMedia('(pointer:fine)').matches ? 320 : 180;
+    var sparks = [], MAX_SPARKS = window.matchMedia('(pointer:fine)').matches ? 160 : 90;
     var W = 0, H = 0, dpr = 1, pitch = 40, size = 34, cx = 0, cy = 0;
     var pointer = {x:-9999, y:-9999, in:false, fine:window.matchMedia('(pointer:fine)').matches};
     var drag = null, down = null;
@@ -149,8 +149,8 @@
 
       // a soft, breathing glow behind the flame
       if (true){
-        var pulse = 0.6 + 0.55 * Math.sin(now / 700);
-        var gr = pitch * (state === 'assembled' ? 6 : 4) * (0.9 + 0.2 * Math.sin(now / 1000));
+        var pulse = 0.75 + 0.28 * Math.sin(now / 700);
+        var gr = pitch * (state === 'assembled' ? 6 : 4) * (0.95 + 0.1 * Math.sin(now / 1000));
         ctx.globalCompositeOperation = 'lighter';
         [[-1.1, pieces[12].rgb], [1.1, pieces[16].rgb], [0, pieces[0].rgb]].forEach(function(g, k){
           var gx = cx + g[0] * pitch, gy = cy + (k === 2 ? -pitch * 1.2 : pitch * 0.6);
@@ -182,13 +182,13 @@
           var bob = 0;
           var lean = 0;
           if (state === 'assembled' && !(drag && drag.p === p)){
-            bob = Math.sin(now / 420 - p.m[1] * 0.9 + p.m[0] * 0.45) * pitch * 0.7 * calm;
-            var ripple = Math.sin(now / 520 + p.m[1] * 1.1 - p.m[0] * 0.3) * pitch * 0.35 * calm;
+            bob = Math.sin(now / 420 - p.m[1] * 0.9 + p.m[0] * 0.45) * pitch * 0.35 * calm;
+            var ripple = Math.sin(now / 520 + p.m[1] * 1.1 - p.m[0] * 0.3) * pitch * 0.175 * calm;
             var reach = (7 - p.m[1]) / 7;
             if (!(pointer.in && pointer.fine)){
-              lean = (Math.sin(now / 1100 + p.m[1] * 0.5) * 1.6 + Math.sin(now / 430 + p.m[1]) * 0.35) * pitch * reach * calm;
+              lean = (Math.sin(now / 1100 + p.m[1] * 0.5) * 0.8 + Math.sin(now / 430 + p.m[1]) * 0.175) * pitch * reach * calm;
             } else {
-              lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 1.8 * reach + Math.sin(now / 430 + p.m[1]) * pitch * 0.3 * reach;
+              lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 0.9 * reach + Math.sin(now / 430 + p.m[1]) * pitch * 0.15 * reach;
               bob += Math.max(-1, Math.min(1, (pointer.y - cy) / (pitch * 8))) * pitch * 0.35 * reach;
             }
           }
@@ -199,7 +199,7 @@
             if (d < R && d > 0.01){ var k = (1 - d / R) * 3.2 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
           }
           var dmp = Math.pow(0.8, f); p.vx *= dmp; p.vy *= dmp;
-          var twist = (state === 'assembled') ? Math.sin(now / 600 + p.m[0] * 0.9 + p.m[1] * 0.6) * 0.35 * calm : 0;
+          var twist = (state === 'assembled') ? Math.sin(now / 600 + p.m[0] * 0.9 + p.m[1] * 0.6) * 0.175 * calm : 0;
           p.va += (twist - p.a) * 0.08 * f; p.va *= Math.pow(0.78, f);
         } else {
           anyFree = true;
@@ -229,7 +229,7 @@
         ctx.shadowColor = rgb(p.rgb, 0.55 + flare * 0.3);
         ctx.shadowBlur = size * (0.25 + flare * 0.55 + Math.min(0.6, speed / 30));
         ctx.fillStyle = rgb(col, alpha);
-        var breathe = (state === 'assembled' && !p.free) ? 1 + 0.14 * calm * Math.sin(now / 520 - p.m[1] * 0.6 + p.m[0] * 0.3) : 1;
+        var breathe = (state === 'assembled' && !p.free) ? 1 + 0.07 * calm * Math.sin(now / 520 - p.m[1] * 0.6 + p.m[0] * 0.3) : 1;
         var near = 0;
         if (pointer.in && pointer.fine && !p.free){ var dd = Math.hypot(p.x - pointer.x, p.y - pointer.y); if (dd < R) near = 1 - dd / R; }
         if (near){ ctx.fillStyle = rgb([p.rgb[0] + (255 - p.rgb[0]) * near * 0.25, p.rgb[1] + (255 - p.rgb[1]) * near * 0.25, p.rgb[2] + (255 - p.rgb[2]) * near * 0.25], alpha); ctx.shadowBlur += near * size * 0.9; }
@@ -241,7 +241,7 @@
 
       // rising embers
       if (true){
-        var spawn = (state === 'assembled' ? 4.5 : 2.5) * f * calm;
+        var spawn = (state === 'assembled' ? 2.25 : 1.25) * f * calm;
         while (spawn > 0 && sparks.length < MAX_SPARKS){
           if (Math.random() < spawn){
             var src = state === 'assembled' ? pieces[Math.floor(Math.random() * 11)] : pieces[Math.floor(Math.random() * pieces.length)];
