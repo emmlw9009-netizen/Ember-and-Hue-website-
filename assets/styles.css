@@ -153,6 +153,18 @@ p{margin:0;text-wrap:pretty}
 .s-map::after{content:"";position:absolute;left:50%;top:44%;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:translate(-50%,-80%) rotate(-45deg);background:var(--s-bg);border:2px solid #fff}
 
 /* why: cream band */
+.section.why{padding:88px 0}
+.why-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.why-head h2{font-size:clamp(34px,4.4vw,56px);font-weight:700;letter-spacing:-0.045em;max-width:16ch}
+.why-head p{margin-top:16px;font-size:18px;color:var(--ink-mute);max-width:52ch}
+.why-btn{min-height:44px;padding:0 20px;font-size:15px;flex:none}
+.why-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.why-grid li{background:#fff;border:1px solid #E6E2DA;border-radius:22px;padding:28px 26px}
+.why-grid li::before{content:"";display:block;width:28px;height:6px;border-radius:3px;margin-bottom:20px;background:linear-gradient(90deg,var(--ember) 50%,var(--hue) 50%)}
+.why-grid h3{font-size:26px;font-weight:700;letter-spacing:-0.035em}
+.why-grid p{margin-top:10px;font-size:16px;color:var(--ink-mute)}
+@media (max-width:760px){.why-grid{grid-template-columns:minmax(0,1fr)}.section.why{padding:64px 0}}
+
 .why{background:var(--ash);color:var(--ink)}
 .why .section-head p,.why .why-list p{color:var(--ink-mute)}
 .why .why-list li{border-top-color:#DAD5CB}
