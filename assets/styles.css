@@ -691,3 +691,41 @@ dialog.viewer[open]{animation:sheetIn .45s var(--ease)}
 /* back-to-back sections on the same background: no doubled gap */
 .section:not(.why):not(.pricing) + .section:not(.why):not(.pricing){padding-top:16px}
 .hero + .section,.page-hero + .section{padding-top:32px}
+
+/* phones: tighter spacing everywhere */
+@media (max-width:600px){
+  .section{padding:36px 0}
+  .section.why{padding:36px 0}
+  .section-head{margin-bottom:20px}
+  .section-head p{margin-top:12px}
+  .hero{padding:8px 0 28px}
+  .hero .wrap{gap:14px}
+  .hero-sub{margin-top:16px}
+  .hero-actions{margin-top:20px}
+  .hero-note{margin-top:12px}
+  .hero + .section,.page-hero + .section{padding-top:20px}
+  .section:not(.why):not(.pricing) + .section:not(.why):not(.pricing){padding-top:8px}
+  .page-hero{padding:32px 0 24px}
+  .page-hero p{margin-top:14px}
+  .samples{gap:12px}
+  .sample-meta{padding:12px 8px 4px}
+  .more{margin-top:8px}
+  .path{padding:28px 20px 24px}
+  .path h3{margin-top:22px}
+  .path-meta + .btn{margin-top:22px}
+  .why-head{margin-bottom:20px;gap:16px}
+  .why-grid{gap:10px}
+  .why-grid li{padding:22px 20px}
+  .stepper{gap:12px}
+  .stepper-panel{margin-top:16px}
+  .stepper-nav{margin-top:18px}
+  .trust{margin:-8px 0 20px;gap:8px}
+  .plans{gap:12px}
+  .plan{padding:24px 20px}
+  .plans-foot{margin-top:16px}
+  .process > li{padding:24px 0}
+  .faq summary{padding:18px 0}
+  .panel.drop summary{padding:20px 22px}
+  .site-foot{padding:40px 0 28px}
+  .foot-base{margin-top:32px}
+}
