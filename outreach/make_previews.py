@@ -55,6 +55,8 @@ LINES = {
     "tree service": ("Tree and lawn care in {town}.", ["Tree trimming", "Tree removal", "Lawn care", "Cleanups"]),
     "general contractor": ("Building and remodeling in {town}.", ["Remodeling", "Repairs", "New builds", "Free estimates"]),
     "bbq food truck": ("Smoked barbecue in {town}.", ["Brisket", "Pulled pork", "Ribs", "Catering"]),
+    "liquor store": ("Beer, wine and spirits in {town}.", ["Beer", "Wine", "Spirits", "Party supplies"]),
+    "roofing contractor": ("Roofing you can count on in {town}.", ["Roof repair", "Replacements", "Storm damage", "Free inspections"]),
     "florist": ("Fresh flowers in {town}.", ["Arrangements", "Weddings", "Sympathy flowers", "Delivery"]),
     "thrift store": ("Good finds in {town}.", ["Clothing", "Furniture", "Housewares", "Donations"]),
     "antique store": ("Antiques and vintage in {town}.", ["Furniture", "Collectibles", "Decor", "Estate pieces"]),
@@ -98,7 +100,7 @@ SIGN_CSS = {
 
 def page(lead):
     t = dict(THEMES[lead["group"]])
-    if lead["group"] == "care" and lead["category"] not in ("barber shop", "hair salon"):
+    if lead["group"] == "care" and lead["category"] != "barber shop":
         t = dict(THEMES["retail"])
     town = lead["town"] or "town"
     tag, services = LINES.get(lead["category"], DEFAULT_LINES[lead["group"]])

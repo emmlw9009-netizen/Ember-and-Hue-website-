@@ -21,7 +21,7 @@ NOUN = {
     "bakery": "bakeries", "auto repair": "auto shops", "florist": "florists", "restaurant": "restaurants",
     "food truck": "food trucks", "bbq food truck": "food trucks", "landscaping": "lawn and landscaping companies",
     "lawn care": "lawn care companies", "tree service": "tree and lawn services", "general contractor": "contractors",
-    "dog groomer": "dog groomers", "plumber": "plumbers", "electrician": "electricians", "handyman": "handymen",
+    "dog groomer": "groomers", "roofing contractor": "roofers", "liquor store": "liquor stores", "nail salon": "nail salons", "plumber": "plumbers", "electrician": "electricians", "handyman": "handymen",
 }
 
 
