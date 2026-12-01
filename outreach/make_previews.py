@@ -51,6 +51,10 @@ LINES = {
     "handyman": ("Home repairs done right in {town}.", ["Repairs", "Drywall", "Painting", "Assembly"]),
     "house cleaning": ("House cleaning in {town}.", ["Regular cleaning", "Deep cleans", "Move-out cleans", "Offices"]),
     "lawn care": ("Lawn care in {town}.", ["Mowing", "Leaf cleanup", "Trimming", "Seasonal care"]),
+    "landscaping": ("Lawn care and landscaping in {town}.", ["Mowing", "Landscaping", "Cleanups", "Seasonal care"]),
+    "tree service": ("Tree and lawn care in {town}.", ["Tree trimming", "Tree removal", "Lawn care", "Cleanups"]),
+    "general contractor": ("Building and remodeling in {town}.", ["Remodeling", "Repairs", "New builds", "Free estimates"]),
+    "bbq food truck": ("Smoked barbecue in {town}.", ["Brisket", "Pulled pork", "Ribs", "Catering"]),
     "florist": ("Fresh flowers in {town}.", ["Arrangements", "Weddings", "Sympathy flowers", "Delivery"]),
     "thrift store": ("Good finds in {town}.", ["Clothing", "Furniture", "Housewares", "Donations"]),
     "antique store": ("Antiques and vintage in {town}.", ["Furniture", "Collectibles", "Decor", "Estate pieces"]),
@@ -93,7 +97,9 @@ SIGN_CSS = {
 
 
 def page(lead):
-    t = THEMES[lead["group"]]
+    t = dict(THEMES[lead["group"]])
+    if lead["group"] == "care" and lead["category"] not in ("barber shop", "hair salon"):
+        t = dict(THEMES["retail"])
     town = lead["town"] or "town"
     tag, services = LINES.get(lead["category"], DEFAULT_LINES[lead["group"]])
     tag = tag.format(town=town)
@@ -103,7 +109,7 @@ def page(lead):
     rating = lead["rating"]
     reviews = int(float(lead["reviews"] or 0))
     name = lead["name"]
-    directions = lead["maps_url"] or f"https://www.google.com/maps/search/?api=1&query={e(name + ' ' + lead['address'])}"
+    directions = lead["maps_url"] or "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", f"{name} {lead['address'] or town + ' KS'}")
 
     rating_html = ""
     if rating and reviews >= 3:
@@ -118,6 +124,17 @@ def page(lead):
             for i, h in enumerate(hours))
         hours_html = f'<div class="block"><h2>Hours</h2><table class="hours">{rows}</table></div>'
 
+    if lead["address"]:
+        find_html = (f'<div class="find block"><h2>Find us</h2><address>{e(lead["address"].replace(", USA", ""))}</address>'
+                     f'<p><a href="{e(directions)}">Open in Google Maps</a></p></div>')
+    else:
+        if lead["group"] == "food":
+            find_html = (f'<div class="find block"><h2>Where to find us</h2><p class="area">Around {e(town)}. '
+                         f'Call to find out where we are today or to book catering.</p></div>')
+        else:
+            find_html = (f'<div class="find block"><h2>Where we work</h2><p class="area">{e(town)} and the surrounding area. '
+                         f'Call or text for a free quote.</p></div>')
+    dir_btn = f'<a class="btn btn-line" href="{e(directions)}">Get directions</a>' if lead["address"] else (f'<a class="btn btn-line" href="sms:{e(tel)}">{"Text us" if lead["group"] == "food" else "Text for a quote"}</a>' if tel else "")
     call_btn = f'<a class="btn btn-main" href="tel:{e(tel)}">Call {e(phone)}</a>' if phone else ""
     services_html = "".join(f"<li>{e(s)}</li>" for s in services)
     fonts = f"https://fonts.googleapis.com/css2?family={t['font']}&family=Inter:wght@400;600&display=swap"
@@ -167,6 +184,7 @@ h2{{font-size:30px;margin-bottom:16px}}
 .find{{margin-top:36px}}
 .find address{{font-style:normal;font-size:18px}}
 .find p{{margin:10px 0 0}}
+.area{{font-size:19px;max-width:32ch}}
 footer{{border-top:2px solid var(--soft);padding:28px 0 40px;font-size:15px}}
 footer .wrap{{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}}
 @media (prefers-reduced-motion:no-preference){{.sign{{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}}
@@ -181,7 +199,7 @@ footer .wrap{{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-be
   <div class="sign"><h1>{e(name)}</h1></div>
   <p class="tag">{e(tag)}</p>
   {rating_html}
-  <div class="actions">{call_btn}<a class="btn btn-line" href="{e(directions)}">Get directions</a></div>
+  <div class="actions">{call_btn}{dir_btn}</div>
  </div>
 </header>
 <main>
@@ -189,8 +207,7 @@ footer .wrap{{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-be
   <div class="block"><h2>What we do</h2><ul class="services">{services_html}</ul></div>
   <div>
    {hours_html}
-   <div class="find block"><h2>Find us</h2><address>{e(lead['address'].replace(', USA', ''))}</address>
-   <p><a href="{e(directions)}">Open in Google Maps</a></p></div>
+   {find_html}
   </div>
  </div>
 </main>

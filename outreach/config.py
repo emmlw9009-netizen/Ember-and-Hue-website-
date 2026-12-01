@@ -2,7 +2,7 @@
 
 SENDER_NAME = "Elijah"
 SENDER_EMAIL = "emberandhue22@gmail.com"
-SITE_URL = "https://emberandhue.com"  # change to the live Vercel domain if different
+SITE_URL = "https://emberandhueapp.vercel.app"
 
 # Required by CAN-SPAM. Nothing is sent while this is empty.
 MAILING_ADDRESS = ""

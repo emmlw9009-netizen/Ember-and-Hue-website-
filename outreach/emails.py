@@ -19,7 +19,9 @@ LOG = Path(__file__).parent / "data" / "send_log.csv"
 NOUN = {
     "barber shop": "barbershops", "hair salon": "salons", "nail salon": "nail salons", "cafe": "coffee shops",
     "bakery": "bakeries", "auto repair": "auto shops", "florist": "florists", "restaurant": "restaurants",
-    "food truck": "food trucks", "plumber": "plumbers", "electrician": "electricians", "handyman": "handymen",
+    "food truck": "food trucks", "bbq food truck": "food trucks", "landscaping": "lawn and landscaping companies",
+    "lawn care": "lawn care companies", "tree service": "tree and lawn services", "general contractor": "contractors",
+    "dog groomer": "dog groomers", "plumber": "plumbers", "electrician": "electricians", "handyman": "handymen",
 }
 
 
@@ -39,7 +41,7 @@ def first_email(lead):
     subject = f"Made a website preview for {name}"
     body = f"""Hi,
 
-I was looking at {noun} in {town} and came across {name}.{praise} I noticed you don't have a website yet{where}, so I put together a quick homepage to show what one could look like:
+I was looking at {noun} in {town} and came across {name}.{praise} I couldn't find a website for you on Google{where}, so I put together a quick homepage to show what one could look like:
 
 {url(lead)}
 
