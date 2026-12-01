@@ -640,10 +640,9 @@ dialog.viewer[open]{animation:sheetIn .45s var(--ease)}
   .nav{gap:16px}
   .hero{padding:16px 0 72px}
   .hero .wrap{gap:18px}
-  .mark-slot{max-width:165px}
+  .mark-slot{max-width:250px}
   .hero-play{gap:14px}
   .play-hint{font-size:13px}
-  .hero-play .play-btns{display:none}
   .hero-play{gap:8px}
   .chip{min-height:44px;padding:0 14px;font-size:13px}
   .hero-sub{font-size:18px}

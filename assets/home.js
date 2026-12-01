@@ -36,6 +36,7 @@
     function rgb(c, a){ return 'rgba(' + (c[0]|0) + ',' + (c[1]|0) + ',' + (c[2]|0) + ',' + a + ')'; }
 
     var pal = 0, state = 'assembled', lastTouch = 0, REJOIN = 5200;
+    var sparks = [], MAX_SPARKS = window.matchMedia('(pointer:fine)').matches ? 90 : 55;
     var W = 0, H = 0, dpr = 1, pitch = 40, size = 34, cx = 0, cy = 0;
     var pointer = {x:-9999, y:-9999, in:false, fine:window.matchMedia('(pointer:fine)').matches};
     var drag = null, down = null;
@@ -146,6 +147,21 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
+      // a soft, breathing glow behind the flame
+      if (!reduceMotion){
+        var pulse = 0.75 + 0.25 * Math.sin(now / 900);
+        var gr = pitch * (state === 'assembled' ? 5.2 : 3.4) * (0.95 + 0.08 * Math.sin(now / 1300));
+        ctx.globalCompositeOperation = 'lighter';
+        [[-1.1, pieces[12].rgb], [1.1, pieces[16].rgb], [0, pieces[0].rgb]].forEach(function(g, k){
+          var gx = cx + g[0] * pitch, gy = cy + (k === 2 ? -pitch * 1.2 : pitch * 0.6);
+          var grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+          grad.addColorStop(0, rgb(g[1], (k === 2 ? 0.16 : 0.22) * pulse));
+          grad.addColorStop(1, rgb(g[1], 0));
+          ctx.fillStyle = grad; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+        });
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
       // where each piece belongs, shown while it is away
       ctx.lineWidth = 1;
       pieces.forEach(function(p){
@@ -167,8 +183,10 @@
           var lean = 0;
           if (state === 'assembled' && !reduceMotion && !(drag && drag.p === p)){
             bob = Math.sin(now / 480 - p.m[1] * 0.85 + p.m[0] * 0.35) * pitch * 0.28;
-            if (pointer.in && pointer.fine){
-              var reach = (7 - p.m[1]) / 7;
+            var reach = (7 - p.m[1]) / 7;
+            if (!(pointer.in && pointer.fine)){
+              lean = Math.sin(now / 1500 + p.m[1] * 0.4) * pitch * 0.45 * reach;
+            } else {
               lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 0.9 * reach;
               bob += Math.max(-1, Math.min(1, (pointer.y - cy) / (pitch * 8))) * pitch * 0.35 * reach;
             }
@@ -183,6 +201,7 @@
         } else {
           anyFree = true;
           var fr = Math.pow(0.986, f); p.vx *= fr; p.vy *= fr; p.va *= Math.pow(0.985, f);
+          if (!reduceMotion){ var ph = p.m[0] * 1.3 + p.m[1] * 2.1; p.vx += Math.sin(now / 900 + ph) * 0.035 * f; p.vy += (Math.cos(now / 1100 + ph) * 0.035 - 0.012) * f; p.va += Math.sin(now / 1400 + ph) * 0.0008 * f; }
         }
         if (!(drag && drag.p === p)){
           p.x += p.vx * f; p.y += p.vy * f; p.a += p.va * f;
@@ -216,6 +235,34 @@
         rrect(-s / 2, -s / 2, s, s * 0.24); ctx.fill();
         ctx.restore();
       });
+
+      // rising embers
+      if (!reduceMotion){
+        var spawn = (state === 'assembled' ? 1.1 : 0.7) * f;
+        while (spawn > 0 && sparks.length < MAX_SPARKS){
+          if (Math.random() < spawn){
+            var src = state === 'assembled' ? pieces[Math.floor(Math.random() * 11)] : pieces[Math.floor(Math.random() * pieces.length)];
+            if (now >= src.born) sparks.push({x: src.x + (Math.random() - 0.5) * size, y: src.y - size * 0.4, vx: (Math.random() - 0.5) * 0.5, vy: -(0.5 + Math.random() * 1.3) * pitch / 40,
+              r: (1 + Math.random() * 2.2) * Math.max(0.8, pitch / 40), life: 1, decay: 0.006 + Math.random() * 0.01, ph: Math.random() * 6.28, c: src.rgb.slice()});
+          }
+          spawn -= 1;
+        }
+        ctx.globalCompositeOperation = 'lighter';
+        for (var si = sparks.length - 1; si >= 0; si--){
+          var sp = sparks[si];
+          sp.life -= sp.decay * f;
+          if (sp.life <= 0 || sp.y < -10){ sparks.splice(si, 1); continue; }
+          sp.vx += Math.sin(now / 300 + sp.ph) * 0.02 * f;
+          sp.x += sp.vx * f; sp.y += sp.vy * f;
+          var a = Math.min(1, sp.life * 1.6) * (0.65 + 0.35 * Math.sin(now / 90 + sp.ph));
+          var g = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.r * 4);
+          g.addColorStop(0, 'rgba(255,240,210,' + a + ')');
+          g.addColorStop(0.3, rgb(sp.c, a * 0.8));
+          g.addColorStop(1, rgb(sp.c, 0));
+          ctx.fillStyle = g; ctx.fillRect(sp.x - sp.r * 4, sp.y - sp.r * 4, sp.r * 8, sp.r * 8);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
 
       wake();
     }
