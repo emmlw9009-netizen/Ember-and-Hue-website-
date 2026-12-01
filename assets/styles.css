@@ -453,7 +453,7 @@ dialog.viewer[open]{animation:sheetIn .45s var(--ease)}
 .plan-list li{display:flex;gap:12px;align-items:flex-start}
 .plan-list li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--ember)}
 .plan .plan-desc{margin-bottom:24px}
-.plan .price-sub{margin:-10px 0 18px;font-size:16px;font-weight:500;color:inherit;opacity:.75}
+.plan .price-sub{margin:-6px 0 20px;font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ember)}
 .faq{max-width:860px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
