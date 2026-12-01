@@ -45,7 +45,7 @@
     var pieces = MARK.map(function(m, i){
       var c = colorFor(0, m);
       return {m:m, x:0, y:0, vx:0, vy:0, a:0, va:0, free:false, rejoinAt:0,
-              rgb:c.slice(), to:c.slice(), colorAt:0, born: reduceMotion ? 0 : start + Math.random() * 220, placed:false};
+              rgb:c.slice(), to:c.slice(), colorAt:0, born: start + Math.random() * 220, placed:false};
     });
 
     function home(p){ return [cx + (p.m[0] - 3) * pitch, cy + (p.m[1] - 3) * pitch]; }
@@ -61,8 +61,7 @@
       pieces.forEach(function(p){
         if (!p.placed){
           var h = home(p);
-          if (reduceMotion){ p.x = h[0]; p.y = h[1]; }
-          else {
+          {
             // start scattered across the visible hero, then build bottom row first
             var m2 = size;
             p.x = m2 + Math.random() * Math.max(1, W - 2 * m2);
@@ -218,7 +217,7 @@
         }
         if (now >= p.colorAt){ var t = Math.min(1, 0.14 * f); for (var c = 0; c < 3; c++) p.rgb[c] += (p.to[c] - p.rgb[c]) * t; }
 
-        var alpha = reduceMotion ? 1 : Math.min(1, (now - p.born) / 260);
+        var alpha = Math.min(1, (now - p.born) / 260);
         var col = p.rgb, flare = 0;
         if (state === 'assembled' && p.m[1] <= 2 && !p.free){
           flare = Math.max(0, Math.sin(now / 420 + p.m[0] * 1.7 + p.m[1] * 2.3));
