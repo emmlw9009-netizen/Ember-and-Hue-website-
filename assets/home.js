@@ -36,6 +36,7 @@
     function rgb(c, a){ return 'rgba(' + (c[0]|0) + ',' + (c[1]|0) + ',' + (c[2]|0) + ',' + a + ')'; }
 
     var pal = 0, state = 'assembled', lastTouch = 0, REJOIN = 5200;
+    var calm = reduceMotion ? 0.6 : 1;
     var sparks = [], MAX_SPARKS = window.matchMedia('(pointer:fine)').matches ? 320 : 180;
     var W = 0, H = 0, dpr = 1, pitch = 40, size = 34, cx = 0, cy = 0;
     var pointer = {x:-9999, y:-9999, in:false, fine:window.matchMedia('(pointer:fine)').matches};
@@ -148,7 +149,7 @@
       ctx.clearRect(0, 0, W, H);
 
       // a soft, breathing glow behind the flame
-      if (!reduceMotion){
+      if (true){
         var pulse = 0.6 + 0.55 * Math.sin(now / 700);
         var gr = pitch * (state === 'assembled' ? 6 : 4) * (0.9 + 0.2 * Math.sin(now / 1000));
         ctx.globalCompositeOperation = 'lighter';
@@ -181,30 +182,30 @@
         } else if (!p.free){
           var bob = 0;
           var lean = 0;
-          if (state === 'assembled' && !reduceMotion && !(drag && drag.p === p)){
-            bob = Math.sin(now / 420 - p.m[1] * 0.9 + p.m[0] * 0.45) * pitch * 0.7;
-            var ripple = Math.sin(now / 520 + p.m[1] * 1.1 - p.m[0] * 0.3) * pitch * 0.35;
+          if (state === 'assembled' && !(drag && drag.p === p)){
+            bob = Math.sin(now / 420 - p.m[1] * 0.9 + p.m[0] * 0.45) * pitch * 0.7 * calm;
+            var ripple = Math.sin(now / 520 + p.m[1] * 1.1 - p.m[0] * 0.3) * pitch * 0.35 * calm;
             var reach = (7 - p.m[1]) / 7;
             if (!(pointer.in && pointer.fine)){
-              lean = (Math.sin(now / 1100 + p.m[1] * 0.5) * 1.6 + Math.sin(now / 430 + p.m[1]) * 0.35) * pitch * reach;
+              lean = (Math.sin(now / 1100 + p.m[1] * 0.5) * 1.6 + Math.sin(now / 430 + p.m[1]) * 0.35) * pitch * reach * calm;
             } else {
               lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 1.8 * reach + Math.sin(now / 430 + p.m[1]) * pitch * 0.3 * reach;
               bob += Math.max(-1, Math.min(1, (pointer.y - cy) / (pitch * 8))) * pitch * 0.35 * reach;
             }
           }
           if (typeof ripple === 'undefined') var ripple = 0;
-          p.vx += (h[0] + lean + (state === 'assembled' && !reduceMotion ? ripple : 0) - p.x) * 0.06 * f; p.vy += (h[1] + bob - p.y) * 0.06 * f;
-          if (pointer.in && pointer.fine && !drag && !reduceMotion){
+          p.vx += (h[0] + lean + (state === 'assembled' ? ripple : 0) - p.x) * 0.06 * f; p.vy += (h[1] + bob - p.y) * 0.06 * f;
+          if (pointer.in && pointer.fine && !drag){
             var dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
             if (d < R && d > 0.01){ var k = (1 - d / R) * 3.2 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
           }
           var dmp = Math.pow(0.8, f); p.vx *= dmp; p.vy *= dmp;
-          var twist = (state === 'assembled' && !reduceMotion) ? Math.sin(now / 600 + p.m[0] * 0.9 + p.m[1] * 0.6) * 0.35 : 0;
+          var twist = (state === 'assembled') ? Math.sin(now / 600 + p.m[0] * 0.9 + p.m[1] * 0.6) * 0.35 * calm : 0;
           p.va += (twist - p.a) * 0.08 * f; p.va *= Math.pow(0.78, f);
         } else {
           anyFree = true;
           var fr = Math.pow(0.986, f); p.vx *= fr; p.vy *= fr; p.va *= Math.pow(0.985, f);
-          if (!reduceMotion){ var ph = p.m[0] * 1.3 + p.m[1] * 2.1; p.vx += Math.sin(now / 900 + ph) * 0.035 * f; p.vy += (Math.cos(now / 1100 + ph) * 0.035 - 0.012) * f; p.va += Math.sin(now / 1400 + ph) * 0.0008 * f; }
+          if (true){ var ph = p.m[0] * 1.3 + p.m[1] * 2.1; p.vx += Math.sin(now / 900 + ph) * 0.035 * f; p.vy += (Math.cos(now / 1100 + ph) * 0.035 - 0.012) * f; p.va += Math.sin(now / 1400 + ph) * 0.0008 * f; }
         }
         if (!(drag && drag.p === p)){
           p.x += p.vx * f; p.y += p.vy * f; p.a += p.va * f;
@@ -219,7 +220,7 @@
 
         var alpha = reduceMotion ? 1 : Math.min(1, (now - p.born) / 260);
         var col = p.rgb, flare = 0;
-        if (state === 'assembled' && !reduceMotion && p.m[1] <= 2 && !p.free){
+        if (state === 'assembled' && p.m[1] <= 2 && !p.free){
           flare = Math.max(0, Math.sin(now / 420 + p.m[0] * 1.7 + p.m[1] * 2.3));
           col = [p.rgb[0] + (255 - p.rgb[0]) * flare * 0.22, p.rgb[1] + (255 - p.rgb[1]) * flare * 0.22, p.rgb[2] + (255 - p.rgb[2]) * flare * 0.22];
         }
@@ -229,7 +230,7 @@
         ctx.shadowColor = rgb(p.rgb, 0.55 + flare * 0.3);
         ctx.shadowBlur = size * (0.25 + flare * 0.55 + Math.min(0.6, speed / 30));
         ctx.fillStyle = rgb(col, alpha);
-        var breathe = (state === 'assembled' && !reduceMotion && !p.free) ? 1 + 0.14 * Math.sin(now / 520 - p.m[1] * 0.6 + p.m[0] * 0.3) : 1;
+        var breathe = (state === 'assembled' && !p.free) ? 1 + 0.14 * calm * Math.sin(now / 520 - p.m[1] * 0.6 + p.m[0] * 0.3) : 1;
         var near = 0;
         if (pointer.in && pointer.fine && !p.free){ var dd = Math.hypot(p.x - pointer.x, p.y - pointer.y); if (dd < R) near = 1 - dd / R; }
         if (near){ ctx.fillStyle = rgb([p.rgb[0] + (255 - p.rgb[0]) * near * 0.25, p.rgb[1] + (255 - p.rgb[1]) * near * 0.25, p.rgb[2] + (255 - p.rgb[2]) * near * 0.25], alpha); ctx.shadowBlur += near * size * 0.9; }
@@ -240,8 +241,8 @@
       });
 
       // rising embers
-      if (!reduceMotion){
-        var spawn = (state === 'assembled' ? 4.5 : 2.5) * f;
+      if (true){
+        var spawn = (state === 'assembled' ? 4.5 : 2.5) * f * calm;
         while (spawn > 0 && sparks.length < MAX_SPARKS){
           if (Math.random() < spawn){
             var src = state === 'assembled' ? pieces[Math.floor(Math.random() * 11)] : pieces[Math.floor(Math.random() * pieces.length)];
