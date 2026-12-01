@@ -494,9 +494,26 @@
     svg.querySelectorAll('rect').forEach(function(r, i){
       var m = MARK[i];
       r.setAttribute('data-row', m[1]); r.setAttribute('data-color', m[2]);
-      r.style.transitionDelay = ((6 - m[1]) * 60) + 'ms';
+      r.style.transitionDelay = ((6 - m[1]) * 70 + Math.abs(m[0] - 3) * 25) + 'ms';
+      r.style.animationDelay = (-(6 - m[1]) * 0.18 - m[0] * 0.05) + 's';
     });
     flame.appendChild(svg);
+    var meter = document.createElement('span'); meter.className = 'stepper-meter';
+    meter.innerHTML = '<span class="pct"><b>0</b>%</span><span class="pct-label">website built</span><span class="pct-bar"><i></i></span>';
+    flame.appendChild(meter);
+    var pctNum = meter.querySelector('b'), pctBar = meter.querySelector('i'), pctNow = 0, pctRaf = 0;
+    function countTo(target){
+      cancelAnimationFrame(pctRaf);
+      pctBar.style.width = target + '%';
+      if (reduceMotion){ pctNow = target; pctNum.textContent = target; return; }
+      var from = pctNow, t0 = performance.now(), dur = 900;
+      (function tick(now){
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        pctNow = Math.round(from + (target - from) * e);
+        pctNum.textContent = pctNow;
+        if (k < 1) pctRaf = requestAnimationFrame(tick);
+      })(t0);
+    }
     var body = document.createElement('div'); body.className = 'stepper-body';
     var tabs = document.createElement('div'); tabs.className = 'stepper-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Steps');
     var panel = document.createElement('div'); panel.className = 'stepper-panel'; panel.setAttribute('role', 'tabpanel'); panel.id = 'stepper-panel-' + n; panel.tabIndex = -1;
@@ -538,6 +555,10 @@
       navRow.innerHTML = '';
       if (i < items.length - 1){ nextBtn.textContent = 'Next: step ' + (i + 2); navRow.appendChild(nextBtn); }
       else { navRow.appendChild(demoBtn); navRow.appendChild(againBtn); }
+      var pct = Math.round((i + 1) / items.length * 100);
+      countTo(pct);
+      flame.classList.toggle('complete', i === items.length - 1);
+      flame.style.setProperty('--heat', String((i + 1) / items.length));
       flame.setAttribute('aria-label', i < items.length - 1 ? 'Grow the flame: go to step ' + (i + 2) : 'Start the steps over');
       if (focusPanel) { try { panel.focus({preventScroll: true}); } catch(e){} }
     }
