@@ -19,6 +19,22 @@ and a gold seam runs up the middle, so the company name is drawn as one mark.
 
 The lettering in the SVGs is converted to outlines, so it doesn't need the font installed.
 
+## Alternate logos (`alternates/`)
+
+Two finished alternates from the same Pixel Ember family. Each folder has the same
+set of files as `logo/` (mark, horizontal and stacked logos in colour, black and white,
+favicon, app icon, PNGs and an `overview.png`).
+
+| Folder | Idea | Lettering |
+| --- | --- | --- |
+| `a-dot-matrix/` | The flame as round LED dots on a 7 × 9 grid, with a violet core | Sora Light, Regular "&" |
+| `b-rising-sparks/` | A pixel flame with three sparks breaking away, cooling from gold to violet | Space Grotesk Medium |
+
+![A · Dot Matrix](alternates/a-dot-matrix/overview.png)
+![B · Rising Sparks](alternates/b-rising-sparks/overview.png)
+
+Rising Sparks drops its sparks at icon sizes (`favicon.svg`, `app-icon.svg`), where they would be too small to see.
+
 ## Colour
 
 | Name | Hex | Role |
@@ -43,5 +59,7 @@ The lettering in the SVGs is converted to outlines, so it doesn't need the font 
 
 ## Rebuilding
 
-`tools/build_logo.py` regenerates every SVG from the grid definition
-(it needs `fonttools` and the Geist Light/Medium TTFs); `tools/render_png.js` makes the PNGs with Playwright.
+`tools/build_logo.py <fonts-dir> <out-dir> split|dots|sparks` regenerates every SVG from the grid
+definitions. It needs `fonttools` and the Geist Light/Medium, Sora Light/Regular and Space Grotesk
+Medium TTFs from Google Fonts. `tools/render_png.js <dir> <sheet.png>` makes the PNGs and an overview
+sheet with Playwright.
