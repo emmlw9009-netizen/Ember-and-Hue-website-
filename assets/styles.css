@@ -416,6 +416,21 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
 .ui-badge svg{width:120px;height:120px;animation:msSpin 24s linear infinite}
 .ui-badge text{font-size:11.5px;letter-spacing:.12em;fill:var(--ink)}
 @keyframes msSpin{to{transform:rotate(360deg)}}
+.ms-photo.has-img{overflow:hidden;background:var(--soft)}
+.ms-photo.has-img img,.ms-photo.has-img video,.ms-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ms-photo.has-img img,.ms-photo.has-img video{transition:transform .8s var(--ease)}
+.ms-photo.has-img:hover img,.ms-photo.has-img:hover video{transform:scale(1.05)}
+.ms-bg{position:absolute;inset:0;z-index:0}
+.ms-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.78),rgba(10,10,10,.35) 60%,rgba(10,10,10,.15)),linear-gradient(0deg,rgba(10,10,10,.55),transparent 55%)}
+.h-dark > :not(.ms-bg),.h-overlay > :not(.ms-bg){position:relative;z-index:1}
+.h-dark{color:#F3F0E8}
+.h-dark .ms-tag{color:rgba(243,240,232,.82)}
+.h-dark .ms-link{color:#F3F0E8;border-bottom-color:rgba(243,240,232,.45)}
+.ms-list li{transition:background-color .25s,padding .25s var(--ease)}
+.ms-list li:hover{background:var(--soft);padding-left:12px;padding-right:12px}
+.status .ui-step{animation:stepLit 6s infinite}
+.status .ui-step:nth-of-type(1){animation-delay:0s}.status .ui-step:nth-of-type(2){animation-delay:1.2s}
+@keyframes stepLit{0%,100%{opacity:.55}20%,80%{opacity:1}}
 .ms-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 56px 80px}
 .ms-strip .ms-photo{aspect-ratio:4/3}
 .ms-list,.ms-visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:64px;padding:64px 56px;border-top:1px solid var(--lc);align-items:start}

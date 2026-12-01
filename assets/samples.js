@@ -47,6 +47,27 @@
 
   function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
+  var BASE = 'assets/templates/';
+  function media(s, live){
+    var poster = BASE + s.id + '-hero.jpg';
+    if (live && !EH.reduceMotion){
+      var v = document.createElement('video');
+      v.className = 'ms-media';
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'auto');
+      v.poster = poster; v.src = BASE + s.id + '-hero.mp4';
+      return v;
+    }
+    var im = document.createElement('img');
+    im.className = 'ms-media'; im.alt = ''; im.src = poster; im.decoding = 'async';
+    return im;
+  }
+  function pic(src){
+    var p = el('div', 'ms-photo has-img');
+    var im = document.createElement('img'); im.alt = ''; im.src = src; im.decoding = 'async';
+    p.appendChild(im); return p;
+  }
+  function framed(s, live){ var p = el('div', 'ms-photo has-img'); p.appendChild(media(s, live)); return p; }
   function photo(label){ var p = el('div', 'ms-photo'); p.appendChild(el('span', null, label)); return p; }
   var uid = 0;
   function copyBlock(s, big){
@@ -61,12 +82,13 @@
     rest.appendChild(ctas);
     return [copy, rest];
   }
-  function heroFor(s){
+  function heroFor(s, live){
     var h = el('div', 'ms-hero h-' + s.hero), parts;
+    if (s.hero === 'dark' || s.hero === 'overlay'){ var bg = el('div', 'ms-bg'); bg.appendChild(media(s, live)); h.appendChild(bg); }
     if (s.hero === 'big'){
       parts = copyBlock(s, true);
       h.appendChild(parts[0]);
-      var row = el('div', 'h-row'); row.appendChild(parts[1]); row.appendChild(photo('Your photo'));
+      var row = el('div', 'h-row'); row.appendChild(parts[1]); row.appendChild(framed(s, live));
       h.appendChild(row);
     } else if (s.hero === 'dark' || s.hero === 'overlay'){
       parts = copyBlock(s, false);
@@ -83,13 +105,13 @@
       parts = copyBlock(s, false);
       var c2 = parts[0]; c2.appendChild(parts[1]); h.appendChild(c2);
       var ar = el('div', 'arch-row');
-      ar.appendChild(photo('')); ar.appendChild(photo('Your photo')); ar.appendChild(photo(''));
+      ar.appendChild(pic(BASE + s.id + '-1.jpg')); ar.appendChild(framed(s, live)); ar.appendChild(pic(BASE + s.id + '-2.jpg'));
       h.appendChild(ar);
     } else {
       parts = copyBlock(s, false);
       var c3 = parts[0]; c3.appendChild(parts[1]); h.appendChild(c3);
       var side = el('div', 'h-side');
-      side.appendChild(photo('Your photo'));
+      side.appendChild(framed(s, live));
       if (s.hero === 'card'){
         var card = el('div', 'ui-card status');
         card.appendChild(el('b', null, 'Repair status'));
@@ -106,7 +128,7 @@
     }
     return h;
   }
-  function build(s){
+  function build(s, live){
     var ms = el('div', 'ms');
     ms.setAttribute('aria-hidden', 'true');
     var v = s.v;
@@ -119,10 +141,10 @@
     nav.appendChild(el('span', 'ms-btn', s.cta));
     ms.appendChild(nav);
 
-    ms.appendChild(heroFor(s));
+    ms.appendChild(heroFor(s, live));
 
     var strip = el('div', 'ms-strip');
-    strip.appendChild(photo('Photo')); strip.appendChild(photo('Photo')); strip.appendChild(photo('Photo'));
+    [1, 2, 3].forEach(function(k){ strip.appendChild(pic(BASE + s.id + '-' + k + '.jpg')); });
     ms.appendChild(strip);
 
     var list = el('div', 'ms-list');
@@ -272,14 +294,15 @@
       bar.appendChild(el('span', null, 'Template preview'));
       f.appendChild(bar);
       var wrap = el('div', 'frame-scale');
-      wrap.appendChild(build(s));
+      wrap.appendChild(build(s, true));
       f.appendChild(wrap);
       stage.appendChild(f);
       fit();
+      f.querySelectorAll('img, video').forEach(function(m){ m.addEventListener(m.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', fit); });
     } else {
       var ph = el('div', 'frame-phone');
       var scr = el('div', 'phone-screen');
-      scr.appendChild(build(s));
+      scr.appendChild(build(s, true));
       ph.appendChild(scr);
       stage.appendChild(ph);
     }
