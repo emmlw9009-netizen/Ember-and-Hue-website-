@@ -71,15 +71,17 @@
       submitLabel: 'Send my request',
       steps: [
         {id:'business', label:'Business', type:'text', q:"What's your business called?", placeholder:"Rosa's Bakery", autocomplete:'organization', err:'Enter your business name to continue.'},
-        {id:'kind', label:'Type of business', type:'choice', q:'What kind of business is it?', options:KINDS},
+        {id:'kind', label:'Type of business', type:'choice', typeFirst:true, q:'What kind of business is it?', placeholder:'For example: dog grooming, auto shop', hint:'Type it in your own words, or tap one below.', options:['Restaurant or café','Salon or barber','Home services','Retail shop']},
         {id:'current', label:'Current website', type:'choice', q:'Do you have a website right now?', options:['No, not yet','Yes, but it needs work','Yes, and I want a new one']},
-        {id:'goal', label:'Main goal', type:'choice', q:'What should your new site do best?', hint:'Pick the one that matters most.', options:['Get more phone calls','Take bookings','Show my menu or services','Sell products online']},
+        {id:'goal', label:'Main goal', type:'choice', q:'What should your new site do best?', hint:'Pick the one that matters most.', options:['Get more phone calls','Take bookings','Show my menu or services','Sell products online',{v:'Something else', other:true, placeholder:'Tell us in a few words'}]},
         {id:'look', label:'Look', type:'choice', q:'Which look feels like you?', options:[
-          {v:'Warm and friendly', sw:['#E8743B','#F6B042','#F3F1EC']},
-          {v:'Clean and modern', sw:['#F3F1EC','#1C1B22','#8B7CF6']},
-          {v:'Bold and loud', sw:['#1C1B22','#F6B042','#E8743B']},
-          {v:'Classic and elegant', sw:['#2B2A33','#C8B59A','#F3F1EC']}
+          {v:'Warm and friendly', pic:{bg:'#FFF4E8', ink:'#3B2418', ac:'#D9622B', f:"'Fraunces',Georgia,serif", r:'999px'}},
+          {v:'Clean and modern', pic:{bg:'#FFFFFF', ink:'#111827', ac:'#2563EB', f:"'Geist',system-ui,sans-serif", r:'6px'}},
+          {v:'Bold and loud', pic:{bg:'#15151A', ink:'#F5F1E8', ac:'#F6B042', f:"'Bricolage Grotesque','Arial Black',sans-serif", r:'3px', w:'800'}},
+          {v:'Classic and elegant', pic:{bg:'#F5F2EA', ink:'#2A2E26', ac:'#2F4A3A', f:"'Fraunces',Georgia,serif", r:'0', w:'400'}},
+          {v:'Something else', other:true, placeholder:'Describe the look you want'}
         ]},
+        {id:'notes', label:'Notes', type:'textarea', optional:true, q:'Anything else we should know?', hint:'Optional. Ideas, colors, websites you like, or anything on your mind.', placeholder:'Type your notes here'},
         {id:'name', label:'Your name', type:'text', q:"Nice. What's your name?", placeholder:'First and last name', autocomplete:'name', err:'Enter your name so we know who to address.'},
         {id:'email', label:'Email', type:'email', q:'Where should we send your demo?', hint:"We'll email your demo site to this address.", placeholder:'you@business.com', autocomplete:'email'},
         {id:'phone', label:'Phone', type:'tel', q:"Want a text when it's ready?", hint:"Optional. We'll email you either way.", placeholder:'(555) 555-0123', autocomplete:'tel', optional:true}
@@ -182,29 +184,76 @@
     var focusTarget = q;
 
     if (st.type === 'choice'){
-      var group = el('div', {'class': 'choices', role: 'group', 'aria-labelledby': 'fq'});
-      st.options.forEach(function(o){
-        var v = typeof o === 'string' ? o : o.v;
-        var b = el('button', {type: 'button', 'class': 'choice', 'aria-pressed': String(S.a[st.id] === v)});
-        if (o.sw){
-          var sw = el('span', {'class': 'swatch', 'aria-hidden': 'true'});
-          o.sw.forEach(function(c){ var i = el('i'); i.style.background = c; sw.appendChild(i); });
-          b.appendChild(sw);
+      var opts = st.options.map(function(o){ return typeof o === 'string' ? {v:o} : o; });
+      var known = opts.filter(function(o){ return !o.other; }).map(function(o){ return o.v; });
+      var cur = S.a[st.id];
+      var typed = !!cur && known.indexOf(cur) < 0;
+      var otherOn = st.typeFirst || typed || S.otherOn === st.id;
+      var otherOpt = opts.filter(function(o){ return o.other; })[0];
+      var box = el('input', {'class': 'flow-input', id: 'fi', type: 'text', placeholder: st.placeholder || (otherOpt && otherOpt.placeholder) || '',
+        'aria-labelledby': 'fq', 'aria-describedby': (st.hint ? 'fh ' : '') + 'fe', enterkeyhint: 'next', maxlength: '120', autocomplete: 'off', autocapitalize: 'sentences'});
+      box.value = typed ? cur : '';
+      box.addEventListener('input', function(){
+        S.a[st.id] = box.value; save();
+        group.querySelectorAll('.choice').forEach(function(x){ x.setAttribute('aria-pressed', String(!!x.otherBtn)); });
+        if (box.getAttribute('aria-invalid') === 'true'){ box.removeAttribute('aria-invalid'); document.getElementById('fe').textContent = ''; }
+      });
+      box.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); next(); } });
+      if (st.typeFirst){ box.classList.add('is-first'); wrap.appendChild(box); }
+      var group = el('div', {'class': 'choices' + (st.typeFirst ? ' quick' : '') + (opts.some(function(o){ return o.pic; }) ? ' pics' : ''), role: 'group', 'aria-labelledby': 'fq'});
+      opts.forEach(function(o){
+        var v = o.v;
+        var on = o.other ? (typed || S.otherOn === st.id) : cur === v;
+        var b = el('button', {type: 'button', 'class': 'choice', 'aria-pressed': String(on)});
+        if (o.other) b.otherBtn = true;
+        if (o.pic){
+          var pc = el('span', {'class': 'lookpic', 'aria-hidden': 'true'});
+          pc.style.background = o.pic.bg; pc.style.color = o.pic.ink;
+          var bar = el('i', {'class': 'lp-bar'}); bar.style.background = o.pic.ink;
+          var h = el('b', {'class': 'lp-h'}, 'Aa'); h.style.fontFamily = o.pic.f; h.style.fontWeight = o.pic.w || '700';
+          var l1 = el('i', {'class': 'lp-line'}); l1.style.background = o.pic.ink;
+          var l2 = el('i', {'class': 'lp-line short'}); l2.style.background = o.pic.ink;
+          var btn = el('i', {'class': 'lp-btn'}); btn.style.background = o.pic.ac; btn.style.borderRadius = o.pic.r;
+          [bar, h, l1, l2, btn].forEach(function(n){ pc.appendChild(n); });
+          b.appendChild(pc);
+        } else if (o.other && st.options.some(function(x){ return x.pic; })){
+          var pe = el('span', {'class': 'lookpic lp-other', 'aria-hidden': 'true'}, '+');
+          b.appendChild(pe);
         }
-        b.appendChild(el('span', null, v));
-        var t = el('span', {'class': 'tick', 'aria-hidden': 'true'}); t.appendChild(tickSVG()); b.appendChild(t);
+        var row = el('span', {'class': 'choice-row'});
+        row.appendChild(el('span', null, v));
+        var t = el('span', {'class': 'tick', 'aria-hidden': 'true'}); t.appendChild(tickSVG()); row.appendChild(t);
+        b.appendChild(row);
         b.addEventListener('click', function(){
-          S.a[st.id] = v; save();
-          group.querySelectorAll('.choice').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
           clearTimeout(S.autoT);
+          if (o.other){
+            S.otherOn = st.id;
+            if (known.indexOf(S.a[st.id]) >= 0) { S.a[st.id] = ''; save(); }
+            render(); return;
+          }
+          S.otherOn = null;
+          S.a[st.id] = v; save();
+          box.value = '';
+          group.querySelectorAll('.choice').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
           S.autoT = setTimeout(next, reduceMotion ? 0 : 280);
         });
         group.appendChild(b);
       });
+      if (st.typeFirst) wrap.appendChild(el('p', {'class': 'flow-or'}, 'Or tap one:'));
       wrap.appendChild(group);
+      if (!st.typeFirst && otherOn) wrap.appendChild(box);
       wrap.appendChild(el('p', {'class': 'flow-err', id: 'fe', 'aria-live': 'polite'}));
       var sel = group.querySelector('[aria-pressed="true"]');
-      if (sel) focusTarget = sel;
+      focusTarget = (st.typeFirst || otherOn) ? box : (sel || q);
+    } else if (st.type === 'textarea'){
+      var ta = el('textarea', {'class': 'flow-input flow-area', id: 'fi', placeholder: st.placeholder || '', 'aria-labelledby': 'fq',
+        'aria-describedby': (st.hint ? 'fh ' : '') + 'fe', maxlength: '1500', rows: '4'});
+      ta.value = S.a[st.id] || '';
+      ta.addEventListener('input', function(){ S.a[st.id] = ta.value; save(); });
+      ta.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); next(); } });
+      wrap.appendChild(ta);
+      wrap.appendChild(el('p', {'class': 'flow-err', id: 'fe', 'aria-live': 'polite'}));
+      focusTarget = ta;
     } else {
       var inp = el('input', {
         'class': 'flow-input', id: 'fi', type: st.type, placeholder: st.placeholder || '',
@@ -233,7 +282,7 @@
       skip.addEventListener('click', function(){ S.a[st.id] = ''; save(); advance(); });
       foot.appendChild(skip);
     }
-    if (st.type !== 'choice'){
+    if (st.type !== 'choice' && st.type !== 'textarea'){
       var hint = el('span', {'class': 'flow-enter'}); hint.appendChild(document.createTextNode('or press '));
       hint.appendChild(el('kbd', null, 'Enter')); foot.appendChild(hint);
     }
@@ -244,7 +293,13 @@
 
   function validate(st){
     var v = String(S.a[st.id] == null ? '' : S.a[st.id]).trim();
-    if (st.type === 'choice') return S.a[st.id] ? '' : 'Pick one of the options to continue.';
+    if (st.type === 'choice'){
+      if (v) return '';
+      if (st.typeFirst) return 'Type what your business does, or tap one of the options.';
+      if (S.otherOn === st.id) return 'Describe it in a few words, or pick one of the options.';
+      return 'Pick one of the options to continue.';
+    }
+    if (st.type === 'textarea') return '';
     if (st.type === 'email'){
       if (!v) return 'Enter your email address to continue.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "That email address doesn't look complete. Check it for typos.";
@@ -330,23 +385,54 @@
     S.sending = true;
     var btn = foot.querySelector('.btn-go');
     if (btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
+    var p = payload();
+    deliver(p).then(function(){
+      S.sending = false; finish();
+    }).catch(function(){
+      S.sending = false; queue(p); S.mode = 'error'; S.dir = 1; render();
+    });
+  }
+
+  /* Delivery: straight to our inbox, with retries. Nothing opens an email app. */
+  function postJSON(p){
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 15000);
-    fetch(ENDPOINT, {
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
+    return fetch(ENDPOINT, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify(payload()),
+      body: JSON.stringify(p),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
+      clearTimeout(timer);
       return res.json().catch(function(){ return {}; }).then(function(data){
         if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Request failed');
       });
-    }).then(function(){
-      clearTimeout(timer); S.sending = false; finish();
-    }).catch(function(){
-      clearTimeout(timer); S.sending = false; S.mode = 'error'; S.dir = 1; render();
+    }, function(err){ clearTimeout(timer); throw err; });
+  }
+  function deliver(p){
+    return new Promise(function(resolve, reject){
+      var tries = 0;
+      (function attempt(){
+        postJSON(p).then(resolve, function(){
+          tries++;
+          if (tries < 3) setTimeout(attempt, tries * 1200); else reject();
+        });
+      })();
     });
   }
+  function queue(p){
+    var box = load('eh-outbox') || [];
+    if (!box.some(function(x){ return JSON.stringify(x) === JSON.stringify(p); })) box.push(p);
+    store('eh-outbox', box);
+  }
+  (function flushOutbox(){
+    var box = load('eh-outbox');
+    if (!box || !box.length) return;
+    var left = box.slice();
+    box.reduce(function(chain, p){
+      return chain.then(function(){ return postJSON(p).then(function(){ left.splice(left.indexOf(p), 1); store('eh-outbox', left.length ? left : null); }, function(){}); });
+    }, Promise.resolve());
+  })();
 
   function finish(){
     S.done = S.cfg.done(S.a);
@@ -377,19 +463,21 @@
     focusSoon(q);
   }
 
-  function mailtoHref(){
-    var p = payload(), lines = [];
-    for (var k in p){ if (k.charAt(0) !== '_') lines.push(k + ': ' + p[k]); }
-    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(p._subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-  }
   function renderError(wrap){
-    var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, "Your answers didn't send");
+    var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, "We couldn't send that yet");
     wrap.appendChild(q);
-    wrap.appendChild(el('p', {'class': 'flow-hint'}, 'Your connection may have dropped. Your answers are saved on this device. Try again, or email them to us in one tap.'));
-    var retry = el('button', {type: 'button', 'class': 'btn btn-go'}, 'Try again');
-    retry.addEventListener('click', function(){ S.mode = 'step'; S.i = S.cfg.review ? S.cfg.steps.length : S.cfg.steps.length - 1; render(); setTimeout(submit, 0); });
-    var mail = el('a', {'class': 'btn btn-ghost', href: mailtoHref()}, 'Email my answers');
-    foot.appendChild(retry); foot.appendChild(mail);
+    wrap.appendChild(el('p', {'class': 'flow-hint'}, "Your answers are saved. Tap Send again and they'll go straight to our inbox. If your connection is down, we'll send them automatically the next time you open this site."));
+    var retry = el('button', {type: 'button', 'class': 'btn btn-go'}, 'Send again');
+    retry.addEventListener('click', function(){
+      retry.disabled = true; retry.textContent = 'Sending…';
+      var p = payload();
+      deliver(p).then(function(){
+        var box = (load('eh-outbox') || []).filter(function(x){ return JSON.stringify(x) !== JSON.stringify(p); });
+        store('eh-outbox', box.length ? box : null);
+        finish();
+      }, function(){ retry.disabled = false; retry.textContent = 'Send again'; var h = wrap.querySelector('.flow-hint'); if (h) h.textContent = "Still not through. Your answers stay saved here, and we'll keep trying automatically. You can also tap Send again in a moment."; });
+    });
+    foot.appendChild(retry);
     focusSoon(q);
   }
 

@@ -243,8 +243,23 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
 .choice .tick svg{opacity:0;transition:opacity .15s}
 .choice[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent)}
 .choice[aria-pressed=true] .tick svg{opacity:1}
-.swatch{display:flex;gap:3px;flex:none}
-.swatch i{width:12px;height:28px;border-radius:4px}
+.choice-row{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.flow-input.is-first{margin-top:28px}
+.flow-or{margin-top:22px;font-size:15px;color:var(--mute)}
+.choices.quick{margin-top:12px}
+.choices.quick .choice{min-height:52px}
+.choices.pics .choice{flex-direction:column;align-items:stretch;gap:12px;padding:10px 10px 12px}
+.choices.pics .choice-row{padding:0 6px}
+.lookpic{position:relative;display:block;height:96px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.lookpic i,.lookpic b{position:absolute;display:block;font-style:normal}
+.lp-bar{left:10px;right:10px;top:10px;height:4px;border-radius:2px;opacity:.25}
+.lp-h{left:12px;top:22px;font-size:26px;line-height:1;letter-spacing:-0.02em}
+.lp-line{left:12px;width:62%;top:56px;height:5px;border-radius:3px;opacity:.35}
+.lp-line.short{width:40%;top:66px}
+.lp-btn{right:12px;bottom:12px;width:44px;height:16px}
+.lp-other{display:grid;place-items:center;font-size:34px;font-weight:300;color:var(--soft);background:var(--coal-3);border-style:dashed;border-color:#4A4755}
+.flow-area{min-height:140px;resize:vertical;font-size:20px;line-height:1.45;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.flow-area:focus{border-color:var(--accent)}
 .flow-foot{padding:16px 40px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .flow-foot .btn-go{background:var(--accent);color:var(--coal)}
 @media (hover:hover){.flow-foot .btn-go:hover{filter:brightness(1.08)}}
@@ -490,3 +505,6 @@ dialog.viewer[open]{animation:sheetIn .45s var(--ease)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.hero + .start{padding-top:8px}
+.page-hero + .start{padding-top:72px}
