@@ -1,10 +1,10 @@
-id,name,group,category,address,town,phone,rating,reviews,hours,maps_url,social_url,lat,lng,miles,email,status
-paradise-landscape-kc,Paradise Landscape of KC,trades,landscaping,,Kansas City,(913) 907-0111,4.9,56,[],,,,,,wfinholm@gmail.com,sent
-gamboas-lawn,Gamboa's Lawn & Landscaping,trades,landscaping,,De Soto,(913) 360-9731,5.0,8,[],,,,,,gamboaslawn01@gmail.com,sent
-tims-tree-lawn,Tim's Tree & Lawn Service,trades,tree service,,Lawrence,(785) 218-2453,5.0,9,[],,,,,,twieb@yahoo.com,sent
-yard-goat-mowing,Yard Goat Mowing,trades,lawn care,,De Soto,(913) 335-0563,5.0,7,[],,,,,,brettdechant@icloud.com,sent
-aspen-construction,Aspen Construction Services,trades,general contractor,,Tecumseh,(785) 266-7648,5.0,6,[],,,,,,sales@aspentopeka.com,sent
-db-contracting,DB Contracting LLC,trades,general contractor,,Basehor,(913) 226-2099,5.0,4,[],,https://www.facebook.com/,,,,dustin@dbcontractingllc.com,sent
-barks-and-bubbles,Barks and Bubbles,care,dog groomer,,De Soto,(913) 586-5138,5.0,31,[],,,,,,bandbgrooming2013@gmail.com,sent
-bubbles-and-bows,Bubbles and Bows Grooming,care,dog groomer,,Topeka,(785) 390-9990,4.6,24,[],,https://www.facebook.com/,,,,bubblesnbowsgroom@gmail.com,sent
-smokey-dunks-bbq,Smokey Dunks BBQ,food,bbq food truck,,Topeka,(785) 787-0141,4.6,83,[],,,,,,duncanlee234@gmail.com,sent
+id,name,group,category,address,town,phone,rating,reviews,hours,maps_url,social_url,lat,lng,miles,email,status,hq_id
+paradise-landscape-kc,Paradise Landscape of KC,trades,landscaping,,Kansas City,(913) 907-0111,4.9,56,[],,,,,,wfinholm@gmail.com,sent,g138
+gamboas-lawn,Gamboa's Lawn & Landscaping,trades,landscaping,,De Soto,(913) 360-9731,5.0,8,[],,,,,,gamboaslawn01@gmail.com,sent,g139
+tims-tree-lawn,Tim's Tree & Lawn Service,trades,tree service,,Lawrence,(785) 218-2453,5.0,9,[],,,,,,twieb@yahoo.com,sent,g053
+yard-goat-mowing,Yard Goat Mowing,trades,lawn care,,De Soto,(913) 335-0563,5.0,7,[],,,,,,brettdechant@icloud.com,sent,g140
+aspen-construction,Aspen Construction Services,trades,general contractor,,Tecumseh,(785) 266-7648,5.0,6,[],,,,,,sales@aspentopeka.com,sent,g141
+db-contracting,DB Contracting LLC,trades,general contractor,,Basehor,(913) 226-2099,5.0,4,[],,https://www.facebook.com/,,,,dustin@dbcontractingllc.com,sent,g142
+barks-and-bubbles,Barks and Bubbles,care,dog groomer,,De Soto,(913) 586-5138,5.0,31,[],,,,,,bandbgrooming2013@gmail.com,sent,g143
+bubbles-and-bows,Bubbles and Bows Grooming,care,dog groomer,,Topeka,(785) 390-9990,4.6,24,[],,https://www.facebook.com/,,,,bubblesnbowsgroom@gmail.com,sent,g144
+smokey-dunks-bbq,Smokey Dunks BBQ,food,bbq food truck,,Topeka,(785) 787-0141,4.6,83,[],,,,,,duncanlee234@gmail.com,sent,g145
