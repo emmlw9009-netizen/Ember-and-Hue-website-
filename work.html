@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample designs | Ember &amp; Hue</title>
+<meta name="description" content="Sample website designs for bakeries, barbers, florists, repair shops, cafés and lawn care. See each one on a phone and on a computer.">
+<meta name="theme-color" content="#141318">
+<meta property="og:title" content="Sample designs | Ember &amp; Hue">
+<meta property="og:description" content="Sample website designs for bakeries, barbers, florists, repair shops, cafés and lawn care. See each one on a phone and on a computer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Ember &amp; Hue home">
+      <img src="assets/mark.svg" alt="" width="28" height="28">
+      <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="work.html" class="hide-sm" aria-current="page">Work</a>
+      <a href="process.html" class="hide-sm">How it works</a>
+      <a href="pricing.html" class="hide-sm">Pricing</a>
+      <a href="index.html#start" class="hide-sm" data-open="waitlist">Waitlist</a>
+      <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div class="nav-panel" id="nav-panel" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html" aria-current="page">Work</a></li>
+        <li><a href="process.html">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+      <div class="panel-actions">
+        <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
+        <a href="index.html#start" class="btn btn-ghost" data-open="waitlist">Join the waitlist</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 id="page-title">Sample designs</h1>
+      <p>A few of the looks we can make for a local business. Open any of them to see it on a phone and on a computer.</p>
+    </div>
+    <div class="page-mark" data-mark-rows="0"></div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="gallery-title">Gallery</h2>
+      <div class="filters" data-filters role="group" aria-label="Filter by type of business">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="food" aria-pressed="false">Food and drink</button>
+        <button type="button" class="chip" data-filter="beauty" aria-pressed="false">Beauty and barber</button>
+        <button type="button" class="chip" data-filter="shop" aria-pressed="false">Shops</button>
+        <button type="button" class="chip" data-filter="services" aria-pressed="false">Repairs and home services</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="samples" data-samples="all"></div>
+      <p class="sample-note">These are sample designs with made-up businesses, made to show different styles. Your free demo is designed around your own business, with your name, photos and details.</p>
+    </div>
+  </section>
+
+  <section class="section start" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="start-title">Two ways to get started</h2>
+        <p>No forms to wrestle with. One quick question at a time, and you can go back whenever you like.</p>
+      </div>
+      <div class="paths">
+        <div class="path path-demo">
+          <div class="path-mark" data-mark-cols="0-3"></div>
+          <h3>Order a free demo site</h3>
+          <p>Tell us about your business and we'll build a demo homepage and email it to you. Free, with no obligation.</p>
+          <p class="path-meta">8 quick questions, about a minute</p>
+          <button type="button" class="btn btn-ember" data-open="demo">Start my demo</button>
+        </div>
+        <div class="path path-wait">
+          <div class="path-mark" data-mark-cols="4-6"></div>
+          <h3>Join the waitlist</h3>
+          <p>Not ready for a website yet? Leave your email and we'll keep you posted on openings and what we're building next.</p>
+          <p class="path-meta">3 quick questions, about 20 seconds</p>
+          <button type="button" class="btn btn-hue" data-open="waitlist">Join the waitlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Ember &amp; Hue home">
+        <img src="assets/mark.svg" alt="" width="28" height="28">
+        <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
+      </a>
+      <p>Fast, good-looking websites for local businesses.</p>
+      <a class="foot-mail" href="mailto:emberandhue22@gmail.com">emberandhue22@gmail.com</a>
+    </div>
+    <nav aria-labelledby="foot-site">
+      <h2 class="foot-h" id="foot-site">Site</h2>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Sample work</a></li>
+        <li><a href="process.html">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="foot-h">Get started</h2>
+      <ul class="foot-list">
+        <li><a href="index.html#start" data-open="demo">Free demo site</a></li>
+        <li><a href="index.html#start" data-open="waitlist">Join the waitlist</a></li>
+        <li><a href="mailto:emberandhue22@gmail.com">Email us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Legal</h2>
+      <ul class="foot-list">
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> Ember &amp; Hue</span>
+      <span>Made for neighborhood businesses.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/samples.js" defer></script>
+</body>
+</html>

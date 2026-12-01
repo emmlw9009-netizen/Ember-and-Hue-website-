@@ -1,0 +1,435 @@
+(function(){
+  'use strict';
+  var EMAIL = 'emberandhue22@gmail.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The C logo, cell by cell: [column, row, color] on its 7 x 7 grid */
+  var MARK = [
+    [3,0,'#FFE7B0'],[3,1,'#FFD27A'],[4,1,'#C6BEFC'],[2,2,'#F6B042'],[3,2,'#FBC260'],[4,2,'#B3A8FA'],
+    [1,3,'#F29A3E'],[2,3,'#F29A3E'],[3,3,'#F6B042'],[4,3,'#A194F8'],[5,3,'#A194F8'],
+    [0,4,'#E8743B'],[1,4,'#E8743B'],[2,4,'#E8743B'],[3,4,'#F6B042'],[4,4,'#8B7CF6'],[5,4,'#8B7CF6'],[6,4,'#8B7CF6'],
+    [0,5,'#D25A2C'],[1,5,'#D25A2C'],[2,5,'#D25A2C'],[3,5,'#F29A3E'],[4,5,'#6F5FE8'],[5,5,'#6F5FE8'],[6,5,'#6F5FE8'],
+    [1,6,'#A3421A'],[2,6,'#A3421A'],[3,6,'#E8843B'],[4,6,'#5241C4'],[5,6,'#5241C4']
+  ];
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  function markSVG(opts){
+    opts = opts || {};
+    var minRow = opts.minRow || 0, c0 = opts.c0 == null ? 0 : opts.c0, c1 = opts.c1 == null ? 6 : opts.c1;
+    var svg = document.createElementNS(SVGNS, 'svg');
+    var w = (c1 - c0 + 1) * 14;
+    svg.setAttribute('viewBox', (c0 * 14) + ' 0 ' + w + ' 98');
+    svg.setAttribute('aria-hidden', 'true');
+    MARK.forEach(function(m){
+      if (m[0] < c0 || m[0] > c1) return;
+      var r = document.createElementNS(SVGNS, 'rect');
+      r.setAttribute('x', m[0] * 14 + 1); r.setAttribute('y', m[1] * 14 + 1);
+      r.setAttribute('width', 12); r.setAttribute('height', 12); r.setAttribute('rx', 3);
+      if (m[1] >= minRow) { r.setAttribute('fill', m[2]); }
+      else { r.setAttribute('fill', 'none'); r.setAttribute('stroke', '#3A3844'); r.setAttribute('stroke-width', '1'); }
+      svg.appendChild(r);
+    });
+    return svg;
+  }
+  document.querySelectorAll('[data-mark-rows]').forEach(function(el){
+    el.appendChild(markSVG({minRow: +el.getAttribute('data-mark-rows')}));
+  });
+  document.querySelectorAll('[data-mark-cols]').forEach(function(el){
+    var p = el.getAttribute('data-mark-cols').split('-');
+    el.appendChild(markSVG({c0: +p[0], c1: +p[1]}));
+  });
+
+  /* The click-through dialog is added to every page from here, so each page stays identical */
+  (function(){
+    var d = document.createElement('dialog');
+    d.className = 'flow'; d.id = 'flow'; d.setAttribute('aria-labelledby', 'flow-title');
+    d.innerHTML =
+      '<div class="flow-inner">' +
+        '<h2 class="sr-only" id="flow-title">Get started</h2>' +
+        '<div class="flow-top">' +
+          '<div class="flow-bar" aria-hidden="true"><span id="flow-bar"></span></div>' +
+          '<div class="flow-nav">' +
+            '<button type="button" class="icon-btn" id="flow-back" aria-label="Previous question"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' +
+            '<span class="flow-count" id="flow-count" aria-live="polite"></span>' +
+            '<button type="button" class="icon-btn" id="flow-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flow-body" id="flow-body"></div>' +
+        '<div class="flow-foot" id="flow-foot"></div>' +
+        '<label class="hp" aria-hidden="true">Leave this empty <input type="text" id="flow-hp" tabindex="-1" autocomplete="off"></label>' +
+      '</div>';
+    document.body.appendChild(d);
+  })();
+
+  /* Click-through flow */
+  var KINDS = ['Food and drink','Beauty and barber','Shop or florist','Repairs and home services','Health and fitness','Something else'];
+  var FLOWS = {
+    demo: {
+      subject: 'New demo site request',
+      review: true,
+      submitLabel: 'Send my request',
+      steps: [
+        {id:'business', label:'Business', type:'text', q:"What's your business called?", placeholder:"Rosa's Bakery", autocomplete:'organization', err:'Enter your business name to continue.'},
+        {id:'kind', label:'Type of business', type:'choice', q:'What kind of business is it?', options:KINDS},
+        {id:'current', label:'Current website', type:'choice', q:'Do you have a website right now?', options:['No, not yet','Yes, but it needs work','Yes, and I want a new one']},
+        {id:'goal', label:'Main goal', type:'choice', q:'What should your new site do best?', hint:'Pick the one that matters most.', options:['Get more phone calls','Take bookings','Show my menu or services','Sell products online']},
+        {id:'look', label:'Look', type:'choice', q:'Which look feels like you?', options:[
+          {v:'Warm and friendly', sw:['#E8743B','#F6B042','#F3F1EC']},
+          {v:'Clean and modern', sw:['#F3F1EC','#1C1B22','#8B7CF6']},
+          {v:'Bold and loud', sw:['#1C1B22','#F6B042','#E8743B']},
+          {v:'Classic and elegant', sw:['#2B2A33','#C8B59A','#F3F1EC']}
+        ]},
+        {id:'name', label:'Your name', type:'text', q:"Nice. What's your name?", placeholder:'First and last name', autocomplete:'name', err:'Enter your name so we know who to address.'},
+        {id:'email', label:'Email', type:'email', q:'Where should we send your demo?', hint:"We'll email your demo site to this address.", placeholder:'you@business.com', autocomplete:'email'},
+        {id:'phone', label:'Phone', type:'tel', q:"Want a text when it's ready?", hint:"Optional. We'll email you either way.", placeholder:'(555) 555-0123', autocomplete:'tel', optional:true}
+      ],
+      done: function(a){ return {title:'Your demo is on the way', body:'Thanks, ' + firstWord(a.name) + ". We'll start on a demo site for " + a.business + ' and send it to ' + a.email + '.'}; }
+    },
+    waitlist: {
+      subject: 'New waitlist signup',
+      review: false,
+      submitLabel: 'Join the waitlist',
+      steps: [
+        {id:'name', label:'Name', type:'text', q:"What's your first name?", placeholder:'Your first name', autocomplete:'given-name', err:'Enter your first name to continue.'},
+        {id:'email', label:'Email', type:'email', q:'What email should we use?', hint:"We'll only email you about Ember & Hue openings and news.", placeholder:'you@business.com', autocomplete:'email'},
+        {id:'interest', label:'Interested in', type:'choice', q:'What are you most interested in?', options:['A new website','Updating my current site','Monthly site care','Just curious for now']}
+      ],
+      done: function(a){ return {title:"You're on the list", body:'Thanks, ' + firstWord(a.name) + ". We'll email " + a.email + ' when there is news.'}; }
+    }
+  };
+  function firstWord(s){ return String(s || '').trim().split(/\s+/)[0] || 'friend'; }
+
+  var dlg = document.getElementById('flow');
+  var body = document.getElementById('flow-body');
+  var foot = document.getElementById('flow-foot');
+  var bar = document.getElementById('flow-bar');
+  var count = document.getElementById('flow-count');
+  var backBtn = document.getElementById('flow-back');
+  var hp = document.getElementById('flow-hp');
+  var S = {flow:null, cfg:null, i:0, a:{}, dir:1, mode:'step', returnToReview:false, opener:null, sending:false};
+
+  function store(key, val){ try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+  function load(key){ try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch(e){ return null; } }
+  function save(){ store('eh-flow-' + S.flow, S.a); }
+
+  function el(tag, attrs, text){
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs){ if (attrs[k] != null) n.setAttribute(k, attrs[k]); }
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function tickSVG(){
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('width', '12'); s.setAttribute('height', '12'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#141318');
+    p.setAttribute('stroke-width', '3'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    s.appendChild(p); return s;
+  }
+
+  function total(){ return S.cfg.steps.length + (S.cfg.review ? 1 : 0); }
+
+  function open(flow, prefill, opener){
+    if (dlg.open) dlg.close();
+    S.flow = flow; S.cfg = FLOWS[flow]; S.opener = opener || document.activeElement;
+    S.a = load('eh-flow-' + flow) || {};
+    if (prefill) for (var k in prefill){ if (prefill[k]) S.a[k] = prefill[k]; }
+    save();
+    S.mode = 'step'; S.dir = 1; S.returnToReview = false; S.sending = false;
+    S.i = 0;
+    var steps = S.cfg.steps;
+    while (S.i < steps.length && S.a[steps[S.i].id] !== undefined) S.i++;
+    if (S.i >= steps.length) S.i = S.cfg.review ? steps.length : steps.length - 1;
+    dlg.setAttribute('data-flow', flow);
+    document.getElementById('flow-title').textContent = flow === 'demo' ? 'Order a free demo site' : 'Join the waitlist';
+    hp.value = '';
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    render();
+  }
+  function close(){
+    if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+  }
+  dlg.addEventListener('close', function(){
+    if (S.opener && document.contains(S.opener)) { try { S.opener.focus(); } catch(e){} }
+  });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) close(); });
+  document.getElementById('flow-close').addEventListener('click', close);
+  backBtn.addEventListener('click', back);
+
+  function setProgress(){
+    var n = total(), done = S.mode === 'done';
+    bar.style.width = (done ? 100 : Math.round((S.i / n) * 100)) + '%';
+    var isReview = S.cfg.review && S.i === S.cfg.steps.length;
+    if (S.mode === 'done' || S.mode === 'error') count.textContent = '';
+    else count.textContent = isReview ? 'Review' : (S.i + 1) + ' of ' + S.cfg.steps.length;
+    backBtn.classList.toggle('is-hidden', S.i === 0 || S.mode !== 'step');
+  }
+
+  function render(){
+    body.textContent = ''; foot.textContent = '';
+    setProgress();
+    var wrap = el('div', {'class': 'flow-step' + (S.dir < 0 ? ' is-back' : '')});
+    body.appendChild(wrap);
+    body.scrollTop = 0;
+    if (S.mode === 'done') return renderDone(wrap);
+    if (S.mode === 'error') return renderError(wrap);
+    if (S.cfg.review && S.i === S.cfg.steps.length) return renderReview(wrap);
+    var st = S.cfg.steps[S.i];
+    var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, st.q);
+    wrap.appendChild(q);
+    if (st.hint) wrap.appendChild(el('p', {'class': 'flow-hint', id: 'fh'}, st.hint));
+    var focusTarget = q;
+
+    if (st.type === 'choice'){
+      var group = el('div', {'class': 'choices', role: 'group', 'aria-labelledby': 'fq'});
+      st.options.forEach(function(o){
+        var v = typeof o === 'string' ? o : o.v;
+        var b = el('button', {type: 'button', 'class': 'choice', 'aria-pressed': String(S.a[st.id] === v)});
+        if (o.sw){
+          var sw = el('span', {'class': 'swatch', 'aria-hidden': 'true'});
+          o.sw.forEach(function(c){ var i = el('i'); i.style.background = c; sw.appendChild(i); });
+          b.appendChild(sw);
+        }
+        b.appendChild(el('span', null, v));
+        var t = el('span', {'class': 'tick', 'aria-hidden': 'true'}); t.appendChild(tickSVG()); b.appendChild(t);
+        b.addEventListener('click', function(){
+          S.a[st.id] = v; save();
+          group.querySelectorAll('.choice').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+          clearTimeout(S.autoT);
+          S.autoT = setTimeout(next, reduceMotion ? 0 : 280);
+        });
+        group.appendChild(b);
+      });
+      wrap.appendChild(group);
+      wrap.appendChild(el('p', {'class': 'flow-err', id: 'fe', 'aria-live': 'polite'}));
+      var sel = group.querySelector('[aria-pressed="true"]');
+      if (sel) focusTarget = sel;
+    } else {
+      var inp = el('input', {
+        'class': 'flow-input', id: 'fi', type: st.type, placeholder: st.placeholder || '',
+        autocomplete: st.autocomplete || 'off', 'aria-labelledby': 'fq',
+        'aria-describedby': (st.hint ? 'fh ' : '') + 'fe', enterkeyhint: 'next', maxlength: '120',
+        inputmode: st.type === 'email' ? 'email' : (st.type === 'tel' ? 'tel' : null),
+        autocapitalize: st.type === 'text' ? 'words' : 'off', spellcheck: 'false'
+      });
+      inp.value = S.a[st.id] || '';
+      inp.addEventListener('input', function(){
+        S.a[st.id] = inp.value; save();
+        if (inp.getAttribute('aria-invalid') === 'true'){ inp.removeAttribute('aria-invalid'); document.getElementById('fe').textContent = ''; }
+      });
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); next(); } });
+      wrap.appendChild(inp);
+      wrap.appendChild(el('p', {'class': 'flow-err', id: 'fe', 'aria-live': 'polite'}));
+      focusTarget = inp;
+    }
+
+    var last = !S.cfg.review && S.i === S.cfg.steps.length - 1;
+    var go = el('button', {type: 'button', 'class': 'btn btn-go'}, S.returnToReview ? 'Save and review' : (last ? S.cfg.submitLabel : 'Continue'));
+    go.addEventListener('click', next);
+    foot.appendChild(go);
+    if (st.optional){
+      var skip = el('button', {type: 'button', 'class': 'link-btn'}, 'Skip');
+      skip.addEventListener('click', function(){ S.a[st.id] = ''; save(); advance(); });
+      foot.appendChild(skip);
+    }
+    if (st.type !== 'choice'){
+      var hint = el('span', {'class': 'flow-enter'}); hint.appendChild(document.createTextNode('or press '));
+      hint.appendChild(el('kbd', null, 'Enter')); foot.appendChild(hint);
+    }
+    focusSoon(focusTarget);
+  }
+
+  function focusSoon(n){ setTimeout(function(){ try { n.focus({preventScroll: true}); } catch(e){ n.focus(); } }, 30); }
+
+  function validate(st){
+    var v = String(S.a[st.id] == null ? '' : S.a[st.id]).trim();
+    if (st.type === 'choice') return S.a[st.id] ? '' : 'Pick one of the options to continue.';
+    if (st.type === 'email'){
+      if (!v) return 'Enter your email address to continue.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "That email address doesn't look complete. Check it for typos.";
+      return '';
+    }
+    if (st.type === 'tel'){
+      if (!v) return '';
+      if (v.replace(/\D/g, '').length < 7) return 'Enter a phone number with the area code, or skip this step.';
+      return '';
+    }
+    if (!v && !st.optional) return st.err || 'Fill this in to continue.';
+    return '';
+  }
+
+  function next(){
+    if (S.mode !== 'step') return;
+    var st = S.cfg.steps[S.i];
+    if (!st) return;
+    var msg = validate(st);
+    if (msg){
+      var fe = document.getElementById('fe'); if (fe) fe.textContent = msg;
+      var fi = document.getElementById('fi'); if (fi){ fi.setAttribute('aria-invalid', 'true'); fi.focus(); }
+      return;
+    }
+    if (typeof S.a[st.id] === 'string') S.a[st.id] = S.a[st.id].trim();
+    save();
+    advance();
+  }
+  function advance(){
+    S.dir = 1;
+    if (S.returnToReview){ S.returnToReview = false; S.i = S.cfg.steps.length; return render(); }
+    if (S.i < S.cfg.steps.length - 1){ S.i++; return render(); }
+    if (S.cfg.review && S.i === S.cfg.steps.length - 1){ S.i++; return render(); }
+    submit();
+  }
+  function back(){
+    if (S.i === 0 || S.mode !== 'step') return;
+    clearTimeout(S.autoT);
+    S.returnToReview = false; S.dir = -1; S.i--; render();
+  }
+
+  function renderReview(wrap){
+    var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, 'Does this look right?');
+    wrap.appendChild(q);
+    wrap.appendChild(el('p', {'class': 'flow-hint'}, 'Check your answers, then send. You can change anything.'));
+    var dl = el('dl', {'class': 'review'});
+    if (S.a.plan){
+      var pr = el('div', {'class': 'review-row'});
+      pr.appendChild(el('dt', null, 'Plan you clicked')); pr.appendChild(el('dd', null, S.a.plan));
+      dl.appendChild(pr);
+    }
+    S.cfg.steps.forEach(function(st, idx){
+      var row = el('div', {'class': 'review-row'});
+      row.appendChild(el('dt', null, st.label));
+      row.appendChild(el('dd', null, S.a[st.id] ? S.a[st.id] : 'Not given'));
+      var ed = el('button', {type: 'button', 'class': 'link-btn', 'aria-label': 'Change ' + st.label.toLowerCase()}, 'Change');
+      ed.addEventListener('click', function(){ S.returnToReview = true; S.dir = -1; S.i = idx; render(); });
+      row.appendChild(ed);
+      dl.appendChild(row);
+    });
+    wrap.appendChild(dl);
+    var go = el('button', {type: 'button', 'class': 'btn btn-go', id: 'send'}, S.cfg.submitLabel);
+    go.addEventListener('click', submit);
+    foot.appendChild(go);
+    focusSoon(q);
+  }
+
+  function payload(){
+    var p = {_subject: S.cfg.subject + (S.a.business ? ': ' + S.a.business : (S.a.name ? ': ' + S.a.name : '')), _template: 'table', _captcha: 'false', Request: S.flow === 'demo' ? 'Free demo site' : 'Waitlist'};
+    if (S.a.plan) p['Plan clicked'] = S.a.plan;
+    S.cfg.steps.forEach(function(st){ p[st.label] = S.a[st.id] || ''; });
+    if (S.a.email) p._replyto = S.a.email;
+    return p;
+  }
+
+  function submit(){
+    if (S.sending) return;
+    var cfg = S.cfg;
+    for (var k = 0; k < cfg.steps.length; k++){
+      if (validate(cfg.steps[k])){ S.i = k; S.dir = -1; S.mode = 'step'; render(); setTimeout(next, 60); return; }
+    }
+    if (hp.value){ return finish(); }
+    S.sending = true;
+    var btn = foot.querySelector('.btn-go');
+    if (btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 15000);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload()),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Request failed');
+      });
+    }).then(function(){
+      clearTimeout(timer); S.sending = false; finish();
+    }).catch(function(){
+      clearTimeout(timer); S.sending = false; S.mode = 'error'; S.dir = 1; render();
+    });
+  }
+
+  function finish(){
+    S.done = S.cfg.done(S.a);
+    S.mode = 'done'; S.dir = 1;
+    store('eh-flow-' + S.flow, null);
+    render();
+  }
+
+  function renderDone(wrap){
+    var d = el('div', {'class': 'flow-done'});
+    d.appendChild(markSVG());
+    var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, S.done.title);
+    d.appendChild(q);
+    d.appendChild(el('p', {'class': 'flow-hint'}, S.done.body));
+    var acts = el('div', {'class': 'flow-actions'});
+    var ok = el('button', {type: 'button', 'class': 'btn btn-go'}, 'Back to the site');
+    ok.style.background = 'var(--accent)'; ok.style.color = 'var(--coal)';
+    ok.addEventListener('click', close);
+    acts.appendChild(ok);
+    if (S.flow === 'waitlist'){
+      var demo = el('button', {type: 'button', 'class': 'btn btn-ghost'}, 'Get a free demo too');
+      var carry = {name: S.a.name, email: S.a.email};
+      demo.addEventListener('click', function(){ open('demo', carry, S.opener); });
+      acts.appendChild(demo);
+    }
+    d.appendChild(acts);
+    wrap.appendChild(d);
+    focusSoon(q);
+  }
+
+  function mailtoHref(){
+    var p = payload(), lines = [];
+    for (var k in p){ if (k.charAt(0) !== '_') lines.push(k + ': ' + p[k]); }
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(p._subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  function renderError(wrap){
+    var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, "Your answers didn't send");
+    wrap.appendChild(q);
+    wrap.appendChild(el('p', {'class': 'flow-hint'}, 'Your connection may have dropped. Your answers are saved on this device. Try again, or email them to us in one tap.'));
+    var retry = el('button', {type: 'button', 'class': 'btn btn-go'}, 'Try again');
+    retry.addEventListener('click', function(){ S.mode = 'step'; S.i = S.cfg.review ? S.cfg.steps.length : S.cfg.steps.length - 1; render(); setTimeout(submit, 0); });
+    var mail = el('a', {'class': 'btn btn-ghost', href: mailtoHref()}, 'Email my answers');
+    foot.appendChild(retry); foot.appendChild(mail);
+    focusSoon(q);
+  }
+
+  /* Anything with data-open starts a flow; data-plan, data-kind and data-look carry answers in */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-open]');
+    if (!t) return;
+    e.preventDefault();
+    var pre = {};
+    if (t.getAttribute('data-plan')) pre.plan = t.getAttribute('data-plan');
+    if (t.getAttribute('data-kind')) pre.kind = t.getAttribute('data-kind');
+    if (t.getAttribute('data-look')) pre.look = t.getAttribute('data-look');
+    closeMenu();
+    open(t.getAttribute('data-open'), pre, t);
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menu-btn');
+  var menuPanel = document.getElementById('nav-panel');
+  function closeMenu(){
+    if (!menuBtn || menuBtn.getAttribute('aria-expanded') !== 'true') return;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+    menuPanel.hidden = true;
+  }
+  if (menuBtn && menuPanel){
+    menuBtn.addEventListener('click', function(){
+      var openNow = menuBtn.getAttribute('aria-expanded') !== 'true';
+      menuBtn.setAttribute('aria-expanded', String(openNow));
+      menuBtn.setAttribute('aria-label', openNow ? 'Close menu' : 'Open menu');
+      menuPanel.hidden = !openNow;
+      if (openNow){ var first = menuPanel.querySelector('a'); if (first) first.focus(); }
+    });
+    menuPanel.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ closeMenu(); menuBtn.focus(); } });
+    menuPanel.addEventListener('click', function(e){ if (e.target.closest('a')) closeMenu(); });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 760) closeMenu(); });
+  }
+
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  window.EH = {MARK: MARK, markSVG: markSVG, reduceMotion: reduceMotion, openFlow: open, SVGNS: SVGNS};
+})();
