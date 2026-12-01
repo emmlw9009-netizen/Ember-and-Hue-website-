@@ -158,7 +158,9 @@
         if (drag && drag.p === p){
           // position is set by the pointer
         } else if (!p.free){
-          p.vx += (h[0] - p.x) * 0.05 * f; p.vy += (h[1] - p.y) * 0.05 * f;
+          var bob = 0;
+          if (state === 'assembled' && !reduceMotion && !(drag && drag.p === p)) bob = Math.sin(now / 520 + p.m[1] * 0.9) * pitch * 0.09;
+          p.vx += (h[0] - p.x) * 0.05 * f; p.vy += (h[1] + bob - p.y) * 0.05 * f;
           if (pointer.in && pointer.fine && !drag && !reduceMotion){
             var dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
             if (d < R && d > 0.01){ var k = (1 - d / R) * 1.5 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
@@ -192,7 +194,9 @@
         ctx.shadowColor = rgb(p.rgb, 0.55 + flare * 0.3);
         ctx.shadowBlur = size * (0.25 + flare * 0.55 + Math.min(0.6, speed / 30));
         ctx.fillStyle = rgb(col, alpha);
-        var s = (drag && drag.p === p) ? size * 1.12 : size;
+        var breathe = (state === 'assembled' && !reduceMotion && !p.free) ? 1 + 0.045 * Math.sin(now / 700 - p.m[1] * 0.5) : 1;
+        var s = (drag && drag.p === p) ? size * 1.12 : size * breathe;
+        ctx.shadowBlur += (breathe - 1) * size * 6;
         rrect(-s / 2, -s / 2, s, s * 0.24); ctx.fill();
         ctx.restore();
       });
