@@ -5,7 +5,7 @@ SENDER_EMAIL = "emberandhue22@gmail.com"
 SITE_URL = "https://emberandhueapp.vercel.app"
 
 # Required by CAN-SPAM. Nothing is sent while this is empty.
-MAILING_ADDRESS = ""
+MAILING_ADDRESS = "509 Frontier Rd, Lawrence, KS"
 
 # 60 miles around Lawrence, KS
 CENTER = (38.9717, -95.2353)
