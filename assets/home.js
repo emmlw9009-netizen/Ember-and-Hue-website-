@@ -43,7 +43,7 @@
     var pieces = MARK.map(function(m, i){
       var c = colorFor(0, m);
       return {m:m, x:0, y:0, vx:0, vy:0, a:0, va:0, free:false, rejoinAt:0,
-              rgb:c.slice(), to:c.slice(), colorAt:0, born: reduceMotion ? 0 : start + (6 - m[1]) * 70 + Math.random() * 160, placed:false};
+              rgb:c.slice(), to:c.slice(), colorAt:0, born: reduceMotion ? 0 : start + Math.random() * 220, placed:false};
     });
 
     function home(p){ return [cx + (p.m[0] - 3) * pitch, cy + (p.m[1] - 3) * pitch]; }
@@ -61,9 +61,14 @@
           var h = home(p);
           if (reduceMotion){ p.x = h[0]; p.y = h[1]; }
           else {
-            var ang = Math.random() * Math.PI * 2, r = Math.max(W, H) * (0.45 + Math.random() * 0.35);
-            p.x = h[0] + Math.cos(ang) * r; p.y = h[1] + Math.sin(ang) * r;
-            p.a = (Math.random() - 0.5) * 3;
+            // start scattered across the visible hero, then build bottom row first
+            var m2 = size;
+            p.x = m2 + Math.random() * Math.max(1, W - 2 * m2);
+            p.y = m2 + Math.random() * Math.max(1, Math.min(H, window.innerHeight) - 2 * m2);
+            p.a = (Math.random() - 0.5) * 2.4;
+            p.vx = (Math.random() - 0.5) * 1.2; p.vy = (Math.random() - 0.5) * 1.2; p.va = (Math.random() - 0.5) * 0.02;
+            p.free = true;
+            p.rejoinAt = start + 900 + (6 - p.m[1]) * 170 + Math.abs(p.m[0] - 3) * 45 + Math.random() * 60;
           }
           p.placed = true;
         }
