@@ -481,6 +481,76 @@
     focusSoon(q);
   }
 
+  /* How it works: click through the steps while the flame grows */
+  document.querySelectorAll('ol.steps, ol.process').forEach(function(ol, n){
+    var items = Array.prototype.slice.call(ol.children);
+    if (items.length < 2) return;
+    var rows = items.map(function(li){ var m = li.querySelector('[data-mark-rows]'); return m ? +m.getAttribute('data-mark-rows') : 0; });
+    var wrap = document.createElement('div');
+    wrap.className = 'stepper';
+    var flame = document.createElement('button');
+    flame.type = 'button'; flame.className = 'stepper-flame';
+    var svg = markSVG();
+    svg.querySelectorAll('rect').forEach(function(r, i){
+      var m = MARK[i];
+      r.setAttribute('data-row', m[1]); r.setAttribute('data-color', m[2]);
+      r.style.transitionDelay = ((6 - m[1]) * 60) + 'ms';
+    });
+    flame.appendChild(svg);
+    var body = document.createElement('div'); body.className = 'stepper-body';
+    var tabs = document.createElement('div'); tabs.className = 'stepper-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Steps');
+    var panel = document.createElement('div'); panel.className = 'stepper-panel'; panel.setAttribute('role', 'tabpanel'); panel.id = 'stepper-panel-' + n; panel.tabIndex = -1;
+    var navRow = document.createElement('div'); navRow.className = 'stepper-nav';
+    var nextBtn = document.createElement('button'); nextBtn.type = 'button'; nextBtn.className = 'btn btn-ember';
+    var demoBtn = document.createElement('button'); demoBtn.type = 'button'; demoBtn.className = 'btn btn-ember'; demoBtn.textContent = 'Get a free demo site'; demoBtn.setAttribute('data-open', 'demo');
+    var againBtn = document.createElement('button'); againBtn.type = 'button'; againBtn.className = 'btn btn-ghost'; againBtn.textContent = 'Start over';
+    var tabBtns = items.map(function(li, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'stepper-tab-' + n + '-' + i; b.setAttribute('aria-controls', panel.id);
+      b.textContent = 'Step ' + (i + 1);
+      b.addEventListener('click', function(){ go(i, true); });
+      tabs.appendChild(b);
+      return b;
+    });
+    tabs.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = cur + (e.key === 'ArrowRight' ? 1 : -1);
+      if (i < 0 || i >= items.length) return;
+      e.preventDefault(); go(i, false); tabBtns[i].focus();
+    });
+    var cur = 0;
+    function go(i, focusPanel){
+      cur = i;
+      tabBtns.forEach(function(b, k){ b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('done', k < i); });
+      panel.setAttribute('aria-labelledby', tabBtns[i].id);
+      var c = items[i].cloneNode(true);
+      c.querySelectorAll('[data-mark-rows], .step-mark, .step-n').forEach(function(x){ x.remove(); });
+      panel.innerHTML = '';
+      var inner = document.createElement('div'); inner.className = 'stepper-content';
+      while (c.firstChild) inner.appendChild(c.firstChild);
+      panel.appendChild(inner);
+      svg.querySelectorAll('rect').forEach(function(r){
+        var lit = +r.getAttribute('data-row') >= rows[i];
+        r.setAttribute('fill', lit ? r.getAttribute('data-color') : 'transparent');
+        r.setAttribute('stroke', lit ? 'transparent' : '#3A3844');
+        r.classList.toggle('lit', lit);
+      });
+      navRow.innerHTML = '';
+      if (i < items.length - 1){ nextBtn.textContent = 'Next: step ' + (i + 2); navRow.appendChild(nextBtn); }
+      else { navRow.appendChild(demoBtn); navRow.appendChild(againBtn); }
+      flame.setAttribute('aria-label', i < items.length - 1 ? 'Grow the flame: go to step ' + (i + 2) : 'Start the steps over');
+      if (focusPanel) { try { panel.focus({preventScroll: true}); } catch(e){} }
+    }
+    nextBtn.addEventListener('click', function(){ go(Math.min(cur + 1, items.length - 1), true); });
+    againBtn.addEventListener('click', function(){ go(0, true); tabBtns[0].focus(); });
+    flame.addEventListener('click', function(){ go(cur < items.length - 1 ? cur + 1 : 0, false); });
+    body.appendChild(tabs); body.appendChild(panel); body.appendChild(navRow);
+    wrap.appendChild(flame); wrap.appendChild(body);
+    ol.parentNode.insertBefore(wrap, ol);
+    ol.hidden = true;
+    go(0, false);
+  });
+
   /* Anything with data-open starts a flow; data-plan, data-kind and data-look carry answers in */
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('[data-open]');

@@ -282,43 +282,4 @@
     layout();
   })();
 
-  /* Phone sketch */
-  var TYPES = {
-    bakery:  {bg:'#E8743B', ink:'#2B2A33', open:'Open today 7am–3pm', tag:'Fresh bread and pastries, baked every morning on Main Street.', cta:'Call to order', h:'Popular',
-              list:[['Sourdough loaf','$8'],['Cinnamon buns','$4'],['Custom cakes','from $45']], kind:'Food and drink'},
-    barber:  {bg:'#2B2A33', ink:'#F6B042', open:'Open today 9am–7pm', tag:'Classic cuts and hot-towel shaves. Walk-ins welcome.', cta:'Book a chair', h:'Services',
-              list:[['Haircut','$30'],['Beard trim','$18'],['Cut + shave','$45']], kind:'Beauty and barber'},
-    florist: {bg:'#C8D9B8', ink:'#2B2A33', open:'Open today 10am–6pm', tag:'Seasonal bouquets, wedding flowers and same-day delivery.', cta:'Order flowers', h:'This week',
-              list:[['Market bouquet','$35'],['Potted orchid','$42'],['Local delivery','$10']], kind:'Shop or florist'},
-    repair:  {bg:'#3F5C7A', ink:'#ECEBF0', open:'Open today 8am–5pm', tag:'Phones, laptops and small appliances fixed while you wait.', cta:'Get a quote', h:'Common fixes',
-              list:[['Screen repair','from $79'],['Battery swap','$59'],['Diagnostics','Free']], kind:'Repairs and home services'},
-    cafe:    {bg:'#F6B042', ink:'#2B2A33', open:'Open today 6:30am–4pm', tag:'Good coffee, good company, and the best window seat on the block.', cta:'See the menu', h:'Favorites',
-              list:[['Latte','$5'],['Breakfast sandwich','$9'],['Cold brew','$5.50']], kind:'Food and drink'}
-  };
-  var bizName = document.getElementById('biz-name');
-  var screen = document.getElementById('screen');
-  function currentType(){ var c = document.querySelector('input[name="type"]:checked'); return TYPES[c ? c.value : 'bakery']; }
-  function renderPhone(){
-    var t = currentType();
-    screen.style.setProperty('--s-bg', t.bg);
-    screen.style.setProperty('--s-ink', t.ink);
-    document.getElementById('s-name').textContent = bizName.value.trim() || 'Your business';
-    document.getElementById('s-open').textContent = t.open;
-    document.getElementById('s-tag').textContent = t.tag;
-    document.getElementById('s-a1').textContent = t.cta;
-    document.getElementById('s-h').textContent = t.h;
-    var ul = document.getElementById('s-list'); ul.textContent = '';
-    t.list.forEach(function(r){
-      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b');
-      a.textContent = r[0]; b.textContent = r[1]; li.appendChild(a); li.appendChild(b); ul.appendChild(li);
-    });
-  }
-  bizName.addEventListener('input', renderPhone);
-  document.querySelectorAll('input[name="type"]').forEach(function(r){ r.addEventListener('change', renderPhone); });
-  renderPhone();
-
-  document.getElementById('make-real').addEventListener('click', function(e){
-    var c = document.querySelector('input[name="type"]:checked');
-    open('demo', {business: bizName.value.trim(), kind: TYPES[c ? c.value : 'bakery'].kind}, e.currentTarget);
-  });
 })();

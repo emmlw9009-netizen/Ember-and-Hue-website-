@@ -25,10 +25,10 @@
       <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="work.html" class="hide-sm">Work</a>
+      <a href="index.html" class="hide-sm" aria-current="page">Home</a>
+      <a href="work.html" class="hide-sm">Templates</a>
       <a href="process.html" class="hide-sm">How it works</a>
       <a href="pricing.html" class="hide-sm">Pricing</a>
-      <a href="index.html#start" class="hide-sm" data-open="waitlist">Waitlist</a>
       <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo</a>
       <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
         <svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
@@ -40,13 +40,12 @@
     <div class="wrap">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="work.html">Work</a></li>
+        <li><a href="work.html">Templates</a></li>
         <li><a href="process.html">How it works</a></li>
         <li><a href="pricing.html">Pricing</a></li>
       </ul>
       <div class="panel-actions">
         <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
-        <a href="index.html#start" class="btn btn-ghost" data-open="waitlist">Join the waitlist</a>
       </div>
     </div>
   </div>
@@ -61,7 +60,6 @@
         <p class="hero-sub">Ember &amp; Hue designs and builds fast, good-looking websites for local businesses, so a search turns into a visit, a call or a booking.</p>
         <div class="hero-actions">
           <a href="#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
-          <a href="#start" class="btn btn-ghost" data-open="waitlist">Join the waitlist</a>
         </div>
         <p class="hero-note">The demo is free. You don't pay anything until you've seen a version you like.</p>
       </div>
@@ -105,52 +103,6 @@
   </section>
 
 
-  <section class="section try" id="try" aria-labelledby="try-title">
-    <div class="wrap">
-      <div>
-        <div class="section-head">
-          <h2 id="try-title">See it on your phone first</h2>
-          <p>Type your business name and pick a type. This is a quick sketch. Your real demo uses your own photos and details.</p>
-        </div>
-        <form class="builder" id="builder" onsubmit="return false">
-          <label for="biz-name">Your business name</label>
-          <input id="biz-name" type="text" maxlength="32" value="Rosa's Bakery" autocomplete="organization">
-          <fieldset class="types">
-            <legend>What kind of business?</legend>
-            <input type="radio" name="type" id="t-bakery" value="bakery" checked><label for="t-bakery">Bakery</label>
-            <input type="radio" name="type" id="t-barber" value="barber"><label for="t-barber">Barber</label>
-            <input type="radio" name="type" id="t-florist" value="florist"><label for="t-florist">Florist</label>
-            <input type="radio" name="type" id="t-repair" value="repair"><label for="t-repair">Repair shop</label>
-            <input type="radio" name="type" id="t-cafe" value="cafe"><label for="t-cafe">Café</label>
-          </fieldset>
-          <div class="builder-foot">
-            <button type="button" class="btn btn-ember" id="make-real">Make my real demo</button>
-            <small>We'll carry over your name and business type.</small>
-          </div>
-        </form>
-      </div>
-
-      <div class="stage">
-        <div class="phone" role="img" aria-label="Phone showing a sample homepage for your business">
-          <div class="screen" id="screen">
-            <div class="notch"><span></span></div>
-            <div class="s-top">
-              <div class="s-bar"><span class="s-open" id="s-open">Open today 7am–3pm</span><span>Menu</span></div>
-              <div class="s-name" id="s-name">Rosa's Bakery</div>
-              <p class="s-tag" id="s-tag">Fresh bread and pastries, baked every morning on Main Street.</p>
-              <div class="s-actions"><span class="a1" id="s-a1">Call to order</span><span class="a2">Directions</span></div>
-            </div>
-            <div class="s-body">
-              <p class="s-h" id="s-h">Popular</p>
-              <ul class="s-list" id="s-list"></ul>
-              <div class="s-map" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section why" aria-labelledby="why-title">
     <div class="wrap">
       <div class="section-head">
@@ -168,11 +120,11 @@
   <section class="section" id="samples" aria-labelledby="samples-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="samples-title">A taste of what we make</h2>
-        <p>Sample designs for different kinds of businesses. Open one to see it on a phone and on a computer.</p>
+        <h2 id="samples-title">Start from a template</h2>
+        <p>Pick a look you like and we'll make it yours. Open one to see it on a phone and on a computer.</p>
       </div>
       <div class="samples" data-samples="bakery,barber,lawn"></div>
-      <a class="more" href="work.html">See all sample designs</a>
+      <a class="more" href="work.html">See all templates</a>
     </div>
   </section>
 
@@ -227,8 +179,9 @@
         </article>
         <article class="plan">
           <h3>Care plan</h3>
-          <p class="price"><sup>$</sup>520.00</p>
-          <p class="plan-desc">Hosting and small updates, so your site stays current.</p>
+          <p class="price"><sup>$</sup>500</p>
+          <p class="price-sub">then $25 a month</p>
+          <p class="plan-desc">We keep your site up to date and do any work on it you want.</p>
           <a href="index.html#start" class="btn btn-line-ink plan-cta" data-open="demo" data-plan="Care plan">Add the Care plan</a>
         </article>
       </div>
@@ -252,7 +205,7 @@
       <h2 class="foot-h" id="foot-site">Site</h2>
       <ul class="foot-list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="work.html">Sample work</a></li>
+        <li><a href="work.html">Templates</a></li>
         <li><a href="process.html">How it works</a></li>
         <li><a href="pricing.html">Pricing</a></li>
       </ul>
