@@ -235,7 +235,7 @@
           S.a[st.id] = v; save();
           box.value = '';
           group.querySelectorAll('.choice').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-          S.autoT = setTimeout(next, reduceMotion ? 0 : 280);
+          var fe = document.getElementById('fe'); if (fe) fe.textContent = '';
         });
         group.appendChild(b);
       });
@@ -549,6 +549,21 @@
     ol.parentNode.insertBefore(wrap, ol);
     ol.hidden = true;
     go(0, false);
+  });
+
+  /* Press feedback: a soft ripple from where you tap */
+  document.addEventListener('pointerdown', function(e){
+    if (reduceMotion || e.button > 0) return;
+    var t = e.target.closest && e.target.closest('.btn, .choice, .chip, .seg button, .stepper-tabs button, .sample');
+    if (!t) return;
+    var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+    var rip = document.createElement('span');
+    rip.className = 'ripple';
+    rip.style.width = rip.style.height = d + 'px';
+    rip.style.left = (e.clientX - r.left - d / 2) + 'px';
+    rip.style.top = (e.clientY - r.top - d / 2) + 'px';
+    t.appendChild(rip);
+    setTimeout(function(){ rip.remove(); }, 650);
   });
 
   /* Anything with data-open starts a flow; data-plan, data-kind and data-look carry answers in */
