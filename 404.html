@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Ember &amp; Hue</title>
+<meta name="description" content="This page could not be found.">
+<meta name="theme-color" content="#141318">
+<meta property="og:title" content="Page not found | Ember &amp; Hue">
+<meta property="og:description" content="This page could not be found.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ember &amp; Hue home">
+      <img src="/assets/mark.svg" alt="" width="28" height="28">
+      <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="hide-sm">Home</a>
+      <a href="/work.html" class="hide-sm">Templates</a>
+      <a href="/process.html" class="hide-sm">How it works</a>
+      <a href="/pricing.html" class="hide-sm">Pricing</a>
+      <a href="/pricing.html" class="btn btn-ghost hide-sm">Buy a website</a>
+      <a href="/#start" class="btn btn-ember" data-open="demo">Get a free demo</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div class="nav-panel" id="nav-panel" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work.html">Templates</a></li>
+        <li><a href="/process.html">How it works</a></li>
+        <li><a href="/pricing.html">Pricing</a></li>
+      </ul>
+      <div class="panel-actions">
+        <a href="/#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
+        <a href="/pricing.html" class="btn btn-ghost">Buy a website</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lost" aria-labelledby="page-title">
+    <div class="wrap">
+      <div>
+        <h1 id="page-title">This page went to pieces.</h1>
+        <p>We couldn't find the page you were looking for. It may have moved, or the link may have a typo.</p>
+        <div class="hero-actions">
+          <a href="/" class="btn btn-ember">Back to home</a>
+          <a href="/work.html" class="btn btn-ghost">See templates</a>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="lost-mark" id="lost-mark" aria-label="Put the logo back together"></button>
+        <p class="lost-hint" id="lost-hint">Click the pieces to put them back together.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+  document.addEventListener('DOMContentLoaded', function(){
+    var b = document.getElementById('lost-mark'), hint = document.getElementById('lost-hint');
+    if (!window.EH) return;
+    var svg = window.EH.markSVG();
+    svg.style.overflow = 'visible';
+    svg.querySelectorAll('rect').forEach(function(r, i){
+      var a = (i * 2.399) % (Math.PI * 2), d = 5 + (i * 7) % 12;
+      r.style.transformBox = 'fill-box'; r.style.transformOrigin = 'center';
+      r.style.transform = 'translate(' + (Math.cos(a) * d).toFixed(1) + 'px,' + (Math.sin(a) * d).toFixed(1) + 'px) rotate(' + ((i * 37) % 90 - 45) + 'deg)';
+    });
+    b.appendChild(svg);
+    b.addEventListener('click', function(){
+      var whole = b.classList.toggle('whole');
+      b.setAttribute('aria-label', whole ? 'Break the logo apart again' : 'Put the logo back together');
+      hint.textContent = whole ? 'Much better. Click again to break it.' : 'Click the pieces to put them back together.';
+    });
+  });
+  </script>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="Ember &amp; Hue home">
+        <img src="/assets/mark.svg" alt="" width="28" height="28">
+        <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
+      </a>
+      <p>Fast, good-looking websites for local businesses.</p>
+      <a class="foot-mail" href="mailto:emberandhue22@gmail.com">emberandhue22@gmail.com</a>
+    </div>
+    <nav aria-labelledby="foot-site">
+      <h2 class="foot-h" id="foot-site">Site</h2>
+      <ul class="foot-list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/work.html">Templates</a></li>
+        <li><a href="/process.html">How it works</a></li>
+        <li><a href="/pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="foot-h">Get started</h2>
+      <ul class="foot-list">
+        <li><a href="/#start" data-open="demo">Free demo site</a></li>
+        <li><a href="/#start" data-open="waitlist">Join the waitlist</a></li>
+        <li><a href="mailto:emberandhue22@gmail.com">Email us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Legal</h2>
+      <ul class="foot-list">
+        <li><a href="/privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> Ember &amp; Hue</span>
+      <span>Made for neighborhood businesses.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
