@@ -43,16 +43,17 @@ if (!$lines) reply(false, 400, 'Nothing to send.');
 
 $to = 'emberandhue22@gmail.com';
 $subject = clean_line($data['_subject'] ?? 'New website request', 150);
+// emberandhue.com publishes "v=spf1 -all" and DMARC p=reject (it has no email service),
+// so mail must not claim to be from @emberandhue.com or Gmail rejects it. Let Hostinger
+// send from its own server address, which it is allowed to send for.
 $host = 'emberandhue.com';
-$from = 'website@emberandhue.com';
 
 $body = implode("\n", $lines) . "\n\n--\nSent from " . $host . ' on ' . date('M j, Y g:i A T') . "\nReply to this email to answer them directly.\n";
-$headers = 'From: Ember & Hue Website <' . $from . ">\r\n"
-         . "MIME-Version: 1.0\r\n"
+$headers = "MIME-Version: 1.0\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\n";
 $replyTo = $data['_replyto'] ?? '';
 if (is_string($replyTo) && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $headers .= 'Reply-To: ' . $replyTo . "\r\n";
 
-$sent = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $from);
+$sent = @mail($to, '=?UTF-8?B?' . base64_encode('Ember & Hue website: ' . $subject) . '?=', $body, $headers);
 if (!$sent) reply(false, 500, 'The server could not send the email.');
 reply(true);
