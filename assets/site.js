@@ -409,11 +409,28 @@
       });
     }, function(err){ clearTimeout(timer); throw err; });
   }
+  /* First choice: our own server (api/send.php on Hostinger). Backup: FormSubmit. */
+  function postLocal(p){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
+    return fetch('/api/send.php', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(p),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      clearTimeout(timer);
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Local send failed');
+      });
+    }, function(err){ clearTimeout(timer); throw err; });
+  }
+  function sendOnce(p){ return postLocal(p).catch(function(){ return postJSON(p); }); }
   function deliver(p){
     return new Promise(function(resolve, reject){
       var tries = 0;
       (function attempt(){
-        postJSON(p).then(resolve, function(){
+        sendOnce(p).then(resolve, function(){
           tries++;
           if (tries < 3) setTimeout(attempt, tries * 1200); else reject();
         });
@@ -430,7 +447,7 @@
     if (!box || !box.length) return;
     var left = box.slice();
     box.reduce(function(chain, p){
-      return chain.then(function(){ return postJSON(p).then(function(){ left.splice(left.indexOf(p), 1); store('eh-outbox', left.length ? left : null); }, function(){}); });
+      return chain.then(function(){ return sendOnce(p).then(function(){ left.splice(left.indexOf(p), 1); store('eh-outbox', left.length ? left : null); }, function(){}); });
     }, Promise.resolve());
   })();
 
