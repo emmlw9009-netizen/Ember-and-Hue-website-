@@ -2,7 +2,8 @@
 
 SENDER_NAME = "Elijah"
 SENDER_EMAIL = "emberandhue22@gmail.com"
-SITE_URL = "https://emberandhueapp.vercel.app"
+SITE_URL = "https://emberandhueapp.vercel.app"  # hosts the /p/<slug>/ previews
+COMPANY_URL = "https://emberandhue.com/"  # our own website, in every email
 
 # Required by CAN-SPAM. Nothing is sent while this is empty.
 MAILING_ADDRESS = "509 Frontier Rd, Lawrence, KS"

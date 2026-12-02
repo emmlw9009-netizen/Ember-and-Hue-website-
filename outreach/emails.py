@@ -45,12 +45,13 @@ I was looking at {noun} in {town} and came across {name}.{praise} I couldn't fin
 
 {url(lead)}
 
-It's free to look at, no strings. If you like it, we can make it yours with your own photos and details. A one-page site is $299.99 and a full site with a few pages is $499.99, and you don't pay anything until you've seen a version you're happy with.
+It's free to look at, no strings. If you like it, we can make it yours with your own photos and details. A one-page site is $299.99 and a full site with a few pages is $499.99, and you don't pay anything until you've seen a version you're happy with. You can see more of our work at {config.COMPANY_URL}
 
 Either way, hope business is good.
 
 {config.SENDER_NAME}
 Ember & Hue
+{config.COMPANY_URL}
 {config.SENDER_EMAIL}
 
 --
@@ -71,6 +72,7 @@ Happy to change anything if you'd like to see a different look. Just reply here.
 
 {config.SENDER_NAME}
 Ember & Hue
+{config.COMPANY_URL}
 
 --
 {config.MAILING_ADDRESS}
