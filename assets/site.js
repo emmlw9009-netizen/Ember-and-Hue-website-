@@ -409,7 +409,7 @@
       });
     }, function(err){ clearTimeout(timer); throw err; });
   }
-  /* First choice: our own server (api/send.php on Hostinger). Backup: FormSubmit. */
+  /* Backup: our own server (api/send.php on Hostinger). */
   function postLocal(p){
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
@@ -425,7 +425,8 @@
       });
     }, function(err){ clearTimeout(timer); throw err; });
   }
-  function sendOnce(p){ return postLocal(p).catch(function(){ return postJSON(p); }); }
+  // FormSubmit lands in the inbox; the site's own PHP mailer is the backup.
+  function sendOnce(p){ return postJSON(p).catch(function(){ return postLocal(p); }); }
   function deliver(p){
     return new Promise(function(resolve, reject){
       var tries = 0;
