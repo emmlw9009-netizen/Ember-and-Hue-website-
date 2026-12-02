@@ -360,6 +360,9 @@ dialog.flow[open]{animation:sheetIn .45s var(--ease)}
 .flow-input.is-first{margin-top:28px}
 .flow-or{margin-top:22px;font-size:15px;color:var(--mute)}
 .choices.quick{margin-top:12px}
+.choice-sub{display:block;margin-top:3px;font-size:.82em;font-weight:400;opacity:.68;line-height:1.35}
+.choices.multi .tick{border-radius:6px}
+.flow-ref{margin-top:14px;font-size:.85rem;letter-spacing:.04em;opacity:.7;font-variant-numeric:tabular-nums}
 .choices.quick .choice{min-height:52px}
 .choices.pics .choice{flex-direction:column;align-items:stretch;gap:12px;padding:10px 10px 12px}
 .choices.pics .choice-row{padding:0 6px}

@@ -54,12 +54,23 @@ AddDefaultCharset UTF-8
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Browsers must always use HTTPS here
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # No other site may put these pages in a frame (clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Only our own scripts run. The two hashes are the small inline scripts in 404.html and the
+  # /p/ preview pages; tools/package-hostinger.sh refuses to build if an inline script changes.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-bwljqZDQgkqfjDeCdb9seQ5oJCC4wUg73YQMHJocG3I=' 'sha256-PK6MslRWUaBe3YbKOqsIo5DLeF/mvruGn54RuT+7zQw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self'; connect-src 'self' https://formsubmit.co; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
 
 # Keep notes and scripts private if they are ever uploaded by mistake
-<FilesMatch "\.(md|py|sh|csv|json)$">
+<FilesMatch "(\.(md|py|sh|csv|json|zip|bak|log|ini|sql|env)|~)$">
   Require all denied
 </FilesMatch>

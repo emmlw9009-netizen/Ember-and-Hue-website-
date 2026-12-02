@@ -1,7 +1,7 @@
 (function(){
   'use strict';
-  var EMAIL = 'emberandhue22@gmail.com';
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+  // FormSubmit's private alias for our inbox (activated for emberandhue.com).
+  var ENDPOINT = 'https://formsubmit.co/ajax/692f753dd37952cdff36dddc3716bd4c';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* The C logo, cell by cell: [column, row, color] on its 7 x 7 grid */
@@ -64,8 +64,44 @@
 
   /* Click-through flow */
   var KINDS = ['Food and drink','Beauty and barber','Shop or florist','Repairs and home services','Health and fitness','Something else'];
+  var GOAL_STEP = {id:'goal', label:'Goals', type:'multi', q:'What should your new site do best?', hint:'Pick all that apply.', options:['Get more phone calls','Take bookings and appointments','Show my menu or services','Sell products online','Show up on Google','Look more professional',{v:'Something else', other:true, placeholder:'Tell us what else it should do'}]};
+  var LOOK_STEP = {id:'look', label:'Look', type:'choice', q:'Which look feels like you?', options:[
+    {v:'Warm and friendly', pic:{bg:'#FFF4E8', ink:'#3B2418', ac:'#D9622B', f:"'Fraunces',Georgia,serif", r:'999px'}},
+    {v:'Clean and modern', pic:{bg:'#FFFFFF', ink:'#111827', ac:'#2563EB', f:"'Geist',system-ui,sans-serif", r:'6px'}},
+    {v:'Bold and loud', pic:{bg:'#15151A', ink:'#F5F1E8', ac:'#F6B042', f:"'Bricolage Grotesque','Arial Black',sans-serif", r:'3px', w:'800'}},
+    {v:'Classic and elegant', pic:{bg:'#F5F2EA', ink:'#2A2E26', ac:'#2F4A3A', f:"'Fraunces',Georgia,serif", r:'0', w:'400'}},
+    {v:'Something else', other:true, placeholder:'Describe the look you want'}
+  ]};
   var FLOWS = {
+    buy: {
+      title: 'Buy a website',
+      request: 'Website order',
+      subject: 'New website order',
+      review: true,
+      submitLabel: 'Place my order',
+      steps: [
+        {id:'plan', label:'Plan', type:'choice', q:'Which plan would you like?', hint:'Not sure? Pick the last option and we will help you choose.', options:[
+          {v:'Starter', sub:'$299.99 one-time'},
+          {v:'Full site', sub:'$499.99 one-time'},
+          {v:'Full site + Care', sub:'$499.99, then $25 a month. Most chosen'},
+          {v:'Help me choose', sub:"We'll recommend the right plan"}
+        ]},
+        {id:'business', label:'Business', type:'text', q:"What's your business called?", placeholder:"Rosa's Bakery", autocomplete:'organization', err:'Enter your business name to continue.'},
+        {id:'kind', label:'Type of business', type:'choice', typeFirst:true, q:'What kind of business is it?', placeholder:'For example: dog grooming, auto shop', hint:'Type it in your own words, or tap one below.', options:['Restaurant or café','Salon or barber','Home services','Retail shop']},
+        {id:'current', label:'Current website', type:'choice', q:'Do you have a website right now?', options:['No, not yet','Yes, but it needs work','Yes, and I want a new one']},
+        GOAL_STEP,
+        LOOK_STEP,
+        {id:'timing', label:'Timeline', type:'choice', q:'When would you like your site live?', options:['As soon as possible','Within a month','In one to three months','No set date yet']},
+        {id:'notes', label:'Notes', type:'textarea', optional:true, q:'Anything else we should know?', hint:'Optional. Pages you need, colors, websites you like, or anything else.', placeholder:'Type your notes here'},
+        {id:'name', label:'Your name', type:'text', q:"What's your name?", placeholder:'First and last name', autocomplete:'name', err:'Enter your name so we know who to address.'},
+        {id:'email', label:'Email', type:'email', q:'Where should we send your estimate?', hint:"We'll email your full estimate and cost breakdown to this address.", placeholder:'you@business.com', autocomplete:'email'},
+        {id:'phone', label:'Phone', type:'tel', q:'Best phone number to reach you?', hint:'Optional, but it helps if we have a quick question.', placeholder:'(555) 555-0123', autocomplete:'tel', optional:true}
+      ],
+      done: function(a){ return {title:'Thank you for your order', body:'Thanks, ' + firstWord(a.name) + ". We've received your order for " + a.business + " and we're getting started. We'll be in touch soon at " + a.email + ' with a full estimate and a clear breakdown of all costs. Nothing is charged until you have reviewed and approved it.', ref: a.ref}; }
+    },
     demo: {
+      title: 'Order a free demo site',
+      request: 'Free demo site',
       subject: 'New demo site request',
       review: true,
       submitLabel: 'Send my request',
@@ -73,14 +109,8 @@
         {id:'business', label:'Business', type:'text', q:"What's your business called?", placeholder:"Rosa's Bakery", autocomplete:'organization', err:'Enter your business name to continue.'},
         {id:'kind', label:'Type of business', type:'choice', typeFirst:true, q:'What kind of business is it?', placeholder:'For example: dog grooming, auto shop', hint:'Type it in your own words, or tap one below.', options:['Restaurant or café','Salon or barber','Home services','Retail shop']},
         {id:'current', label:'Current website', type:'choice', q:'Do you have a website right now?', options:['No, not yet','Yes, but it needs work','Yes, and I want a new one']},
-        {id:'goal', label:'Main goal', type:'choice', q:'What should your new site do best?', hint:'Pick the one that matters most.', options:['Get more phone calls','Take bookings','Show my menu or services','Sell products online',{v:'Something else', other:true, placeholder:'Tell us in a few words'}]},
-        {id:'look', label:'Look', type:'choice', q:'Which look feels like you?', options:[
-          {v:'Warm and friendly', pic:{bg:'#FFF4E8', ink:'#3B2418', ac:'#D9622B', f:"'Fraunces',Georgia,serif", r:'999px'}},
-          {v:'Clean and modern', pic:{bg:'#FFFFFF', ink:'#111827', ac:'#2563EB', f:"'Geist',system-ui,sans-serif", r:'6px'}},
-          {v:'Bold and loud', pic:{bg:'#15151A', ink:'#F5F1E8', ac:'#F6B042', f:"'Bricolage Grotesque','Arial Black',sans-serif", r:'3px', w:'800'}},
-          {v:'Classic and elegant', pic:{bg:'#F5F2EA', ink:'#2A2E26', ac:'#2F4A3A', f:"'Fraunces',Georgia,serif", r:'0', w:'400'}},
-          {v:'Something else', other:true, placeholder:'Describe the look you want'}
-        ]},
+        GOAL_STEP,
+        LOOK_STEP,
         {id:'notes', label:'Notes', type:'textarea', optional:true, q:'Anything else we should know?', hint:'Optional. Ideas, colors, websites you like, or anything on your mind.', placeholder:'Type your notes here'},
         {id:'name', label:'Your name', type:'text', q:"Nice. What's your name?", placeholder:'First and last name', autocomplete:'name', err:'Enter your name so we know who to address.'},
         {id:'email', label:'Email', type:'email', q:'Where should we send your demo?', hint:"We'll email your demo site to this address.", placeholder:'you@business.com', autocomplete:'email'},
@@ -89,6 +119,8 @@
       done: function(a){ return {title:'Your demo is on the way', body:'Thanks, ' + firstWord(a.name) + ". We'll start on a demo site for " + a.business + ' and send it to ' + a.email + '.'}; }
     },
     waitlist: {
+      title: 'Join the waitlist',
+      request: 'Waitlist',
       subject: 'New waitlist signup',
       review: false,
       submitLabel: 'Join the waitlist',
@@ -101,6 +133,21 @@
     }
   };
   function firstWord(s){ return String(s || '').trim().split(/\s+/)[0] || 'friend'; }
+  // Multi-select answers are kept as a list; older saved answers may still be plain text.
+  function multiVal(id){
+    var v = S.a[id];
+    if (Array.isArray(v)) return v.slice();
+    if (typeof v === 'string' && v){ S.a[id + 'Other'] = S.a[id + 'Other'] || v; return ['__other']; }
+    return [];
+  }
+  function answerText(st){
+    if (st.type === 'multi'){
+      var other = String(S.a[st.id + 'Other'] || '').trim();
+      return multiVal(st.id).map(function(x){ return x === '__other' ? other : x; }).filter(Boolean).join(', ');
+    }
+    return S.a[st.id] ? String(S.a[st.id]) : '';
+  }
+  function hasStep(id){ return S.cfg.steps.some(function(st){ return st.id === id; }); }
 
   var dlg = document.getElementById('flow');
   var body = document.getElementById('flow-body');
@@ -144,7 +191,7 @@
     while (S.i < steps.length && S.a[steps[S.i].id] !== undefined) S.i++;
     if (S.i >= steps.length) S.i = S.cfg.review ? steps.length : steps.length - 1;
     dlg.setAttribute('data-flow', flow);
-    document.getElementById('flow-title').textContent = flow === 'demo' ? 'Order a free demo site' : 'Join the waitlist';
+    document.getElementById('flow-title').textContent = S.cfg.title;
     hp.value = '';
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     render();
@@ -221,7 +268,9 @@
           b.appendChild(pe);
         }
         var row = el('span', {'class': 'choice-row'});
-        row.appendChild(el('span', null, v));
+        var lab = el('span', null, v);
+        if (o.sub){ lab.appendChild(el('small', {'class': 'choice-sub'}, o.sub)); }
+        row.appendChild(lab);
         var t = el('span', {'class': 'tick', 'aria-hidden': 'true'}); t.appendChild(tickSVG()); row.appendChild(t);
         b.appendChild(row);
         b.addEventListener('click', function(){
@@ -245,6 +294,44 @@
       wrap.appendChild(el('p', {'class': 'flow-err', id: 'fe', 'aria-live': 'polite'}));
       var sel = group.querySelector('[aria-pressed="true"]');
       focusTarget = (st.typeFirst || otherOn) ? box : (sel || q);
+    } else if (st.type === 'multi'){
+      var mopts = st.options.map(function(o){ return typeof o === 'string' ? {v:o} : o; });
+      var picked = multiVal(st.id);
+      var otherKey = st.id + 'Other';
+      var mOtherOn = picked.indexOf('__other') >= 0;
+      var mgroup = el('div', {'class': 'choices multi', role: 'group', 'aria-labelledby': 'fq'});
+      var obox = el('input', {'class': 'flow-input', id: 'fi', type: 'text', placeholder: '', 'aria-labelledby': 'fq',
+        'aria-describedby': (st.hint ? 'fh ' : '') + 'fe', enterkeyhint: 'next', maxlength: '160', autocomplete: 'off', autocapitalize: 'sentences'});
+      mopts.forEach(function(o){
+        var key = o.other ? '__other' : o.v;
+        var b = el('button', {type: 'button', 'class': 'choice', 'aria-pressed': String(picked.indexOf(key) >= 0)});
+        var row = el('span', {'class': 'choice-row'});
+        row.appendChild(el('span', null, o.v));
+        var t = el('span', {'class': 'tick', 'aria-hidden': 'true'}); t.appendChild(tickSVG()); row.appendChild(t);
+        b.appendChild(row);
+        if (o.other) obox.placeholder = o.placeholder || '';
+        b.addEventListener('click', function(){
+          var cur = multiVal(st.id), at = cur.indexOf(key);
+          if (at >= 0) cur.splice(at, 1); else cur.push(key);
+          S.a[st.id] = cur; save();
+          b.setAttribute('aria-pressed', String(at < 0));
+          var fe = document.getElementById('fe'); if (fe) fe.textContent = '';
+          if (o.other){ render(); }
+        });
+        mgroup.appendChild(b);
+      });
+      wrap.appendChild(mgroup);
+      if (mOtherOn){
+        obox.value = S.a[otherKey] || '';
+        obox.addEventListener('input', function(){
+          S.a[otherKey] = obox.value; save();
+          if (obox.getAttribute('aria-invalid') === 'true'){ obox.removeAttribute('aria-invalid'); document.getElementById('fe').textContent = ''; }
+        });
+        obox.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); next(); } });
+        wrap.appendChild(obox);
+      }
+      wrap.appendChild(el('p', {'class': 'flow-err', id: 'fe', 'aria-live': 'polite'}));
+      focusTarget = mOtherOn ? obox : q;
     } else if (st.type === 'textarea'){
       var ta = el('textarea', {'class': 'flow-input flow-area', id: 'fi', placeholder: st.placeholder || '', 'aria-labelledby': 'fq',
         'aria-describedby': (st.hint ? 'fh ' : '') + 'fe', maxlength: '1500', rows: '4'});
@@ -292,6 +379,13 @@
   function focusSoon(n){ setTimeout(function(){ try { n.focus({preventScroll: true}); } catch(e){ n.focus(); } }, 30); }
 
   function validate(st){
+    if (st.type === 'multi'){
+      var m = multiVal(st.id), other = String(S.a[st.id + 'Other'] || '').trim();
+      var real = m.filter(function(x){ return x !== '__other'; });
+      if (m.indexOf('__other') >= 0 && !other && !real.length) return 'Tell us what else it should do, or pick one of the options.';
+      if (!real.length && !other) return 'Pick at least one to continue.';
+      return '';
+    }
     var v = String(S.a[st.id] == null ? '' : S.a[st.id]).trim();
     if (st.type === 'choice'){
       if (v) return '';
@@ -346,7 +440,7 @@
     wrap.appendChild(q);
     wrap.appendChild(el('p', {'class': 'flow-hint'}, 'Check your answers, then send. You can change anything.'));
     var dl = el('dl', {'class': 'review'});
-    if (S.a.plan){
+    if (S.a.plan && !hasStep('plan')){
       var pr = el('div', {'class': 'review-row'});
       pr.appendChild(el('dt', null, 'Plan you clicked')); pr.appendChild(el('dd', null, S.a.plan));
       dl.appendChild(pr);
@@ -354,7 +448,7 @@
     S.cfg.steps.forEach(function(st, idx){
       var row = el('div', {'class': 'review-row'});
       row.appendChild(el('dt', null, st.label));
-      row.appendChild(el('dd', null, S.a[st.id] ? S.a[st.id] : 'Not given'));
+      row.appendChild(el('dd', null, answerText(st) || 'Not given'));
       var ed = el('button', {type: 'button', 'class': 'link-btn', 'aria-label': 'Change ' + st.label.toLowerCase()}, 'Change');
       ed.addEventListener('click', function(){ S.returnToReview = true; S.dir = -1; S.i = idx; render(); });
       row.appendChild(ed);
@@ -368,9 +462,11 @@
   }
 
   function payload(){
-    var p = {_subject: S.cfg.subject + (S.a.business ? ': ' + S.a.business : (S.a.name ? ': ' + S.a.name : '')), _template: 'table', _captcha: 'false', Request: S.flow === 'demo' ? 'Free demo site' : 'Waitlist'};
-    if (S.a.plan) p['Plan clicked'] = S.a.plan;
-    S.cfg.steps.forEach(function(st){ p[st.label] = S.a[st.id] || ''; });
+    if (S.flow === 'buy' && !S.a.ref){ S.a.ref = 'EH-' + Date.now().toString(36).slice(-6).toUpperCase(); save(); }
+    var p = {_subject: S.cfg.subject + (S.a.business ? ': ' + S.a.business : (S.a.name ? ': ' + S.a.name : '')) + (S.a.ref ? ' (' + S.a.ref + ')' : ''), _template: 'table', _captcha: 'false', Request: S.cfg.request};
+    if (S.a.ref) p['Order number'] = S.a.ref;
+    if (S.a.plan && !hasStep('plan')) p['Plan clicked'] = S.a.plan;
+    S.cfg.steps.forEach(function(st){ p[st.label] = answerText(st); });
     if (S.a.email) p._replyto = S.a.email;
     return p;
   }
@@ -465,6 +561,7 @@
     var q = el('h3', {'class': 'flow-q', id: 'fq', tabindex: '-1'}, S.done.title);
     d.appendChild(q);
     d.appendChild(el('p', {'class': 'flow-hint'}, S.done.body));
+    if (S.done.ref) d.appendChild(el('p', {'class': 'flow-ref'}, 'Order number ' + S.done.ref));
     var acts = el('div', {'class': 'flow-actions'});
     var ok = el('button', {type: 'button', 'class': 'btn btn-go'}, 'Back to the site');
     ok.style.background = 'var(--accent)'; ok.style.color = 'var(--coal)';

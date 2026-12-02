@@ -11,26 +11,55 @@ function reply($ok, $code = 200, $msg = '') {
 }
 function clean_line($s, $max) { return mb_substr(trim(preg_replace('/[\r\n\t]+/', ' ', (string)$s)), 0, $max); }
 
+header_remove('X-Powered-By');
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') reply(false, 405, 'Use POST.');
 
-$raw = file_get_contents('php://input', false, null, 0, 20000);
-$data = json_decode($raw, true);
-if (!is_array($data)) reply(false, 400, 'Bad request.');
+// Only our own pages may use this. Browsers always send Origin with a POST, and the JSON
+// content type means other websites' pages cannot call it from a visitor's browser.
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (!in_array($origin, ['https://emberandhue.com', 'https://www.emberandhue.com'], true)) reply(false, 403, 'Not allowed.');
+if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) reply(false, 415, 'Send JSON.');
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 20000) reply(false, 413, 'Too large.');
+
+$raw = file_get_contents('php://input', false, null, 0, 20001);
+if (strlen($raw) > 20000) reply(false, 413, 'Too large.');
+$data = json_decode($raw, true, 4);
+if (!is_array($data) || count($data) > 40) reply(false, 400, 'Bad request.');
 
 // Spam bots fill the hidden field: pretend it worked and send nothing.
 if (!empty($data['_honey'])) reply(true);
 
-// At most 8 requests per visitor per hour.
-$ip = preg_replace('/[^0-9a-f:.]/i', '', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
-$bucket = sys_get_temp_dir() . '/eh_send_' . md5($ip);
-$now = time();
-$hits = [];
-if (is_file($bucket)) {
-  $hits = array_filter(array_map('intval', explode(',', (string)@file_get_contents($bucket))), function ($t) use ($now) { return $t > $now - 3600; });
+// Counts sends in a small file, locked so that many requests at once cannot slip past.
+// Returns false when the limit for the last hour is reached (or the counter cannot be used).
+function take_slot($file, $limit, $now) {
+  $fh = @fopen($file, 'c+');
+  if (!$fh) return false;
+  if (!flock($fh, LOCK_EX)) { fclose($fh); return false; }
+  $times = array_filter(array_map('intval', explode(',', (string)stream_get_contents($fh))), function ($t) use ($now) { return $t > $now - 3600; });
+  $ok = count($times) < $limit;
+  if ($ok) {
+    $times[] = $now;
+    ftruncate($fh, 0); rewind($fh); fwrite($fh, implode(',', $times)); fflush($fh);
+  }
+  flock($fh, LOCK_UN); fclose($fh);
+  return $ok;
 }
-if (count($hits) >= 8) reply(false, 429, 'Too many requests. Try again later.');
-$hits[] = $now;
-@file_put_contents($bucket, implode(',', $hits), LOCK_EX);
+
+// At most 8 requests per visitor per hour, and 40 per hour from the whole site, so a flood
+// from many addresses cannot use up the hosting plan's email allowance.
+$ip = preg_replace('/[^0-9a-f:.]/i', '', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$now = time();
+$all = sys_get_temp_dir() . '/eh_send_all';
+if (!take_slot(sys_get_temp_dir() . '/eh_send_' . md5($ip), 8, $now)) reply(false, 429, 'Too many requests. Try again later.');
+if (!take_slot($all, 40, $now)) reply(false, 429, 'Too many requests. Try again later.');
+
+// Now and then, clear out per-visitor counters older than two hours.
+if (mt_rand(1, 50) === 1) {
+  foreach ((array)glob(sys_get_temp_dir() . '/eh_send_*') as $old) {
+    if ($old !== $all && @filemtime($old) < $now - 7200) @unlink($old);
+  }
+}
 
 $lines = [];
 foreach ($data as $key => $value) {
