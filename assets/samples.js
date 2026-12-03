@@ -175,28 +175,179 @@
   }) : null;
 
   var cards = [];
+  function makeCard(s, copy){
+    var b = el('button', 'sample');
+    b.type = 'button';
+    b.setAttribute('data-id', s.id);
+    b.setAttribute('data-group', s.group);
+    if (copy){
+      /* Repeats that keep the band seamless: clickable, but hidden from screen readers and the tab order */
+      b.setAttribute('aria-hidden', 'true');
+      b.tabIndex = -1;
+      b.setAttribute('data-copy', '');
+    } else {
+      b.setAttribute('aria-label', 'Open the ' + s.tname + ' template, for ' + s.fits.toLowerCase());
+    }
+    var th = el('div', 'thumb');
+    th.appendChild(build(s));
+    b.appendChild(th);
+    var meta = el('div', 'sample-meta');
+    meta.appendChild(el('span', 'sample-name', s.tname));
+    meta.appendChild(el('span', 'sample-kind', s.fits));
+    b.appendChild(meta);
+    b.addEventListener('click', function(){ openViewer(s.id, b); });
+    if (!copy) cards.push(b);
+    return b;
+  }
+  function watch(b){
+    var th = b.querySelector('.thumb');
+    if (ro) ro.observe(th); else th.style.setProperty('--s', (th.clientWidth / 1100).toFixed(4));
+  }
+
   document.querySelectorAll('[data-samples]').forEach(function(grid){
     var ids = grid.getAttribute('data-samples');
     var list = ids === 'all' ? SAMPLES : ids.split(',').map(function(id){ return BY[id]; }).filter(Boolean);
-    list.forEach(function(s){
-      var b = el('button', 'sample');
-      b.type = 'button';
-      b.setAttribute('data-id', s.id);
-      b.setAttribute('data-group', s.group);
-      b.setAttribute('aria-label', 'Open the ' + s.tname + ' template, for ' + s.fits.toLowerCase());
-      var th = el('div', 'thumb');
-      th.appendChild(build(s));
-      b.appendChild(th);
-      var meta = el('div', 'sample-meta');
-      meta.appendChild(el('span', 'sample-name', s.tname));
-      meta.appendChild(el('span', 'sample-kind', s.fits));
-      b.appendChild(meta);
-      b.addEventListener('click', function(){ openViewer(s.id, b); });
-      grid.appendChild(b);
-      cards.push(b);
-      if (ro) ro.observe(th); else th.style.setProperty('--s', (th.clientWidth / 1100).toFixed(4));
-    });
+    list.forEach(function(s){ var b = makeCard(s); grid.appendChild(b); watch(b); });
   });
+
+  /* Band: every template in one row that keeps gliding sideways.
+     It eases to a stop on hover, keyboard focus, touch and while a preview is open,
+     can be dragged or flung, and rests completely when it is off screen. */
+  var bands = [];
+  document.querySelectorAll('[data-band]').forEach(function(band){
+    var track = el('div', 'band-track');
+    band.appendChild(track);
+    function addSet(copy, before){ SAMPLES.forEach(function(s){ var b = makeCard(s, copy); track.insertBefore(b, before || null); watch(b); }); }
+    addSet(false);
+
+    if (EH.reduceMotion){ band.classList.add('is-still'); return; }
+    /* copies on both sides of the real cards, so any position of the loop looks the same */
+    addSet(true, track.firstChild);
+    addSet(true);
+
+    var x = 0, v = 0, setW = 0, last = 0, raf = 0, onScreen = false;
+    var hover = false, holding = false, focusHold = false, viewing = false;
+    var drag = null, quietUntil = 0, aim = null;
+
+    function speed(){ return window.innerWidth < 700 ? 30 : 42; }
+    function measure(){
+      var all = track.children, n = SAMPLES.length;
+      setW = all[n].offsetLeft - all[0].offsetLeft;
+      /* enough repeats to cover very wide screens */
+      while (setW && track.scrollWidth - 2 * setW < band.clientWidth + 40) addSet(true);
+    }
+    /* rest the loop between one and two sets in; shifting by a whole set is invisible */
+    function wrapX(){ if (!setW) return; while (x <= -2 * setW) x += setW; while (x > -setW) x -= setW; }
+    function paint(){ track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+    function stopped(){ return hover || holding || focusHold || viewing || drag; }
+
+    function frame(t){
+      raf = 0;
+      var dt = last ? Math.min(0.064, (t - last) / 1000) : 0;
+      last = t;
+      if (!drag){
+        var goal = stopped() ? 0 : speed();
+        v += (goal - v) * (1 - Math.exp(-dt * (Math.abs(v) > speed() * 1.5 ? 2.2 : 3.2)));
+        x -= v * dt;
+        if (aim !== null){
+          var d = aim - x; x += d * (1 - Math.exp(-dt * 9));
+          if (Math.abs(d) < 0.5){ x = aim; aim = null; }
+        }
+        /* while a real card has keyboard focus, keep it (not a copy) in view */
+        if (!focusHold) wrapX();
+        paint();
+      }
+      /* keep running while moving, settling, or on screen */
+      if (onScreen && (Math.abs(v) > 0.05 || !stopped() || aim !== null || drag)) raf = requestAnimationFrame(frame);
+      else last = 0;
+    }
+    function wake(){ if (!raf && onScreen){ last = 0; raf = requestAnimationFrame(frame); } }
+
+    /* start with the first template lined up under the heading */
+    function align(){
+      var head = band.parentNode.querySelector('.section-head');
+      measure();
+      x = head ? Math.round(head.getBoundingClientRect().left - band.getBoundingClientRect().left) : 0;
+      if (setW) x -= setW;
+      wrapX(); paint();
+    }
+    align();
+    if ('ResizeObserver' in window){
+      var w0 = band.clientWidth;
+      new ResizeObserver(function(){ if (Math.abs(band.clientWidth - w0) > 1){ w0 = band.clientWidth; measure(); wrapX(); paint(); } }).observe(band);
+    }
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; if (onScreen) wake(); }, {rootMargin: '80px 0px'}).observe(band);
+    } else { onScreen = true; wake(); }
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) wake(); });
+
+    band.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse'){ hover = true; wake(); } });
+    band.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse'){ hover = false; wake(); } });
+
+    /* keyboard: hold still while a card has visible focus, and slide it into view */
+    band.addEventListener('focusin', function(e){
+      var c = e.target.closest('.sample');
+      if (!c || !c.matches(':focus-visible')) return;
+      focusHold = true;
+      var br = band.getBoundingClientRect(), cr = c.getBoundingClientRect(), pad = Math.min(96, br.width * 0.09), delta = 0;
+      if (cr.left < br.left + pad) delta = br.left + pad - cr.left;
+      else if (cr.right > br.right - pad) delta = (br.right - pad) - cr.right;
+      if (delta && setW){
+        /* jump by whole sets (looks identical), then ease the last stretch */
+        var jump = Math.round(delta / setW) * setW;
+        x += jump; paint();
+        aim = x + (delta - jump);
+      }
+      wake();
+    });
+    band.addEventListener('focusout', function(e){
+      if (!band.contains(e.relatedTarget)){ focusHold = false; wake(); }
+    });
+
+    /* drag and fling, with a tap still opening the template */
+    band.addEventListener('pointerdown', function(e){
+      if (e.button !== 0) return;
+      holding = true; quietUntil = 0; aim = null;
+      drag = {id: e.pointerId, touch: e.pointerType !== 'mouse', t0: e.timeStamp, x0: e.clientX, y0: e.clientY, px: e.clientX, pt: e.timeStamp, vel: 0, live: false};
+      wake();
+    });
+    band.addEventListener('pointermove', function(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.live){
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ end(e, true); return; }
+        if (Math.abs(dx) < 8) return;
+        drag.live = true;
+        band.classList.add('is-dragging');
+        try { band.setPointerCapture(e.pointerId); } catch(err){}
+      }
+      var step = e.clientX - drag.px, dtm = Math.max(1, e.timeStamp - drag.pt);
+      drag.vel = 0.8 * (step / dtm * 1000) + 0.2 * drag.vel;
+      drag.px = e.clientX; drag.pt = e.timeStamp;
+      x += step; wrapX(); paint();
+    });
+    function end(e, cancelled){
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (drag.live){
+        var fresh = e && e.timeStamp - drag.pt < 80;
+        v = fresh ? Math.max(-2400, Math.min(2400, -drag.vel)) : 0;
+      }
+      /* a drag, or a finger held down to stop the band, is not a tap */
+      if (drag.live || (drag.touch && e && e.timeStamp - drag.t0 > 450)) quietUntil = (e ? e.timeStamp : performance.now()) + 400;
+      drag = null; holding = false;
+      band.classList.remove('is-dragging');
+      wake();
+    }
+    band.addEventListener('pointerup', function(e){ end(e); });
+    band.addEventListener('pointercancel', function(e){ end(e, true); });
+    band.addEventListener('lostpointercapture', function(e){ end(e, true); });
+    /* a drag is not a tap */
+    band.addEventListener('click', function(e){ if (e.timeStamp < quietUntil){ e.preventDefault(); e.stopPropagation(); quietUntil = 0; } }, true);
+    band.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    bands.push({setViewing: function(on){ viewing = on; if (!on) hover = band.matches(':hover'); wake(); }});
+  });
+  function bandsViewing(on){ bands.forEach(function(b){ b.setViewing(on); }); }
 
   /* Filters */
   var filterBar = document.querySelector('[data-filters]');
@@ -238,7 +389,7 @@
       '</div>';
     document.body.appendChild(vd);
     vd.addEventListener('click', function(e){
-      if (e.target === vd || e.target.closest('[data-close]')) return vd.close();
+      if (e.target === vd || e.target.closest('[data-close]')) return shut();
       var d = e.target.closest('[data-device]');
       if (d){ device = d.getAttribute('data-device'); render(); return; }
       var st = e.target.closest('[data-step]');
@@ -249,9 +400,18 @@
       if (e.key === 'ArrowRight') step(1);
       if (e.key === 'ArrowLeft') step(-1);
     });
+    vd.addEventListener('cancel', function(e){ e.preventDefault(); shut(); });
     vd.addEventListener('close', function(){
+      closing = false;
+      clearZoom();
+      bandsViewing(false);
       try { history.replaceState(null, '', location.pathname + location.hash); } catch(err){}
-      if (opener && document.contains(opener)) opener.focus();
+      var back = opener;
+      /* a repeated band card is hidden from assistive tech, so return focus to the real one */
+      if (back && back.hasAttribute('data-copy')){
+        back = cards.filter(function(c){ return c.getAttribute('data-id') === back.getAttribute('data-id'); })[0] || null;
+      }
+      if (back && document.contains(back)) back.focus({preventScroll: true});
     });
     document.getElementById('viewer-cta').addEventListener('click', function(){
       var s = BY[cur];
@@ -308,16 +468,121 @@
     }
     try { history.replaceState(null, '', '?s=' + cur + location.hash); } catch(err){}
   }
+  /* Zoom: the tapped preview lifts out of the page and grows into the viewer; closing flies it back */
+  var EASE = 'cubic-bezier(.16,1,.3,1)', anims = [], ghost = null, hiddenThumb = null, closing = false;
+  function canZoom(){ return !EH.reduceMotion && typeof Element.prototype.animate === 'function'; }
+  function onScreen(r){ return r.width > 0 && r.right > 0 && r.left < window.innerWidth && r.bottom > 0 && r.top < window.innerHeight; }
+  function run(node, frames, opts){ if (!node) return null; var a = node.animate(frames, opts); anims.push(a); return a; }
+  function clearZoom(){
+    anims.forEach(function(a){ try { a.cancel(); } catch(err){} });
+    anims = [];
+    if (ghost){ ghost.remove(); ghost = null; }
+    if (hiddenThumb){ hiddenThumb.style.visibility = ''; hiddenThumb = null; }
+    if (vd) vd.classList.remove('is-zooming');
+  }
+  /* after a finished zoom: drop the ghost and show the card again; finished fades are left to end on their own */
+  function settleZoom(){
+    if (ghost){ ghost.remove(); ghost = null; }
+    if (hiddenThumb){ hiddenThumb.style.visibility = ''; hiddenThumb = null; }
+    anims = anims.filter(function(a){ return a.playState !== 'finished' || a.effect && a.effect.pseudoElement; });
+  }
+  function targetBox(){
+    var t = vd.querySelector('.frame-scale') || vd.querySelector('.phone-screen');
+    return t ? t.getBoundingClientRect() : null;
+  }
+  function makeGhost(th, r){
+    var g = th.cloneNode(true);
+    g.classList.add('zoom-ghost');
+    g.setAttribute('aria-hidden', 'true');
+    g.style.left = r.left + 'px'; g.style.top = r.top + 'px';
+    g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+    g.style.visibility = 'visible';
+    vd.appendChild(g);
+    return g;
+  }
+  /* how much of the ghost's bottom to hide so it never spills past the preview area */
+  function cutFor(from, to, k){
+    var st = vd.querySelector('.viewer-stage'), sr = st && st.getBoundingClientRect();
+    if (!sr) return 0;
+    var bottom = Math.min(sr.bottom, window.innerHeight);
+    return Math.max(0, from.height - (bottom - to.top) / k);
+  }
+  function chrome(){ return [vd.querySelector('.viewer-top'), vd.querySelector('.viewer-foot')]; }
+  function fadeBackdrop(from, to, ms){
+    try { anims.push(vd.animate({opacity: [from, to]}, {duration: ms, easing: 'ease-out', fill: 'forwards', pseudoElement: '::backdrop'})); } catch(err){}
+  }
+  function zoomIn(th, from){
+    var to = targetBox();
+    if (!to || !to.width){ clearZoom(); return; }
+    var k = to.width / from.width, tx = to.left - from.left, ty = to.top - from.top, D = 640;
+    var cs = getComputedStyle(vd);
+    ghost = makeGhost(th, from);
+    hiddenThumb = th; th.style.visibility = 'hidden';
+    var cut = cutFor(from, to, k), rr = parseFloat(getComputedStyle(th).borderTopLeftRadius) || 0;
+    var fly = run(ghost, [
+      {transform: 'none', clipPath: 'inset(0px 0px 0px 0px round ' + rr + 'px)'},
+      {transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')', clipPath: 'inset(0px 0px ' + cut.toFixed(1) + 'px 0px round ' + (rr / k).toFixed(2) + 'px)'}
+    ], {duration: D, easing: EASE, fill: 'forwards'});
+    var lift = run(ghost, [{opacity: 1}, {opacity: 0}], {duration: 70, delay: D, easing: 'linear', fill: 'forwards'});
+    run(vd, {backgroundColor: ['rgba(27,26,33,0)', cs.backgroundColor], borderColor: ['rgba(0,0,0,0)', cs.borderTopColor], boxShadow: ['0 0 0 0 rgba(0,0,0,0)', cs.boxShadow]}, {duration: 380, easing: 'ease-out'});
+    fadeBackdrop(0, 1, 380);
+    run(vd.querySelector('.viewer-stage'), [{opacity: 0}, {opacity: 1}], {duration: 320, delay: 120, easing: 'ease-out', fill: 'backwards'});
+    run(vd.querySelector('.frame-desk, .frame-phone'), [{opacity: 0}, {opacity: 1}], {duration: 240, delay: D - 300, easing: 'ease-out', fill: 'backwards'});
+    chrome().forEach(function(c){ run(c, [{opacity: 0, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 320, delay: 220, easing: EASE, fill: 'backwards'}); });
+    lift.finished.then(function(){ if (!closing) settleZoom(); }).catch(function(){});
+  }
+  function cardFor(id){
+    var best = null, bd = Infinity, cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    document.querySelectorAll('.sample[data-id="' + id + '"]').forEach(function(c){
+      if (c.hidden || (vd && vd.contains(c))) return;
+      var th = c.querySelector('.thumb'), r = th && th.getBoundingClientRect();
+      if (!r || !onScreen(r) || r.left < 0 || r.right > window.innerWidth) return;
+      var d = Math.abs(r.left + r.width / 2 - cx) + Math.abs(r.top + r.height / 2 - cy);
+      if (d < bd){ bd = d; best = th; }
+    });
+    return best;
+  }
+  function shut(){
+    if (!vd || !vd.open || closing) return;
+    var th = canZoom() ? cardFor(cur) : null, fr = th && targetBox();
+    if (!th || !fr || !fr.width){ vd.close(); return; }
+    closing = true;
+    clearZoom();
+    vd.classList.add('is-zooming');
+    var to = th.getBoundingClientRect(), k = fr.width / to.width, D = 460;
+    ghost = makeGhost(th, to);
+    hiddenThumb = th; th.style.visibility = 'hidden';
+    var cut = cutFor(to, fr, k), rr = parseFloat(getComputedStyle(th).borderTopLeftRadius) || 0;
+    var fly = run(ghost, [
+      {transform: 'translate(' + (fr.left - to.left) + 'px,' + (fr.top - to.top) + 'px) scale(' + k + ')', clipPath: 'inset(0px 0px ' + cut.toFixed(1) + 'px 0px round ' + (rr / k).toFixed(2) + 'px)'},
+      {transform: 'none', clipPath: 'inset(0px 0px 0px 0px round ' + rr + 'px)'}
+    ], {duration: D, easing: EASE, fill: 'forwards'});
+    run(vd.querySelector('.frame-scale, .phone-screen'), [{opacity: 0}, {opacity: 0}], {duration: D, fill: 'forwards'});
+    run(vd.querySelector('.frame-desk, .frame-phone'), [{opacity: 1, backgroundColor: 'transparent'}, {opacity: 0, backgroundColor: 'transparent'}], {duration: 150, easing: 'ease-in', fill: 'forwards'});
+    run(vd.querySelector('.viewer-stage'), [{opacity: 1}, {opacity: 0}], {duration: 200, easing: 'ease-in', fill: 'forwards'});
+    chrome().forEach(function(c){ run(c, [{opacity: 1}, {opacity: 0}], {duration: 160, easing: 'ease-in', fill: 'forwards'}); });
+    run(vd, {backgroundColor: ['rgba(27,26,33,0)'], borderColor: ['rgba(0,0,0,0)'], boxShadow: ['0 0 0 0 rgba(0,0,0,0)']}, {duration: 260, easing: 'ease-out', fill: 'forwards'});
+    fadeBackdrop(1, 0, 320);
+    fly.finished.then(function(){ if (vd.open) vd.close(); }, function(){ if (vd.open) vd.close(); });
+  }
+
   function openViewer(id, from){
     if (!BY[id]) return;
     if (!vd) makeViewer();
+    clearZoom(); closing = false;
     opener = from || document.activeElement;
     cur = id;
     device = window.innerWidth < 700 ? 'phone' : 'desktop';
+    var th = from && from.querySelector && from.querySelector('.thumb');
+    var fromBox = th && th.getBoundingClientRect();
+    var zoom = canZoom() && fromBox && onScreen(fromBox);
+    if (zoom) vd.classList.add('is-zooming');
+    bandsViewing(true);
     if (typeof vd.showModal === 'function') vd.showModal(); else vd.setAttribute('open', '');
     render();
+    if (zoom) zoomIn(th, fromBox);
     var pressed = vd.querySelector('[data-device][aria-pressed="true"]');
-    if (pressed) pressed.focus();
+    if (pressed) pressed.focus({preventScroll: true});
   }
 
   var q = /[?&]s=([a-z]+)/.exec(location.search);

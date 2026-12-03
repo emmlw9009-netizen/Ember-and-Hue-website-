@@ -201,7 +201,7 @@ p{margin:0;text-wrap:pretty}
 @keyframes ghost{0%,100%{opacity:.35}50%{opacity:.7}}
 @keyframes heatPulse{0%,100%{filter:drop-shadow(0 0 18px rgba(246,176,66,.45))}50%{filter:drop-shadow(0 0 34px rgba(246,176,66,.8))}}
 .stepper-meter{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(260px,100%)}
-.pct{font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1;background:linear-gradient(90deg,var(--ember),var(--glow) 50%,var(--hue));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.pct{font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--glow);font-variant-numeric:tabular-nums}
 .pct b{font-weight:700}
 .pct-label{font-size:14px;color:var(--mute)}
 .pct-bar{position:relative;display:block;width:100%;height:6px;border-radius:3px;background:var(--coal-3);overflow:hidden;margin-top:6px}
@@ -760,7 +760,7 @@ h1,h2,h3{font-family:var(--display);font-weight:650;font-stretch:118%;letter-spa
 .step-n{font:600 14px/1 var(--sans);letter-spacing:.01em}
 ::selection{background:rgba(232,116,59,.35);color:var(--ash)}
 input,textarea{caret-color:var(--ember)}
-.pct{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--glow);font-stretch:112%;letter-spacing:-0.03em}
+.pct{font-stretch:112%;letter-spacing:-0.03em}
 .flow-q{font-family:var(--display);font-weight:650;font-stretch:118%;letter-spacing:-0.03em}
 .flow-count{font:500 13px/1 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 @media (min-width:601px){dialog.flow{border-radius:8px}}
@@ -838,4 +838,31 @@ input,textarea{caret-color:var(--ember)}
 }
 @media (max-width:600px){
   .nav .btn{padding:0 14px}
+}
+
+/* template band: every template in one row that keeps gliding; tap one to open it */
+.band{position:relative;padding:10px 0 30px;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.band.is-dragging{cursor:grabbing}
+.band.is-dragging .sample{pointer-events:none}
+.band-track{display:flex;gap:28px;width:max-content;will-change:transform}
+.band .sample{flex:none;width:clamp(260px,27vw,400px);overflow:visible;cursor:inherit}
+.band .sample .ripple{display:none}
+.band .sample-meta{gap:12px}
+.band .sample-kind{text-align:right}
+.band + .wrap .more{margin-top:6px}
+/* reduced motion: a still row you can swipe through */
+.band.is-still{overflow-x:auto;scroll-snap-type:x mandatory;cursor:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin;scrollbar-color:#3A3843 transparent;padding-inline:max(16px,calc((100vw - var(--wrap)) / 2 + 32px));scroll-padding-inline:max(16px,calc((100vw - var(--wrap)) / 2 + 32px))}
+.band.is-still .sample{scroll-snap-align:start}
+.band.is-still .band-track{will-change:auto}
+
+/* viewer zoom: the preview flies between the page and the viewer */
+dialog.viewer.is-zooming{animation:none}
+.zoom-ghost{position:fixed;margin:0;z-index:5;transform-origin:0 0;pointer-events:none;transition:none!important;will-change:transform,opacity;border-radius:0!important;box-shadow:none!important}
+
+@media (max-width:600px){
+  .band{padding:8px 0 22px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+  .band-track{gap:16px}
+  .band .sample{width:76vw}
+  .band .sample-name{font-size:20px}
+  .band .sample-kind{font-size:14px}
 }
