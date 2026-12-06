@@ -2,271 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember &amp; Hue</title>
-<meta name="description" content="Ember & Hue builds simple, good-looking websites for neighborhood businesses. See a free preview of yours.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember &amp; Hue | Websites for local businesses</title>
+<meta name="description" content="Ember &amp; Hue designs and builds fast, good-looking websites for local businesses. Order a free demo site in about a minute.">
+<meta name="theme-color" content="#141318">
+<meta name="google-site-verification" content="nROfcnC-tMMeCAJqf5wLBoegLGWNW5DpcNd4V8n8JP4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ember &amp; Hue">
+<meta property="og:title" content="Ember &amp; Hue | Websites for local businesses">
+<meta property="og:description" content="Ember &amp; Hue designs and builds fast, good-looking websites for local businesses. Order a free demo site in about a minute.">
+<meta property="og:url" content="https://emberandhue.com/">
+<link rel="canonical" href="https://emberandhue.com/">
+<meta property="og:image" content="https://emberandhue.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://emberandhue.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ember &amp; Hue: websites for local businesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ember &amp; Hue | Websites for local businesses">
+<meta name="twitter:description" content="Ember &amp; Hue designs and builds fast, good-looking websites for local businesses. Order a free demo site in about a minute.">
+<meta name="twitter:image" content="https://emberandhue.com/og-image.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --coal:#2B2A33;
-  --coal-2:#3A3944;
-  --ash:#ECEBF0;
-  --ash-2:#E0DEE7;
-  --ember:#E8743B;
-  --glow:#F6B042;
-  --smoke:#615E6B;
-  --deep:#A3421A;
-  --paper:#FFFFFF;
-  --display:'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --body:'Hanken Grotesk', system-ui, sans-serif;
-  --wrap:1160px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--ash);color:var(--coal);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
-img,svg{display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;letter-spacing:.005em}
-p{margin:0}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 17px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s, color .15s, border-color .15s}
-.btn-ember{background:var(--ember);color:var(--coal)}
-.btn-ember:hover{background:var(--glow)}
-.btn-line{border-color:var(--coal);color:var(--coal);background:transparent}
-.btn-line:hover{background:var(--coal);color:var(--ash)}
-
-/* header */
-.site-head{padding:22px 0}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-name{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.02em}
-.nav{display:flex;align-items:center;gap:28px;font-weight:500;font-size:16px}
-.nav a:not(.btn){text-decoration:none}
-.nav a:not(.btn):hover{color:var(--deep)}
-.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-
-/* hero */
-.hero{padding:48px 0 96px;overflow-x:clip}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(56px,8.4vw,112px);text-transform:none}
-.hero h1 .line{display:block}
-.hero h1 .lit{color:var(--deep)}
-.hero-sub{margin-top:28px;font-size:20px;max-width:34ch;color:var(--smoke)}
-
-.builder{margin-top:36px;background:var(--paper);border-radius:20px;padding:24px;max-width:520px;box-shadow:0 1px 0 var(--ash-2), 0 18px 40px -24px rgba(43,42,51,.45)}
-.builder label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.builder input{width:100%;height:52px;border:2px solid var(--ash-2);border-radius:12px;padding:0 16px;font:500 18px var(--body);color:var(--coal);background:var(--ash)}
-.builder input:focus{outline:none;border-color:var(--ember);background:var(--paper)}
-.types{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;border:0}
-.types legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
-.types{position:relative}
-.types input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.types label{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0 16px;border-radius:999px;border:2px solid var(--ash-2);font-weight:500;font-size:15px;cursor:pointer}
-.types input:checked + label{background:var(--coal);border-color:var(--coal);color:var(--ash)}
-.types input:focus-visible + label{outline:3px solid var(--ember);outline-offset:2px}
-.builder-foot{margin-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.builder-foot small{color:var(--smoke);font-size:14px;line-height:1.4}
-
-/* phone */
-.stage{position:relative;display:flex;justify-content:center}
-.stage::before{content:"";position:absolute;width:118%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(246,176,66,.55) 0%, rgba(232,116,59,.28) 38%, rgba(236,235,240,0) 68%);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0}
-.phone{position:relative;z-index:1;width:330px;max-width:100%;background:var(--coal);border-radius:46px;padding:12px;box-shadow:0 40px 60px -30px rgba(43,42,51,.6)}
-.screen{border-radius:36px;overflow:hidden;background:var(--paper);min-height:620px;display:flex;flex-direction:column}
-.notch{height:30px;display:flex;justify-content:center;align-items:center;background:var(--s-bg)}
-.notch span{width:90px;height:20px;border-radius:12px;background:var(--coal)}
-.s-top{background:var(--s-bg);color:var(--s-ink);padding:18px 22px 26px;transition:background .25s}
-.s-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;opacity:.85}
-.s-open{display:inline-flex;align-items:center;gap:6px}
-.s-open::before{content:"";width:8px;height:8px;border-radius:50%;background:#4CC38A}
-.s-name{font-family:var(--display);font-weight:800;font-size:40px;line-height:.95;margin-top:34px;word-break:break-word}
-.s-tag{margin-top:10px;font-size:15px;line-height:1.4;opacity:.9}
-.s-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
-.s-actions span{display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;font-size:14px;font-weight:600}
-.s-actions .a1{background:var(--s-ink);color:var(--s-bg)}
-.s-actions .a2{border:1.5px solid currentColor}
-.s-body{padding:20px 22px 24px;font-size:14px;flex:1}
-.s-h{font-weight:600;font-size:13px;color:var(--smoke);margin:0 0 8px}
-.s-list{list-style:none;margin:0 0 18px;padding:0}
-.s-list li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ash-2)}
-.s-list li:last-child{border-bottom:0}
-.s-list b{font-weight:600}
-.s-map{height:74px;border-radius:12px;background:
-  linear-gradient(90deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%),
-  linear-gradient(0deg, transparent 40%, #fff 40%, #fff 48%, transparent 48%),
-  var(--ash-2);position:relative}
-.s-map::after{content:"";position:absolute;left:50%;top:44%;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:translate(-50%,-80%) rotate(-45deg);background:var(--s-bg);border:2px solid #fff}
-
-/* sections */
-.section{padding:104px 0}
-.section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
-.section-head h2{font-size:clamp(44px,6vw,76px)}
-.section-head p{color:var(--smoke);max-width:40ch}
-
-/* why */
-.why{background:var(--coal);color:var(--ash)}
-.why .section-head p{color:#C9C6D3}
-.why-list{list-style:none;margin:0;padding:0}
-.why-list li{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:30px 0;border-top:1px solid #4A4855;align-items:baseline}
-.why-list h3{font-size:clamp(34px,4vw,48px);color:var(--glow);font-weight:600}
-.why-list p{color:#D9D7E0;max-width:42ch}
-
-/* steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
-.steps::before{content:"";position:absolute;top:64px;left:8%;right:8%;height:2px;background:repeating-linear-gradient(90deg,var(--ember) 0 10px,transparent 10px 18px);z-index:0}
-.step{position:relative;z-index:1}
-.step-mark{height:128px;display:flex;align-items:flex-end}
-.step-mark svg{background:var(--ash);padding:0 10px}
-.step-n{display:block;font-family:var(--display);font-weight:800;font-size:22px;color:var(--deep);margin-top:20px}
-.step h3{font-size:36px;margin-top:4px}
-.step p{margin-top:12px;color:var(--smoke);max-width:30ch}
-
-/* pricing */
-.pricing{background:var(--ash-2)}
-.plans{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px;align-items:stretch}
-.plan{background:var(--ash);border-radius:24px;padding:32px;display:flex;flex-direction:column}
-.plan h3{font-size:34px;font-weight:600}
-.price{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;margin:18px 0 16px}
-.price sup{font-size:.45em;vertical-align:top;position:relative;top:.35em;margin-right:2px}
-.plan p{color:var(--smoke)}
-.plan .btn{margin-top:auto;align-self:flex-start}
-.plan .plan-cta{margin-top:28px}
-.plan.featured{background:var(--coal);color:var(--ash);padding:40px 32px;margin:-16px 0}
-.plan.featured .price{color:var(--glow)}
-.plan.featured p{color:#D9D7E0}
-.plan-note{display:inline-block;align-self:flex-start;background:var(--ember);color:var(--coal);font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:18px}
-
-/* contact */
-.contact{text-align:left}
-.contact-box{background:var(--ember);border-radius:32px;padding:72px 64px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;position:relative;overflow:hidden}
-.contact-box::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle, var(--glow) 0%, rgba(246,176,66,0) 70%)}
-.contact h2{font-size:clamp(48px,7vw,92px);position:relative;z-index:1}
-.contact-side{position:relative;z-index:1}
-.contact-side p{font-size:19px;max-width:32ch}
-.contact-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
-.contact .btn-coal{background:var(--coal);color:var(--ash)}
-.contact .btn-coal:hover{background:var(--coal-2)}
-.contact .btn-line:hover{background:var(--coal);color:var(--ember)}
-.copied{display:block;margin-top:12px;font-weight:600;font-size:15px;min-height:1.4em}
-
-/* footer */
-.site-foot{padding:40px 0 56px}
-.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--smoke);font-size:15px}
-.site-foot a{text-decoration:none}
-.site-foot a:hover{color:var(--deep)}
-
-/* responsive */
-@media (max-width: 960px){
-  .hero .wrap{grid-template-columns:1fr;gap:56px}
-  .section-head{grid-template-columns:1fr;gap:16px}
-  .plans{grid-template-columns:1fr;max-width:520px}
-  .plan.featured{margin:0}
-  .contact-box{grid-template-columns:1fr;padding:56px 36px}
-}
-@media (max-width: 760px){
-  .why-list li{grid-template-columns:1fr;gap:10px}
-  .steps{grid-template-columns:1fr;gap:48px}
-  .steps::before{display:none}
-  .step-mark{height:auto}
-}
-@media (max-width: 560px){
-  body{font-size:17px}
-  .wrap{padding:0 16px}
-  .nav{gap:18px;font-size:15px}
-  .nav .hide-sm{display:none}
-  .hero{padding:24px 0 72px}
-  .builder{padding:18px}
-  .section{padding:80px 0}
-  .contact-box{padding:44px 24px;border-radius:24px}
-  .phone{width:300px}
-  .screen{min-height:560px}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=20261203a">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Ember &amp; Hue home">
-      <svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="58" fill="#2B2A33"/>
-        <circle cx="60" cy="60" r="51" fill="none" stroke="#ECEBF0" stroke-width="1.6"/>
-        <path d="M60 22c13 16 20 26 20 38 0 13-9 22-20 22s-20-9-20-22c0-9 5-16 10-22 1 7 4 10 8 11-2-9-1-18 2-27z" fill="#E8743B"/>
-        <path d="M60 50c7 8 11 13 11 20 0 7-5 11-11 11s-11-4-11-11c0-7 4-12 11-20z" fill="#F6B042"/>
-      </svg>
-      <span class="brand-name">Ember &amp; Hue</span>
+    <a class="brand" href="index.html" aria-label="Ember &amp; Hue home" aria-current="page">
+      <img src="assets/mark.svg" alt="" width="28" height="28">
+      <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#how" class="hide-sm">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact" class="btn btn-ember">Get a free preview</a>
+      <a href="index.html" class="hide-sm" aria-current="page">Home</a>
+      <a href="work.html" class="hide-sm">Templates</a>
+      <a href="process.html" class="hide-sm">How it works</a>
+      <a href="pricing.html" class="hide-sm">Pricing</a>
+      <a href="pricing.html" class="btn btn-ghost hide-sm" data-open="buy">Buy a website</a>
+      <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </nav>
+  </div>
+  <div class="nav-panel" id="nav-panel" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Templates</a></li>
+        <li><a href="process.html">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+      <div class="panel-actions">
+        <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
+        <a href="pricing.html" class="btn btn-ghost" data-open="buy">Buy a website</a>
+      </div>
+    </div>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
+<main id="main">
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div>
-        <h1><span class="line">Your customers</span><span class="line">are searching.</span><span class="line">Be there.</span></h1>
-        <p class="hero-sub">We build simple, good-looking websites for neighborhood businesses, so a search turns into a visit, a call or a booking.</p>
-
-        <form class="builder" id="builder" onsubmit="return false" aria-describedby="builder-note">
-          <label for="biz-name">Try it with your business name</label>
-          <input id="biz-name" type="text" maxlength="32" value="Rosa's Bakery" autocomplete="organization">
-          <fieldset class="types">
-            <legend>What kind of business?</legend>
-            <input type="radio" name="type" id="t-bakery" value="bakery" checked><label for="t-bakery">Bakery</label>
-            <input type="radio" name="type" id="t-barber" value="barber"><label for="t-barber">Barber</label>
-            <input type="radio" name="type" id="t-florist" value="florist"><label for="t-florist">Florist</label>
-            <input type="radio" name="type" id="t-repair" value="repair"><label for="t-repair">Repair shop</label>
-            <input type="radio" name="type" id="t-cafe" value="cafe"><label for="t-cafe">Café</label>
-          </fieldset>
-          <div class="builder-foot">
-            <small id="builder-note">This is a sketch. Your real preview uses your photos and details.</small>
-          </div>
-        </form>
+      <div class="hero-copy">
+        <h1 id="hero-title">Your customers are searching. Be&nbsp;there.</h1>
+        <p class="hero-sub">Ember &amp; Hue designs and builds fast, good-looking websites for local businesses, so a search turns into a visit, a call or a booking.</p>
+        <div class="hero-actions">
+          <a href="#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
+          <a href="pricing.html" class="btn btn-ghost" data-open="buy">Buy a website</a>
+        </div>
+        <p class="hero-note">The demo is free. You don't pay anything until you've seen a version you like.</p>
       </div>
-
-      <div class="stage" aria-live="polite">
-        <div class="phone" role="img" aria-label="Phone showing a sample homepage" id="phone">
-          <div class="screen" id="screen">
-            <div class="notch"><span></span></div>
-            <div class="s-top">
-              <div class="s-bar"><span class="s-open" id="s-open">Open today 7am–3pm</span><span>Menu</span></div>
-              <div class="s-name" id="s-name">Rosa's Bakery</div>
-              <p class="s-tag" id="s-tag">Fresh bread and pastries, baked every morning on Main Street.</p>
-              <div class="s-actions"><span class="a1" id="s-a1">Call to order</span><span class="a2">Directions</span></div>
-            </div>
-            <div class="s-body">
-              <p class="s-h" id="s-h">Popular</p>
-              <ul class="s-list" id="s-list"></ul>
-              <div class="s-map" aria-hidden="true"></div>
-            </div>
+      <div class="hero-play">
+        <div class="mark-slot" id="mark-slot" role="img" aria-label="The Ember &amp; Hue logo, a flame made of 30 colored pixels. Drag the pixels or click to break it apart and change its colors."></div>
+        <div class="play-bar">
+          <p class="play-hint">Drag the pieces, click to recolor. Now: <b id="pal-name">Ember &amp; Hue</b></p>
+          <div class="play-btns">
+            <button type="button" class="chip" id="play-break">Break it apart</button>
+            <button type="button" class="chip" id="play-color"><span class="dots" id="pal-dots" aria-hidden="true"><i></i><i></i><i></i></span>Change colors</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section why" aria-labelledby="why-title">
+
+  <section class="section" id="samples" aria-labelledby="samples-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="why-title">What a website does for you</h2>
-        <p>Most people check a business online before they visit. A website makes sure what they find is you, not a blank map pin.</p>
+        <h2 id="samples-title">Start from a template</h2>
+        <p>Pick a look you like and we'll make it yours. Open one to see it on a phone and on a computer.</p>
       </div>
-      <ul class="why-list">
-        <li><h3>Get found</h3><p>Show up when people nearby search for what you do, with your hours, location and contact details in one place.</p></li>
-        <li><h3>Look the part</h3><p>A clean, modern site tells new customers you're open, real and worth a visit before they ever walk in.</p></li>
-        <li><h3>Work on any phone</h3><p>Every site is built to read well on a phone, because that's where most local searches happen.</p></li>
+    </div>
+    <div class="band" data-band role="region" aria-label="Templates. Hover, focus or touch to pause."></div>
+    <div class="wrap">
+      <a class="more" href="work.html">See all templates</a>
+    </div>
+  </section>
+
+  <section class="section start" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="start-title">Two ways to get started</h2>
+        <p>No forms to wrestle with. One quick question at a time, and you can go back whenever you like.</p>
+      </div>
+      <div class="paths">
+        <div class="path path-demo">
+          <div class="path-art art-shot" aria-hidden="true"><img src="assets/templates/corner-preview.jpg" alt="" width="720" height="446"></div>
+          <h3>Order a free demo site</h3>
+          <p>Tell us about your business and we'll build a demo homepage and email it to you. Free, with no obligation.</p>
+          <p class="path-meta">9 quick questions, about a minute</p>
+          <button type="button" class="btn btn-ember" data-open="demo">Start my demo</button>
+        </div>
+        <div class="path path-wait">
+          <div class="path-art art-list" aria-hidden="true"><span class="pa-row"><i></i><b></b></span><span class="pa-row"><i></i><b></b></span><span class="pa-row you"><i></i><b>You</b><em><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#141318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></div>
+          <h3>Join the waitlist</h3>
+          <p>Not ready for a website yet? Leave your email and we'll keep you posted on openings and what we're building next.</p>
+          <p class="path-meta">3 quick questions, about 20 seconds</p>
+          <button type="button" class="btn btn-hue" data-open="waitlist">Join the waitlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="why-head">
+        <div>
+          <h2 id="why-title">No website? Customers pick someone else.</h2>
+          <p>Most people look a business up before they visit. If they can't find you, they find the next one down the street.</p>
+        </div>
+        <a href="pricing.html" class="btn btn-ember why-btn">Get your website</a>
+      </div>
+      <ul class="why-grid">
+        <li><h3>Get found</h3><p>Show up when people nearby search for what you do. No website, no spot in the results.</p></li>
+        <li><h3>Look the part</h3><p>A clean site says you're open, real and worth the trip. A blank map pin says the opposite.</p></li>
+        <li><h3>Get more business</h3><p>Calls, bookings and visits straight from your site, any time of day, even while you're closed.</p></li>
       </ul>
     </div>
   </section>
+
 
   <section class="section" id="how" aria-labelledby="how-title">
     <div class="wrap">
@@ -276,24 +159,28 @@ p{margin:0}
       </div>
       <ol class="steps">
         <li class="step">
-          <div class="step-mark"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30c5 6 8 9 8 14 0 5-4 8-8 8s-8-3-8-8c0-5 3-8 8-14z" fill="#E8743B"/><circle cx="44" cy="26" r="2.5" fill="#F6B042"/><circle cx="22" cy="32" r="1.8" fill="#F6B042"/></svg></div>
+          <div class="step-mark" data-mark-rows="5"></div>
           <span class="step-n">Step 1</span>
-          <h3>We make a free preview</h3>
-          <p>We build a sample homepage for your business so you can see it before you decide anything.</p>
+          <h3>We make a free demo</h3>
+          <p>Answer 9 quick questions about your business, what you want your site to do and the look you like. We design a real demo homepage around your answers and email it to you, free and with no obligation.</p>
+          <ul class="ticks"><li>About a minute to request, no forms to wrestle with</li><li>Designed around your type of business and the style you pick</li><li>Sent straight to your inbox</li></ul>
         </li>
         <li class="step">
-          <div class="step-mark"><svg width="80" height="96" viewBox="0 0 80 96" aria-hidden="true"><path d="M40 20c11 13 17 21 17 32 0 12-8 20-17 20s-17-8-17-20c0-8 4-14 9-20 1 6 4 9 7 10-2-8-1-15 1-22z" fill="#E8743B"/><path d="M40 46c6 7 9 11 9 16 0 6-4 9-9 9s-9-3-9-9c0-5 3-9 9-16z" fill="#F6B042"/></svg></div>
+          <div class="step-mark" data-mark-rows="3"></div>
           <span class="step-n">Step 2</span>
           <h3>You tell us what to change</h3>
-          <p>Share your photos, hours and services. We adjust the design until it feels like you.</p>
+          <p>Look it over on your phone and your computer. Send your photos, hours, services and prices, and tell us what you'd like different. We adjust the design until it feels like yours.</p>
+          <ul class="ticks"><li>Swap in your own photos, wording and prices</li><li>Changes until it feels right to you</li><li>You don't pay anything until you've seen a version you like</li></ul>
         </li>
         <li class="step">
-          <div class="step-mark"><svg width="104" height="128" viewBox="0 0 104 128" aria-hidden="true"><path d="M52 8c18 21 27 34 27 51 0 19-12 32-27 32S25 78 25 59c0-13 7-23 14-31 2 10 6 14 11 15-3-12-2-24 2-35z" fill="#E8743B"/><path d="M52 46c10 12 15 18 15 27 0 10-7 16-15 16s-15-6-15-16c0-9 5-15 15-27z" fill="#F6B042"/><rect x="22" y="96" width="60" height="7" rx="3.5" fill="#2B2A33"/><rect x="30" y="106" width="44" height="7" rx="3.5" fill="#2B2A33" opacity=".7"/></svg></div>
+          <div class="step-mark" data-mark-rows="0"></div>
           <span class="step-n">Step 3</span>
           <h3>We launch it</h3>
-          <p>We set up your domain and publish the site, then stay available for updates.</p>
+          <p>Once you love it, we set up your domain and publish your site, ready on every phone and computer. We stay available for updates, or add the Care plan and we'll keep it current for you.</p>
+          <ul class="ticks"><li>Your domain set up for you</li><li>Published and ready on any device</li><li>Ongoing updates and any changes with the Care plan</li></ul>
         </li>
       </ol>
+      <a class="more" href="process.html">See the full process</a>
     </div>
   </section>
 
@@ -303,96 +190,92 @@ p{margin:0}
         <h2 id="pricing-title">Simple pricing</h2>
         <p>No surprise fees. Pick the plan that fits, and change it later if you need to.</p>
       </div>
+      <ul class="trust">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free demo first, pay only when you love it</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No surprise fees</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A real person to email</li>
+      </ul>
       <div class="plans">
         <article class="plan">
+          <figure class="plan-shot"><img src="assets/templates/corner-preview.jpg" alt="" width="720" height="446"></figure>
           <h3>Starter</h3>
           <p class="price"><sup>$</sup>299.99</p>
-          <p>A one-page site with your hours, location, photos and contact info.</p>
-          <a href="#contact" class="btn btn-line plan-cta">Start with Starter</a>
-        </article>
-        <article class="plan featured">
-          <span class="plan-note">Most chosen</span>
-          <h3>Full site</h3>
-          <p class="price"><sup>$</sup>499.99</p>
-          <p>Several pages for services, a gallery and a contact form.</p>
-          <a href="#contact" class="btn btn-ember plan-cta">Choose Full site</a>
+          <p class="price-once">One-time</p>
+          <p class="plan-desc">A one-page site with your hours, location, photos and contact info.</p>
+          <a href="index.html#start" class="btn btn-line-ink plan-cta" data-open="buy" data-plan="Starter">Start with Starter</a>
         </article>
         <article class="plan">
-          <h3>Care plan</h3>
-          <p class="price"><sup>$</sup>520.00</p>
-          <p>Hosting and small updates, so your site stays current.</p>
-          <a href="#contact" class="btn btn-line plan-cta">Add the Care plan</a>
+          <figure class="plan-shot"><img src="assets/templates/hearth-preview.jpg" alt="" width="720" height="446"></figure>
+          <h3>Full site</h3>
+          <p class="price"><sup>$</sup>499.99</p>
+          <p class="price-once">One-time</p>
+          <p class="plan-desc">Several pages for services, a gallery and a contact form.</p>
+          <a href="index.html#start" class="btn btn-line-ink plan-cta" data-open="buy" data-plan="Full site">Choose Full site</a>
+        </article>
+        <article class="plan featured hot">
+          <span class="heat" aria-hidden="true"><svg viewBox="0 0 24 30"><defs><linearGradient id="heatg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#D25A2C"/><stop offset=".55" stop-color="#E8743B"/><stop offset="1" stop-color="#FFD27A"/></linearGradient></defs><path fill="url(#heatg)" d="M12 1c1.4 4.6 7 7.4 7 14.6A7 7 0 0 1 5 15.6c0-3.1 1.4-5 3.1-6.7.3 2.2 1.3 3.6 2.8 4.2C10 9.5 10.6 5.3 12 1z"/><path fill="#FFE7B0" d="M12 15c.6 1.8 2.8 2.9 2.8 5.7a2.8 2.8 0 0 1-5.6 0c0-1.5.8-2.6 1.6-3.3.1.9.4 1.5 1 1.8-.2-1.4 0-2.8.2-4.2z"/></svg></span>
+          <figure class="plan-shot"><img src="assets/templates/bloom-preview.jpg" alt="" width="720" height="446"><span class="shot-chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kept up to date for you</span></figure>
+          <div class="plan-head"><h3>Full site + Care</h3><span class="plan-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.8.2 1.6.9 2.6 2 3-.6-2.6-.2-5.6.8-8.7z"/></svg>Most chosen</span></div>
+          <p class="price"><sup>$</sup>499.99</p>
+          <p class="price-sub">+ $25 a month</p>
+          <p class="plan-desc">Everything in Full site, plus $25 a month so your site never goes out of date.</p>
+          <a href="index.html#start" class="btn btn-ember plan-cta" data-open="buy" data-plan="Full site + Care">Choose Full site + Care</a>
         </article>
       </div>
+      <div class="plans-foot">
+        <p>Not sure which plan? Start with a free demo and decide once you've seen it.</p>
+        <button type="button" class="btn btn-ember" data-open="demo">Start my free demo</button>
+      </div>
+      <a class="more" href="pricing.html">Compare plans and read common questions</a>
     </div>
   </section>
 
-  <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="contact-box">
-        <h2 id="contact-title">Let's light up your business online</h2>
-        <div class="contact-side">
-          <p>Email us your business name and what you do. We'll send back a free homepage preview.</p>
-          <div class="contact-actions">
-            <a class="btn btn-coal" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emberandhue22@gmail.com&amp;su=Free%20website%20preview" target="_blank" rel="noopener">Email us</a>
-            <button class="btn btn-line" type="button" id="copy-email">Copy email address</button>
-          </div>
-          <span class="copied" id="copied" role="status">emberandhue22@gmail.com</span>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Ember &amp; Hue home">
+        <img src="assets/mark.svg" alt="" width="28" height="28">
+        <span class="wordmark">Ember <span class="amp">&amp;</span> Hue</span>
+      </a>
+      <p>Fast, good-looking websites for local businesses.</p>
+      <a class="foot-mail" href="mailto:emberandhue22@gmail.com">emberandhue22@gmail.com</a>
+    </div>
+    <nav aria-labelledby="foot-site">
+      <h2 class="foot-h" id="foot-site">Site</h2>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Templates</a></li>
+        <li><a href="process.html">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="foot-h">Get started</h2>
+      <ul class="foot-list">
+        <li><a href="index.html#start" data-open="demo">Free demo site</a></li>
+        <li><a href="index.html#start" data-open="waitlist">Join the waitlist</a></li>
+        <li><a href="mailto:emberandhue22@gmail.com">Email us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Legal</h2>
+      <ul class="foot-list">
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Ember &amp; Hue. Websites for local businesses.</span>
-    <a href="mailto:emberandhue22@gmail.com">emberandhue22@gmail.com</a>
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> Ember &amp; Hue</span>
+      <span>Made for neighborhood businesses.</span>
+    </div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var types = {
-    bakery:  {bg:'#E8743B', ink:'#2B2A33', open:'Open today 7am–3pm', tag:'Fresh bread and pastries, baked every morning on Main Street.', cta:'Call to order', h:'Popular',
-              list:[['Sourdough loaf','$8'],['Cinnamon buns','$4'],['Custom cakes','from $45']]},
-    barber:  {bg:'#2B2A33', ink:'#F6B042', open:'Open today 9am–7pm', tag:'Classic cuts and hot-towel shaves. Walk-ins welcome.', cta:'Book a chair', h:'Services',
-              list:[['Haircut','$30'],['Beard trim','$18'],['Cut + shave','$45']]},
-    florist: {bg:'#C8D9B8', ink:'#2B2A33', open:'Open today 10am–6pm', tag:'Seasonal bouquets, wedding flowers and same-day delivery.', cta:'Order flowers', h:'This week',
-              list:[['Market bouquet','$35'],['Potted orchid','$42'],['Local delivery','$10']]},
-    repair:  {bg:'#3F5C7A', ink:'#ECEBF0', open:'Open today 8am–5pm', tag:'Phones, laptops and small appliances fixed while you wait.', cta:'Get a quote', h:'Common fixes',
-              list:[['Screen repair','from $79'],['Battery swap','$59'],['Diagnostics','Free']]},
-    cafe:    {bg:'#F6B042', ink:'#2B2A33', open:'Open today 6:30am–4pm', tag:'Good coffee, good company, and the best window seat on the block.', cta:'See the menu', h:'Favorites',
-              list:[['Latte','$5'],['Breakfast sandwich','$9'],['Cold brew','$5.50']]}
-  };
-  var name = document.getElementById('biz-name');
-  var screen = document.getElementById('screen');
-  function current(){ var c = document.querySelector('input[name="type"]:checked'); return types[c ? c.value : 'bakery']; }
-  function render(){
-    var t = current();
-    screen.style.setProperty('--s-bg', t.bg);
-    screen.style.setProperty('--s-ink', t.ink);
-    document.getElementById('s-name').textContent = name.value.trim() || 'Your business';
-    document.getElementById('s-open').textContent = t.open;
-    document.getElementById('s-tag').textContent = t.tag;
-    document.getElementById('s-a1').textContent = t.cta;
-    document.getElementById('s-h').textContent = t.h;
-    var ul = document.getElementById('s-list'); ul.innerHTML = '';
-    t.list.forEach(function(r){ var li=document.createElement('li'); var a=document.createElement('span'); a.textContent=r[0]; var b=document.createElement('b'); b.textContent=r[1]; li.appendChild(a); li.appendChild(b); ul.appendChild(li); });
-  }
-  name.addEventListener('input', render);
-  document.querySelectorAll('input[name="type"]').forEach(function(r){ r.addEventListener('change', render); });
-  render();
-
-  var copyBtn = document.getElementById('copy-email'), copied = document.getElementById('copied');
-  copyBtn.addEventListener('click', function(){
-    var email = 'emberandhue22@gmail.com';
-    var done = function(){ copied.textContent = 'Copied ' + email; };
-    if (navigator.clipboard) { navigator.clipboard.writeText(email).then(done, function(){ copied.textContent = email; }); }
-    else { copied.textContent = email; }
-  });
-  document.getElementById('yr').textContent = new Date().getFullYear();
-})();
-</script>
+<script src="assets/site.js?v=20261203a" defer></script>
+<script src="assets/home.js?v=20261203a" defer></script>
+<script src="assets/samples.js?v=20261203a" defer></script>
 </body>
 </html>

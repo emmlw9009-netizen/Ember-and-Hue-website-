@@ -1,0 +1,77 @@
+# Ember & Hue: server settings for Hostinger (Apache / LiteSpeed)
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /pricing.html -> /pricing (clean addresses); Google's site verification file stays as is
+  RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+([^.\s?]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /pricing -> serve pricing.html
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# File types
+AddType video/mp4 .mp4
+AddType image/svg+xml .svg
+AddType text/css .css
+AddType application/javascript .js
+AddDefaultCharset UTF-8
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml text/plain
+</IfModule>
+
+# Caching: pages always fresh, styles and scripts for a day, media for a month
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Browsers must always use HTTPS here
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # No other site may put these pages in a frame (clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Only our own scripts run. The two hashes are the small inline scripts in 404.html and the
+  # /p/ preview pages; tools/package-hostinger.sh refuses to build if an inline script changes.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-bwljqZDQgkqfjDeCdb9seQ5oJCC4wUg73YQMHJocG3I=' 'sha256-PK6MslRWUaBe3YbKOqsIo5DLeF/mvruGn54RuT+7zQw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self'; connect-src 'self' https://formsubmit.co; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Keep notes and scripts private if they are ever uploaded by mistake
+<FilesMatch "(\.(md|py|sh|csv|json|zip|bak|log|ini|sql|env)|~)$">
+  Require all denied
+</FilesMatch>

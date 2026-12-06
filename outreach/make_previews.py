@@ -216,6 +216,7 @@ def page(lead):
     fonts = f"https://fonts.googleapis.com/css2?family={look['font']}&family=Inter:wght@400;500;600;700&display=swap"
     hero_class = "hero" + ("" if photos else " hero-plain")
 
+    og_img = (IMG.format(photos[0], 1200) + "&h=630") if photos else "https://emberandhue.com/og-image.jpg"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -224,6 +225,18 @@ def page(lead):
 <meta name="robots" content="noindex">
 <title>{e(name)} | {e(town)}, KS</title>
 <meta name="description" content="{e(name)} in {e(town)}, KS. {e(tag)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ember &amp; Hue">
+<meta property="og:title" content="{e(name)} | {e(town)}, KS">
+<meta property="og:description" content="A website preview made for {e(name)}. {e(tag)}">
+<meta property="og:url" content="https://emberandhue.com/p/{slug(lead["name"], lead["town"])}/">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Website preview for {e(name)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(name)} | {e(town)}, KS">
+<meta name="twitter:image" content="{og_img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="{fonts}" rel="stylesheet">

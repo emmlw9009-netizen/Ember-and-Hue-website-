@@ -1,0 +1,7 @@
+# Keep private and server-only files off Vercel (it publishes every file it is given).
+outreach/
+tools/
+api/
+*.md
+*.zip
+.htaccess
