@@ -36,9 +36,10 @@
     function rgb(c, a){ return 'rgba(' + (c[0]|0) + ',' + (c[1]|0) + ',' + (c[2]|0) + ',' + a + ')'; }
 
     var pal = 0, state = 'assembled', lastTouch = 0, REJOIN = 5200;
-    var calm = reduceMotion ? 0.6 : 1;
-    var sparks = [], MAX_SPARKS = window.matchMedia('(pointer:fine)').matches ? 160 : 90;
+    var calm = reduceMotion ? 0.3 : 0.5;
+    var sparks = [], MAX_SPARKS = window.matchMedia('(pointer:fine)').matches ? 36 : 22;
     var W = 0, H = 0, dpr = 1, pitch = 40, size = 34, cx = 0, cy = 0;
+    var box = {l: 0, t: 0, r: 0, b: 0};
     var pointer = {x:-9999, y:-9999, in:false, fine:window.matchMedia('(pointer:fine)').matches};
     var drag = null, down = null;
     var start = performance.now();
@@ -58,14 +59,18 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       pitch = sr.width / 8.2; size = pitch * 0.86;
       cx = sr.left - hr.left + sr.width / 2; cy = sr.top - hr.top + sr.height / 2;
+      /* loose pieces stay around the logo, clear of the headline and the buttons */
+      var padX = pitch * 1.8, padY = pitch * 1.6;
+      box.l = Math.max(0, sr.left - hr.left - padX); box.r = Math.min(W, sr.right - hr.left + padX);
+      box.t = Math.max(0, sr.top - hr.top - padY); box.b = Math.min(H, sr.bottom - hr.top + pitch * 0.3);
       pieces.forEach(function(p){
         if (!p.placed){
           var h = home(p);
           {
             // start scattered across the visible hero, then build bottom row first
             var m2 = size;
-            p.x = m2 + Math.random() * Math.max(1, W - 2 * m2);
-            p.y = m2 + Math.random() * Math.max(1, Math.min(H, window.innerHeight) - 2 * m2);
+            p.x = box.l + m2 + Math.random() * Math.max(1, box.r - box.l - 2 * m2);
+            p.y = box.t + m2 + Math.random() * Math.max(1, box.b - box.t - 2 * m2);
             p.a = (Math.random() - 0.5) * 2.4;
             p.vx = (Math.random() - 0.5) * 1.2; p.vy = (Math.random() - 0.5) * 1.2; p.va = (Math.random() - 0.5) * 0.02;
             p.free = true;
@@ -96,7 +101,7 @@
       pieces.forEach(function(p){
         if (p === (drag && drag.p)) return;
         var dx = p.x - ox, dy = p.y - oy, d = Math.hypot(dx, dy) || 1;
-        var sp = (9 + Math.random() * 12) * sc * strength;
+        var sp = (6 + Math.random() * 7) * sc * strength;
         p.vx += dx / d * sp + (Math.random() - 0.5) * 6 * sc;
         p.vy += dy / d * sp + (Math.random() - 0.5) * 6 * sc - 3 * sc;
         p.va += (Math.random() - 0.5) * 0.6;
@@ -134,12 +139,25 @@
       ctx.closePath();
     }
 
+    /* one soft warm spark, drawn once and reused */
+    var SPARK = document.createElement('canvas');
+    SPARK.width = SPARK.height = 32;
+    (function(){
+      var sc = SPARK.getContext('2d'), g = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, 'rgba(255,236,200,1)'); g.addColorStop(0.35, 'rgba(255,170,90,0.55)'); g.addColorStop(1, 'rgba(255,140,60,0)');
+      sc.fillStyle = g; sc.fillRect(0, 0, 32, 32);
+    })();
+    /* slower machines: drop glow and sparks if frames start running long */
+    var cheap = false, slowFrames = 0;
+
     var raf = 0, last = 0, visible = true;
     function wake(){ if (!raf && visible){ last = performance.now(); raf = requestAnimationFrame(frame); } }
 
     function frame(now){
       raf = 0;
-      var f = Math.min(3, (now - last) / 16.67); last = now;
+      var gap = now - last;
+      var f = Math.min(3, gap / 16.67); last = now;
+      if (!cheap && gap > 34 && gap < 200){ if (++slowFrames > 20){ cheap = true; MAX_SPARKS = 10; } } else if (slowFrames > 0 && gap < 20) slowFrames--;
       if (state === 'scattered' && !drag && now - lastTouch > REJOIN) reassemble(now);
       var half = size / 2, rad = size * 0.24, R = pitch * 3;
       var anyFree = false;
@@ -149,13 +167,13 @@
 
       // a soft, breathing glow behind the flame
       if (true){
-        var pulse = 0.75 + 0.28 * Math.sin(now / 700);
-        var gr = pitch * (state === 'assembled' ? 6 : 4) * (0.95 + 0.1 * Math.sin(now / 1000));
+        var pulse = 0.8 + 0.12 * Math.sin(now / 1600);
+        var gr = pitch * (state === 'assembled' ? 6 : 4) * (0.97 + 0.05 * Math.sin(now / 2000));
         ctx.globalCompositeOperation = 'lighter';
         [[-1.1, pieces[12].rgb], [1.1, pieces[16].rgb], [0, pieces[0].rgb]].forEach(function(g, k){
           var gx = cx + g[0] * pitch, gy = cy + (k === 2 ? -pitch * 1.2 : pitch * 0.6);
           var grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-          grad.addColorStop(0, rgb(g[1], (k === 2 ? 0.3 : 0.38) * pulse));
+          grad.addColorStop(0, rgb(g[1], (k === 2 ? 0.16 : 0.22) * pulse));
           grad.addColorStop(1, rgb(g[1], 0));
           ctx.fillStyle = grad; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
         });
@@ -182,24 +200,24 @@
           var bob = 0;
           var lean = 0;
           if (state === 'assembled' && !(drag && drag.p === p)){
-            bob = Math.sin(now / 420 - p.m[1] * 0.9 + p.m[0] * 0.45) * pitch * 0.35 * calm;
-            var ripple = Math.sin(now / 520 + p.m[1] * 1.1 - p.m[0] * 0.3) * pitch * 0.175 * calm;
+            bob = Math.sin(now / 900 - p.m[1] * 0.9 + p.m[0] * 0.45) * pitch * 0.35 * calm;
+            var ripple = Math.sin(now / 1100 + p.m[1] * 1.1 - p.m[0] * 0.3) * pitch * 0.175 * calm;
             var reach = (7 - p.m[1]) / 7;
             if (!(pointer.in && pointer.fine)){
-              lean = (Math.sin(now / 1100 + p.m[1] * 0.5) * 0.8 + Math.sin(now / 430 + p.m[1]) * 0.175) * pitch * reach * calm;
+              lean = (Math.sin(now / 2200 + p.m[1] * 0.5) * 0.8 + Math.sin(now / 900 + p.m[1]) * 0.175) * pitch * reach * calm;
             } else {
-              lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 0.9 * reach + Math.sin(now / 430 + p.m[1]) * pitch * 0.15 * reach;
-              bob += Math.max(-1, Math.min(1, (pointer.y - cy) / (pitch * 8))) * pitch * 0.35 * reach;
+              lean = Math.max(-1, Math.min(1, (pointer.x - cx) / (pitch * 8))) * pitch * 0.45 * reach + Math.sin(now / 900 + p.m[1]) * pitch * 0.08 * reach;
+              bob += Math.max(-1, Math.min(1, (pointer.y - cy) / (pitch * 8))) * pitch * 0.18 * reach;
             }
           }
           if (typeof ripple === 'undefined') var ripple = 0;
           p.vx += (h[0] + lean + (state === 'assembled' ? ripple : 0) - p.x) * 0.06 * f; p.vy += (h[1] + bob - p.y) * 0.06 * f;
           if (pointer.in && pointer.fine && !drag){
             var dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
-            if (d < R && d > 0.01){ var k = (1 - d / R) * 3.2 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
+            if (d < R && d > 0.01){ var k = (1 - d / R) * 1.4 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
           }
           var dmp = Math.pow(0.8, f); p.vx *= dmp; p.vy *= dmp;
-          var twist = (state === 'assembled') ? Math.sin(now / 600 + p.m[0] * 0.9 + p.m[1] * 0.6) * 0.175 * calm : 0;
+          var twist = (state === 'assembled') ? Math.sin(now / 1300 + p.m[0] * 0.9 + p.m[1] * 0.6) * 0.175 * calm : 0;
           p.va += (twist - p.a) * 0.08 * f; p.va *= Math.pow(0.78, f);
         } else {
           anyFree = true;
@@ -209,10 +227,11 @@
         if (!(drag && drag.p === p)){
           p.x += p.vx * f; p.y += p.vy * f; p.a += p.va * f;
           if (p.free){
-            if (p.x < half){ p.x = half; p.vx = Math.abs(p.vx) * 0.72; }
-            if (p.x > W - half){ p.x = W - half; p.vx = -Math.abs(p.vx) * 0.72; }
-            if (p.y < half){ p.y = half; p.vy = Math.abs(p.vy) * 0.72; }
-            if (p.y > H - half){ p.y = H - half; p.vy = -Math.abs(p.vy) * 0.72; }
+            var bl = box;
+            if (p.x < bl.l + half){ p.x = bl.l + half; p.vx = Math.abs(p.vx) * 0.6; }
+            if (p.x > bl.r - half){ p.x = bl.r - half; p.vx = -Math.abs(p.vx) * 0.6; }
+            if (p.y < bl.t + half){ p.y = bl.t + half; p.vy = Math.abs(p.vy) * 0.6; }
+            if (p.y > bl.b - half){ p.y = bl.b - half; p.vy = -Math.abs(p.vy) * 0.6; }
           }
         }
         if (now >= p.colorAt){ var t = Math.min(1, 0.14 * f); for (var c = 0; c < 3; c++) p.rgb[c] += (p.to[c] - p.rgb[c]) * t; }
@@ -220,33 +239,33 @@
         var alpha = Math.min(1, (now - p.born) / 260);
         var col = p.rgb, flare = 0;
         if (state === 'assembled' && p.m[1] <= 2 && !p.free){
-          flare = Math.max(0, Math.sin(now / 420 + p.m[0] * 1.7 + p.m[1] * 2.3));
+          flare = Math.max(0, Math.sin(now / 1400 + p.m[0] * 1.7 + p.m[1] * 2.3)) * 0.35;
           col = [p.rgb[0] + (255 - p.rgb[0]) * flare * 0.22, p.rgb[1] + (255 - p.rgb[1]) * flare * 0.22, p.rgb[2] + (255 - p.rgb[2]) * flare * 0.22];
         }
         var speed = Math.hypot(p.vx, p.vy);
         ctx.save();
         ctx.translate(p.x, p.y); ctx.rotate(p.a);
-        ctx.shadowColor = rgb(p.rgb, 0.55 + flare * 0.3);
-        ctx.shadowBlur = size * (0.25 + flare * 0.55 + Math.min(0.6, speed / 30));
+        var glow = cheap ? 0 : Math.min(0.5, speed / 40);
+        ctx.shadowColor = rgb(p.rgb, 0.45);
+        ctx.shadowBlur = glow ? size * glow : 0;
         ctx.fillStyle = rgb(col, alpha);
-        var breathe = (state === 'assembled' && !p.free) ? 1 + 0.07 * calm * Math.sin(now / 520 - p.m[1] * 0.6 + p.m[0] * 0.3) : 1;
+        var breathe = (state === 'assembled' && !p.free) ? 1 + 0.05 * calm * Math.sin(now / 1200 - p.m[1] * 0.6 + p.m[0] * 0.3) : 1;
         var near = 0;
         if (pointer.in && pointer.fine && !p.free){ var dd = Math.hypot(p.x - pointer.x, p.y - pointer.y); if (dd < R) near = 1 - dd / R; }
-        if (near){ ctx.fillStyle = rgb([p.rgb[0] + (255 - p.rgb[0]) * near * 0.25, p.rgb[1] + (255 - p.rgb[1]) * near * 0.25, p.rgb[2] + (255 - p.rgb[2]) * near * 0.25], alpha); ctx.shadowBlur += near * size * 0.9; }
-        var s = (drag && drag.p === p) ? size * 1.12 : size * breathe * (1 + near * 0.16);
-        ctx.shadowBlur += (breathe - 1) * size * 6;
+        if (near){ ctx.fillStyle = rgb([p.rgb[0] + (255 - p.rgb[0]) * near * 0.15, p.rgb[1] + (255 - p.rgb[1]) * near * 0.15, p.rgb[2] + (255 - p.rgb[2]) * near * 0.15], alpha); }
+        var s = (drag && drag.p === p) ? size * 1.08 : size * breathe * (1 + near * 0.06);
         rrect(-s / 2, -s / 2, s, s * 0.24); ctx.fill();
         ctx.restore();
       });
 
       // rising embers
       if (true){
-        var spawn = (state === 'assembled' ? 2.25 : 1.25) * f * calm;
+        var spawn = (state === 'assembled' ? 0.5 : 0.3) * f * calm;
         while (spawn > 0 && sparks.length < MAX_SPARKS){
           if (Math.random() < spawn){
             var src = state === 'assembled' ? pieces[Math.floor(Math.random() * 11)] : pieces[Math.floor(Math.random() * pieces.length)];
-            if (now >= src.born) sparks.push({x: src.x + (Math.random() - 0.5) * size, y: src.y - size * 0.4, vx: (Math.random() - 0.5) * 0.5, vy: -(1 + Math.random() * 2.6) * pitch / 40,
-              r: (1.2 + Math.random() * 3) * Math.max(0.8, pitch / 40), life: 1, decay: 0.006 + Math.random() * 0.01, ph: Math.random() * 6.28, c: src.rgb.slice()});
+            if (now >= src.born) sparks.push({x: src.x + (Math.random() - 0.5) * size, y: src.y - size * 0.4, vx: (Math.random() - 0.5) * 0.3, vy: -(0.45 + Math.random() * 0.8) * pitch / 40,
+              r: (1 + Math.random() * 1.6) * Math.max(0.8, pitch / 40), life: 1, decay: 0.006 + Math.random() * 0.006, ph: Math.random() * 6.28, c: src.rgb.slice()});
           }
           spawn -= 1;
         }
@@ -255,15 +274,12 @@
           var sp = sparks[si];
           sp.life -= sp.decay * f;
           if (sp.life <= 0 || sp.y < -10){ sparks.splice(si, 1); continue; }
-          sp.vx += Math.sin(now / 260 + sp.ph) * 0.06 * f;
+          sp.vx += Math.sin(now / 700 + sp.ph) * 0.02 * f;
           sp.x += sp.vx * f; sp.y += sp.vy * f;
-          var a = Math.min(1, sp.life * 1.6) * (0.65 + 0.35 * Math.sin(now / 90 + sp.ph));
-          var g = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.r * 4);
-          g.addColorStop(0, 'rgba(255,240,210,' + a + ')');
-          g.addColorStop(0.3, rgb(sp.c, a * 0.8));
-          g.addColorStop(1, rgb(sp.c, 0));
-          ctx.fillStyle = g; ctx.fillRect(sp.x - sp.r * 4, sp.y - sp.r * 4, sp.r * 8, sp.r * 8);
+          ctx.globalAlpha = Math.min(1, sp.life * 1.4) * (0.55 + 0.15 * Math.sin(now / 400 + sp.ph)) * 0.7;
+          ctx.drawImage(SPARK, sp.x - sp.r * 3, sp.y - sp.r * 3, sp.r * 6, sp.r * 6);
         }
+        ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'source-over';
       }
 
