@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ember &amp; Hue</title>
 <meta name="description" content="Ember & Hue builds simple, good-looking websites for neighborhood businesses. See a free preview of yours.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23E8743B'/%3E%3Cstop offset='1' stop-color='%23F6B042'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='9' fill='%232B2A33'/%3E%3Cpath d='M10 13l8 7-8 7' fill='none' stroke='url(%23g)' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='21' y='25' width='10' height='3.6' rx='1' fill='%23ECEBF0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --coal:#2B2A33;
@@ -44,8 +45,11 @@ p{margin:0}
 /* header */
 .site-head{padding:22px 0}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-name{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand{color:var(--coal)}
+.brand-name{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:23px;letter-spacing:-.02em}
+.brand-cursor{animation:eh-blink 1.1s steps(1) infinite}
+@keyframes eh-blink{50%{opacity:0}}
 .nav{display:flex;align-items:center;gap:28px;font-weight:500;font-size:16px}
 .nav a:not(.btn){text-decoration:none}
 .nav a:not(.btn):hover{color:var(--deep)}
@@ -193,13 +197,12 @@ p{margin:0}
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Ember &amp; Hue home">
-      <svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="58" fill="#2B2A33"/>
-        <circle cx="60" cy="60" r="51" fill="none" stroke="#ECEBF0" stroke-width="1.6"/>
-        <path d="M60 22c13 16 20 26 20 38 0 13-9 22-20 22s-20-9-20-22c0-9 5-16 10-22 1 7 4 10 8 11-2-9-1-18 2-27z" fill="#E8743B"/>
-        <path d="M60 50c7 8 11 13 11 20 0 7-5 11-11 11s-11-4-11-11c0-7 4-12 11-20z" fill="#F6B042"/>
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="eh-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E8743B"/><stop offset="1" stop-color="#F6B042"/></linearGradient></defs>
+        <path d="M10 13l8 7-8 7" fill="none" stroke="url(#eh-g)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect class="brand-cursor" x="21" y="25" width="10" height="3.6" rx="1" fill="currentColor"/>
       </svg>
-      <span class="brand-name">Ember &amp; Hue</span>
+      <span class="brand-name">ember&amp;hue</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#how" class="hide-sm">How it works</a>
