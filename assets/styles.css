@@ -57,6 +57,7 @@ p{margin:0;text-wrap:pretty}
 .site-head > .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ash)}
 .brand img,.brand svg{width:28px;height:28px}
+.brand img.brand-logo{width:auto;height:36px}
 .wordmark{font-weight:500;font-size:20px;letter-spacing:-0.03em;white-space:nowrap}
 .wordmark .amp{color:var(--glow);font-weight:300}
 .nav{display:flex;align-items:center;gap:28px;font-size:15px}
