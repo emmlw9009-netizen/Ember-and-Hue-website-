@@ -2,195 +2,223 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works | Ember &amp; Hue</title>
-<meta name="description" content="How Ember &amp; Hue builds your website: a free demo, your changes, then launch. You pay nothing until you have seen a version you like.">
+<meta name="description" content="From free demo to live website in three steps: we make a free demo, you tell us what to change, and we launch it. You don't pay until you've seen a version you like.">
 <meta name="theme-color" content="#141318">
+<link rel="canonical" href="https://emberandhue.com/process">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ember &amp; Hue">
 <meta property="og:title" content="How it works | Ember &amp; Hue">
-<meta property="og:description" content="How Ember &amp; Hue builds your website: a free demo, your changes, then launch. You pay nothing until you have seen a version you like.">
+<meta property="og:description" content="From free demo to live website in three steps: we make a free demo, you tell us what to change, and we launch it. You don't pay until you've seen a version you like.">
 <meta property="og:url" content="https://emberandhue.com/process">
-<link rel="canonical" href="https://emberandhue.com/process">
 <meta property="og:image" content="https://emberandhue.com/og-image.jpg">
-<meta property="og:image:secure_url" content="https://emberandhue.com/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ember &amp; Hue: websites for local businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How it works | Ember &amp; Hue">
-<meta name="twitter:description" content="How Ember &amp; Hue builds your website: a free demo, your changes, then launch. You pay nothing until you have seen a version you like.">
-<meta name="twitter:image" content="https://emberandhue.com/og-image.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20261211a">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css?v=20261211b">
+<link rel="stylesheet" href="/assets/flow.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Ember &amp; Hue home">
-      <img class="brand-logo" src="assets/brand/ember-hue-logo-for-dark-bg.svg?v=20261211" alt="" width="124" height="36">
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="index.html" class="hide-sm">Home</a>
-      <a href="work.html" class="hide-sm">Templates</a>
-      <a href="process.html" class="hide-sm" aria-current="page">How it works</a>
-      <a href="pricing.html" class="hide-sm">Pricing</a>
-      <a href="pricing.html" class="btn btn-ghost hide-sm" data-open="buy">Buy a website</a>
-      <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo</a>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        <svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </nav>
-  </div>
-  <div class="nav-panel" id="nav-panel" hidden>
-    <div class="wrap">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="work.html">Templates</a></li>
-        <li><a href="process.html" aria-current="page">How it works</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-      </ul>
-      <div class="panel-actions">
-        <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
-        <a href="pricing.html" class="btn btn-ghost" data-open="buy">Buy a website</a>
-      </div>
+
+<header class="site-head" id="head">
+  <div class="wide">
+    <div class="head-left">
+      <a class="logo" href="/"><img src="/assets/brand/ember-hue-logo-for-dark-bg.svg" alt="Ember &amp; Hue home" width="124" height="36"></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#templates">Templates</a>
+        <a href="/#services">Services</a>
+        <a href="/process" aria-current="page">How it works</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
     </div>
+    <a class="btn head-cta" href="#demo" data-flow="demo">Get a free demo</a>
   </div>
 </header>
-
 <main id="main">
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="wrap">
-      <h1 id="page-title">From free demo to live website</h1>
+
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="hue" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="statement">
+      <span class="eyebrow c-lilac">How it works</span>
+      <h1 id="page-title">From free demo to live website.</h1>
       <p>Three steps, and you don't pay anything until you've seen a version you like.</p>
-      <div class="hero-actions">
-        <a href="index.html#start" class="btn btn-ember" data-open="demo">Get a free demo site</a>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#demo" data-flow="demo">Get a free demo site <span class="cap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="btn btn-ghost" href="/pricing">See pricing</a>
       </div>
     </div>
-    <div class="page-mark" data-mark-rows="0"></div>
-  </section>
+  </div>
+</section>
 
-
-  <section class="section" aria-labelledby="steps-title">
-    <div class="wrap">
-      <h2 class="sr-only" id="steps-title">The steps</h2>
-      <ol class="process">
-        <li>
-          <div><div class="step-mark" data-mark-rows="5"></div><span class="step-n">Step 1</span></div>
-          <div>
-            <h2>We make a free demo</h2>
-            <p>Answer 9 quick questions about your business, what you want your site to do and the look you like. We design a real demo homepage around your answers and email it to you, free and with no obligation.</p>
-            <ul class="ticks"><li>About a minute to request, no forms to wrestle with</li><li>Designed around your type of business and the style you pick</li><li>Sent straight to your inbox</li></ul>
-          </div>
-        </li>
-        <li>
-          <div><div class="step-mark" data-mark-rows="3"></div><span class="step-n">Step 2</span></div>
-          <div>
-            <h2>You tell us what to change</h2>
-            <p>Look it over on your phone and your computer. Send your photos, hours, services and prices, and tell us what you'd like different. We adjust the design until it feels like yours.</p>
-            <ul class="ticks"><li>Swap in your own photos, wording and prices</li><li>Changes until it feels right to you</li><li>You don't pay anything until you've seen a version you like</li></ul>
-          </div>
-        </li>
-        <li>
-          <div><div class="step-mark" data-mark-rows="0"></div><span class="step-n">Step 3</span></div>
-          <div>
-            <h2>We launch it</h2>
-            <p>Once you love it, we set up your domain and publish your site, ready on every phone and computer. We stay available for updates, or add the Care plan and we'll keep it current for you.</p>
-            <ul class="ticks"><li>Your domain set up for you</li><li>Published and ready on any device</li><li>Ongoing updates and any changes with the Care plan</li></ul>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="need-title" style="padding-top:0">
-    <div class="wrap two-col drops">
-      <details class="panel panel-warm drop">
-        <summary><h2 id="need-title">What we'll ask you for</h2></summary>
-        <ul class="ticks"><li>Your business name and what you do</li><li>Photos of your place, products or work</li><li>Your hours, address and phone number</li><li>Your services or menu, with prices</li><li>Any websites you like the look of</li></ul>
-      </details>
-      <details class="panel panel-cool drop">
-        <summary><h2>What every site does</h2></summary>
-        <ul class="ticks"><li>Reads well on any phone</li><li>Puts your hours, location and contact details in one place</li><li>Helps people nearby find you when they search for what you do</li><li>Looks clean and modern, so new customers know you are open and real</li></ul>
-      </details>
-    </div>
-  </section>
-
-  <section class="section start" id="start" aria-labelledby="start-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="start-title">Two ways to get started</h2>
-        <p>No forms to wrestle with. One quick question at a time, and you can go back whenever you like.</p>
-      </div>
-      <div class="paths">
-        <div class="path path-demo">
-          <div class="path-art art-shot" aria-hidden="true"><img src="assets/templates/corner-preview.jpg" alt="" width="720" height="446"></div>
-          <h3>Order a free demo site</h3>
-          <p>Tell us about your business and we'll build a demo homepage and email it to you. Free, with no obligation.</p>
-          <p class="path-meta">9 quick questions, about a minute</p>
-          <button type="button" class="btn btn-ember" data-open="demo">Start my demo</button>
+<section class="section tight" aria-label="The steps">
+  <div class="wrap">
+    <div class="steps" id="steps">
+      <div class="steps-line" aria-hidden="true"><i></i></div>
+      <article class="step" aria-labelledby="step-1">
+        <span class="step-node" aria-hidden="true">1</span>
+        <div class="step-copy">
+          <span class="sp-n">Step 1</span>
+          <h2 id="step-1">We make a free demo</h2>
+          <p>Answer 9 quick questions about your business, what you want your site to do and the look you like. We design a real demo homepage around your answers and email it to you, free and with no obligation.</p>
+          <ul class="sp-list"><li>About a minute to request, no forms to wrestle with</li><li>Designed around your type of business and the style you pick</li><li>Sent straight to your inbox</li></ul>
         </div>
-        <div class="path path-wait">
-          <div class="path-art art-list" aria-hidden="true"><span class="pa-row"><i></i><b></b></span><span class="pa-row"><i></i><b></b></span><span class="pa-row you"><i></i><b>You</b><em><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#141318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></div>
-          <h3>Join the waitlist</h3>
-          <p>Not ready for a website yet? Leave your email and we'll keep you posted on openings and what we're building next.</p>
-          <p class="path-meta">3 quick questions, about 20 seconds</p>
-          <button type="button" class="btn btn-hue" data-open="waitlist">Join the waitlist</button>
+        <div class="sp-vis" aria-hidden="true">
+            
+            <div class="draft">
+              <div class="br-bar"><i></i><i></i><i></i><span>rosas-bakery · demo, draft 1</span></div>
+              <div class="draft-page">
+                <span class="stamp">Draft 1</span>
+                <div class="d-nav"><b>Rosa's Bakery</b><i></i><i></i><i></i></div>
+                <div class="d-hero">
+                  <div class="d-copy"><b>Fresh bread, baked every morning.</b><i></i><i class="s"></i><span>Button text?</span></div>
+                  <div class="d-img"><img src="https://images.unsplash.com/photo-1604908552986-eb22824b2150?auto=format&amp;fit=crop&amp;w=440&amp;h=300&amp;q=60" alt="" loading="lazy"><span>Your photo here</span></div>
+                </div>
+                <div class="d-row"><i></i><i></i><i></i></div>
+                <div class="note n1">Hours?</div>
+                <div class="note n2">Add your logo</div>
+              </div>
+            </div>
+          </div>
+      </article>
+      <article class="step flip" aria-labelledby="step-2">
+        <span class="step-node" aria-hidden="true">2</span>
+        <div class="step-copy">
+          <span class="sp-n">Step 2</span>
+          <h2 id="step-2">You tell us what to change</h2>
+          <p>Look it over on your phone and your computer. Send your photos, hours, services and prices, and tell us what you'd like different. We adjust the design until it feels like yours.</p>
+          <ul class="sp-list"><li>Swap in your own photos, wording and prices</li><li>Changes until it feels right to you</li><li>You don't pay anything until you've seen a version you like</li></ul>
         </div>
-      </div>
+        <div class="sp-vis" aria-hidden="true">
+            
+            <div class="im-phone"><div class="im-scr">
+              <div class="im-head"><span class="av">E&amp;H</span><b>Ember &amp; Hue</b><small>Text message</small></div>
+              <div class="im-list">
+                <div class="bub me">Can we use the photo of our storefront?</div>
+                <div class="bub them">Done. It's on your demo now.</div>
+                <div class="bub me">Love it. We're open 7 to 3, closed Mondays.</div>
+                <div class="bub them">Hours fixed. Take a look.</div>
+                <div class="bub me">Perfect. Let's launch it.</div>
+                <div class="typing"><i></i><i></i><i></i></div>
+              </div>
+            </div></div>
+          </div>
+      </article>
+      <article class="step" aria-labelledby="step-3">
+        <span class="step-node" aria-hidden="true">3</span>
+        <div class="step-copy">
+          <span class="sp-n">Step 3</span>
+          <h2 id="step-3">We launch it</h2>
+          <p>Once you love it, we set up your domain and publish your site, ready on every phone and computer. We stay available for updates, or add the Care plan and we'll keep it current for you.</p>
+          <ul class="sp-list"><li>Your domain set up for you</li><li>Published and ready on any device</li><li>Ongoing updates and any changes with the Care plan</li></ul>
+        </div>
+        <div class="sp-vis" aria-hidden="true">
+            
+            <div class="launch">
+              <div class="live-win">
+                <div class="br-bar"><i></i><i></i><i></i><span>rosasbakery.com</span><em class="live">Live</em></div>
+                <div class="lw-page">
+                  <div class="lw-nav"><b>Rosa's Bakery</b><span>Menu</span><span>Visit</span><em>Order ahead</em></div>
+                  <div class="lw-hero"><img src="https://images.unsplash.com/photo-1775637659246-a508a5baa4eb?auto=format&amp;fit=crop&amp;w=880&amp;h=340&amp;q=70" alt="" loading="lazy"><div><small>Open today 7am to 3pm</small><b>Fresh bread, baked every morning.</b><em>Order ahead</em></div></div>
+                  <div class="lw-row"><img src="https://images.unsplash.com/photo-1590301157172-7ba48dd1c2b2?auto=format&amp;fit=crop&amp;w=260&amp;h=140&amp;q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1764281469526-e1c378515e6f?auto=format&amp;fit=crop&amp;w=260&amp;h=140&amp;q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&amp;fit=crop&amp;w=260&amp;h=140&amp;q=70" alt="" loading="lazy"></div>
+                </div>
+              </div>
+              <span class="upg u1">Storefront photo added</span>
+              <span class="upg u2">Hours fixed: 7am to 3pm</span>
+              <span class="upg u3">Order-ahead button</span>
+              <span class="upg u4">Checked on phone and desktop</span>
+            </div>
+          </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="pair-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow c-sage">Good to know</span>
+      <h2 id="pair-title">What we need, and what you get.</h2>
+    </div>
+    <div class="pair">
+      <article class="pair-card reveal">
+        <h3>What we'll ask you for</h3>
+        <p>Have these handy for step 2.</p>
+        <ul class="ticks"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Your business name and what you do</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Photos of your place, products or work</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Your hours, address and phone number</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Your services or menu, with prices</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Any websites you like the look of</span></li></ul>
+      </article>
+      <article class="pair-card lit reveal">
+        <h3>What every site does</h3>
+        <p>On every plan, from Starter up.</p>
+        <ul class="ticks"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Reads well on any phone</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Puts your hours, location and contact details in one place</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Helps people nearby find you when they search for what you do</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Looks clean and modern, so new customers know you are open and real</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="ways-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow c-glow">Get started</span>
+      <h2 id="ways-title">Two ways to get started.</h2>
+      <p>No forms to wrestle with. One quick question at a time, and you can go back whenever you like.</p>
+    </div>
+    <div class="ways">
+      <article class="way way-main tilt reveal">
+        <span class="way-meta">9 quick questions, about a minute</span>
+        <h3>Order a free demo site</h3>
+        <p>Tell us about your business and we'll build a demo homepage and email it to you. Free, with no obligation.</p>
+        <a class="btn btn-main" href="#demo" data-flow="demo">Start my demo <span class="cap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </article>
+      <article class="way tilt reveal">
+        <span class="way-meta">3 quick questions, about 20 seconds</span>
+        <h3>Join the waitlist</h3>
+        <p>Not ready for a website yet? Leave your email and we'll keep you posted on openings and what we're building next.</p>
+        <a class="btn btn-ghost" href="#waitlist" data-flow="waitlist">Join the waitlist</a>
+      </article>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="index.html" aria-label="Ember &amp; Hue home">
-        <img class="brand-logo" src="assets/brand/ember-hue-logo-for-dark-bg.svg?v=20261211" alt="" width="124" height="36">
-      </a>
-      <p>Fast, good-looking websites for local businesses.</p>
-      <a class="foot-mail" href="mailto:emberandhue22@gmail.com">emberandhue22@gmail.com</a>
+  <div class="wide">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img src="/assets/brand/ember-hue-logo-for-dark-bg.svg" alt="Ember &amp; Hue home" width="124" height="36"></a>
+        <p>Fast, good-looking websites for local businesses.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Site</h4>
+        <ul><li><a href="/#templates">Templates</a></li><li><a href="/#services">Services</a></li><li><a href="/process">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4>Get started</h4>
+        <ul><li><a href="#demo" data-flow="demo">Free demo site</a></li><li><a href="#waitlist" data-flow="waitlist">Join the waitlist</a></li><li><a href="mailto:emberandhue22@gmail.com">Email us</a></li><li><a href="/privacy">Privacy</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4>Find us</h4>
+        <ul><li>Lawrence, Kansas</li><li>Serving about 60 miles around</li></ul>
+      </div>
     </div>
-    <nav aria-labelledby="foot-site">
-      <h2 class="foot-h" id="foot-site">Site</h2>
-      <ul class="foot-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="work.html">Templates</a></li>
-        <li><a href="process.html">How it works</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h2 class="foot-h">Get started</h2>
-      <ul class="foot-list">
-        <li><a href="index.html#start" data-open="demo">Free demo site</a></li>
-        <li><a href="index.html#start" data-open="waitlist">Join the waitlist</a></li>
-        <li><a href="mailto:emberandhue22@gmail.com">Email us</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="foot-h">Legal</h2>
-      <ul class="foot-list">
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
+    <div class="foot-fine">
+      <span>&copy; <span id="yr">2026</span> Ember &amp; Hue. Websites for local businesses.</span>
+      <a href="mailto:emberandhue22@gmail.com" style="text-decoration:none">emberandhue22@gmail.com</a>
     </div>
   </div>
-  <div class="wrap">
-    <div class="foot-base">
-      <span>&copy; <span id="yr">2026</span> Ember &amp; Hue</span>
-      <span>Made for neighborhood businesses.</span>
-    </div>
-  </div>
+  <div class="foot-mark"><img src="/assets/brand/ember-hue-logo-for-dark-bg.svg" alt="" width="980" height="286" loading="lazy"></div>
 </footer>
-
-<script src="assets/site.js?v=20261206a" defer></script>
+<script src="/assets/pages.js?v=20261211b" defer></script>
+<script src="/assets/flow.js" defer></script>
 </body>
 </html>
