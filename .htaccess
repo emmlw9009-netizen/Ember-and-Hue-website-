@@ -61,9 +61,10 @@ AddDefaultCharset UTF-8
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  # Only our own scripts run. The two hashes are the small inline scripts in 404.html and the
-  # /p/ preview pages; tools/package-hostinger.sh refuses to build if an inline script changes.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-bwljqZDQgkqfjDeCdb9seQ5oJCC4wUg73YQMHJocG3I=' 'sha256-PK6MslRWUaBe3YbKOqsIo5DLeF/mvruGn54RuT+7zQw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self'; connect-src 'self' https://formsubmit.co; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+  # Only our own scripts run. The hashes are the inline scripts in 404.html, the /p/ preview pages,
+  # and the homepage, screen/t.html and showcase/index.html. Any edit to one of those inline
+  # scripts changes its hash: update it here or the script is blocked.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-bwljqZDQgkqfjDeCdb9seQ5oJCC4wUg73YQMHJocG3I=' 'sha256-PK6MslRWUaBe3YbKOqsIo5DLeF/mvruGn54RuT+7zQw=' 'sha256-g/R1mfdZe1U9XIA1bEIsEY1I8BdcmBLrp0fAAiu0TTQ=' 'sha256-gbCYdsgyQU+EmimAdvGSt71g/MI0McS9s57hZt8cwRI=' 'sha256-2EVnVzTT/jyFksSjks0oSvrWXmUjfK11VBe+/0ohh9I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self' https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
   Header always unset X-Powered-By
   Header unset X-Powered-By
   <FilesMatch "\.html$">

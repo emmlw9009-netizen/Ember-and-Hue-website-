@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Template preview · Ember &amp; Hue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ember & Hue sample sites. One page per template, open as t.html?s=bakery | barber | florist | repair | cafe | lawn
+   Every business here is a made-up sample. Photos: Unsplash (free license). */
+*{box-sizing:border-box}
+html{scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;font-family:var(--df);font-weight:var(--dw);letter-spacing:var(--dls,-.03em);line-height:.98;text-transform:var(--dtt,none)}
+h1 em,h2 em{font-style:var(--emst,italic);color:var(--ac)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+/* promo + nav */
+.promo{background:var(--dark);color:var(--darkink);font-size:12.5px;text-align:center;padding:9px 16px;letter-spacing:.01em}
+.promo b{font-weight:600;color:var(--ac2)}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--lc)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{font-family:var(--df);font-weight:var(--dw);font-size:23px;letter-spacing:var(--dls,-.02em);text-transform:var(--dtt,none);white-space:nowrap}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500}
+.links a{opacity:.72;transition:opacity .15s}
+.links a:hover{opacity:1}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-r .phone{font-size:14px;font-weight:500;opacity:.8}
+.menu-btn{display:none;height:38px;padding:0 14px;border-radius:var(--r);border:1px solid var(--lc);background:transparent;font-size:14px;font-weight:500}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:var(--r);font-weight:600;font-size:15px;border:0;white-space:nowrap;transition:transform .15s,background .2s,color .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--ac);color:var(--aci)}
+.btn.main:hover{box-shadow:0 12px 26px -12px var(--ac)}
+.btn.line{border:1.5px solid currentColor;background:transparent}
+.btn.sm{height:40px;padding:0 18px;font-size:14px}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.open::before{content:"";width:7px;height:7px;border-radius:50%;background:#3FA66B;box-shadow:0 0 0 4px rgba(63,166,107,.18)}
+.eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+
+/* ---------- hero: split ---------- */
+.hero{position:relative;overflow:hidden}
+.h-split{padding:56px 0 72px}
+.h-split .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.h-split h1{font-size:clamp(56px,6.6vw,92px);margin:20px 0 22px}
+.h-split .tag{font-size:19px;color:var(--muted);max-width:34ch}
+.acts{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.h-split .side{position:relative;padding-bottom:40px}
+.h-split .photo{position:relative;border-radius:var(--ra);overflow:hidden;aspect-ratio:4/4.4;background:var(--soft)}
+.h-split .pick{position:absolute;left:-72px;bottom:0;max-width:340px;z-index:2}
+.photo img{width:100%;height:100%;object-fit:cover}
+.h-split .photo img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.07) translate(-1%,-1%)}}
+.float{position:absolute;background:var(--bg);color:var(--ink);border-radius:calc(var(--ra) - 4px);padding:12px 16px;font-size:13px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-size:15px}
+.float.f1{left:18px;bottom:18px}
+.float.f2{right:18px;top:18px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* ---------- hero: full-bleed photo ---------- */
+.h-full{min-height:720px;display:flex;align-items:flex-end;color:#fff}
+.h-full .bgp{position:absolute;inset:0}
+.h-full .bgp img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+.h-full .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 20%,rgba(0,0,0,.78) 92%)}
+.h-full .wrap{position:relative;width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding-bottom:64px}
+.h-full h1{font-size:clamp(60px,7.4vw,112px);margin:18px 0 20px;color:#fff}
+.h-full h1 em{color:var(--ac2)}
+.h-full .tag{font-size:19px;opacity:.85;max-width:38ch}
+.h-full .open{color:#fff}
+.h-full .btn.line{color:#fff}
+
+/* ---------- hero: giant word (like Sone) ---------- */
+.h-giant{padding:36px 0 64px}
+.h-giant .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:13px;color:var(--muted)}
+.h-giant .top b{color:var(--ink);font-weight:600}
+.giant{position:relative;margin-top:14px;font-family:var(--df);font-weight:var(--dw);font-size:clamp(110px,19vw,280px);letter-spacing:-.05em;line-height:.8;text-align:center;white-space:nowrap;color:var(--ink);user-select:none}
+.giant span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.h-giant .photo{position:relative;width:min(520px,52vw);margin:max(-120px,-9vw) auto 0;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);border:10px solid var(--bg)}
+.arch.h-giant .photo{border-radius:400px 400px 20px 20px;aspect-ratio:4/4.8;width:min(460px,46vw)}
+.h-giant .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:32px;margin-top:36px}
+.h-giant h1{font-size:clamp(34px,3.4vw,48px);line-height:1.02}
+.h-giant .tag{margin-top:12px;color:var(--muted);max-width:32ch}
+.h-giant .acts{justify-content:flex-end;margin-top:0}
+
+/* order / quote card */
+.pick{background:var(--card);color:var(--ink);border:1px solid var(--lc);border-radius:var(--ra);padding:22px;box-shadow:0 30px 60px -34px rgba(0,0,0,.5);width:100%;max-width:400px}
+.pick h3{font-family:'Geist',sans-serif;font-size:17px;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.pick .lab{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:36px;padding:0 14px;border-radius:var(--r);border:1px solid var(--lc);background:transparent;font-size:13.5px;font-weight:500;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;padding-top:16px;border-top:1px solid var(--lc)}
+.total span{font-size:13px;color:var(--muted)}
+.total b{font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.pick .btn{width:100%;margin-top:14px}
+.pick .note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.h-giant .pick{max-width:340px}
+
+/* marquee */
+.marquee{background:var(--ac);color:var(--aci);overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:slide 30s linear infinite;font-family:var(--df);font-weight:var(--dw);font-size:22px;letter-spacing:var(--dls,-.01em);text-transform:var(--dtt,none)}
+.marquee-track span{display:inline-flex;align-items:center;gap:40px;padding-right:40px}
+.marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.sec-head h2{font-size:clamp(44px,5vw,72px)}
+.sec-head p{color:var(--muted);max-width:40ch;margin-top:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters .chip{height:40px;padding:0 18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.card{display:flex;flex-direction:column;gap:14px;transition:opacity .3s,transform .3s}
+.card.hide{display:none}
+.card-art{position:relative;aspect-ratio:4/5;border-radius:var(--ra);overflow:hidden;background:var(--soft)}
+.card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-art img{transform:scale(1.06)}
+.badge{position:absolute;z-index:1;top:12px;left:12px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--r);background:var(--bg);color:var(--ink);letter-spacing:.02em}
+.add{position:absolute;z-index:1;right:12px;bottom:12px;height:38px;padding:0 14px;border-radius:var(--r);border:0;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;opacity:0;transform:translateY(6px);transition:.25s}
+.card:hover .add,.add:focus-visible{opacity:1;transform:none}
+.add.done{background:var(--ac);color:var(--aci);opacity:1;transform:none}
+.card-info{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card-info h3{font-family:'Geist',sans-serif;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-transform:none}
+.card-info p{font-size:13.5px;color:var(--muted);margin-top:3px}
+.card-info b{font-weight:600;font-size:16px;white-space:nowrap}
+
+/* dark feature */
+.feature{background:var(--dark);color:var(--darkink);border-radius:calc(var(--ra) + 14px);margin:0 16px;overflow:hidden}
+.feature-grid{display:grid;grid-template-columns:1.05fr 1fr;min-height:620px}
+.feature-art{position:relative;min-height:380px}
+.feature-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature-copy{padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+.feature .eyebrow{color:var(--ac2)}
+.feature h2{font-size:clamp(40px,4.4vw,62px);margin-top:16px;color:var(--darkink)}
+.feature h2 em{color:var(--ac2)}
+.feature-copy > p{margin-top:20px;opacity:.72;max-width:42ch}
+.facts{list-style:none;padding:0;margin:34px 0 0}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
+.facts li span{opacity:.65}
+.feature .btn{margin-top:34px;align-self:flex-start;background:var(--darkink);color:var(--dark)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px;margin-top:44px}
+.gal div{border-radius:var(--ra);overflow:hidden;background:var(--soft)}
+.gal div:first-child{grid-row:1/3}
+.gal div:nth-child(4){grid-column:2/4}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.gal div:hover img{transform:scale(1.05)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
+.visit h2{font-size:clamp(40px,4.4vw,60px)}
+.visit .addr{margin-top:18px;font-size:19px}
+.hours{list-style:none;padding:0;margin:28px 0 0;max-width:420px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--lc);font-size:15px;color:var(--muted)}
+.hours li.today{color:var(--ink);font-weight:600}
+.hours li.today span::after{content:"Today";margin-left:10px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r);background:var(--ac);color:var(--aci);vertical-align:2px}
+.map{border-radius:var(--ra);min-height:380px;position:relative;overflow:hidden;background:
+  linear-gradient(90deg,transparent 46%,var(--road) 46% 49%,transparent 49%),
+  linear-gradient(0deg,transparent 58%,var(--road) 58% 61%,transparent 61%),
+  linear-gradient(32deg,transparent 28%,var(--road) 28% 29.6%,transparent 29.6%),
+  linear-gradient(-58deg,transparent 70%,var(--road) 70% 71.2%,transparent 71.2%),
+  var(--soft)}
+.map .park{position:absolute;left:8%;top:10%;width:28%;height:30%;border-radius:14px;background:color-mix(in srgb,#5E8C5A 30%,var(--soft))}
+.map .pin{position:absolute;left:47.5%;top:59.5%;transform:translate(-50%,-100%)}
+.map .pin b{display:block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--r);white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.map .pin i{display:block;width:16px;height:16px;margin:6px auto 0;border-radius:50%;background:var(--ac);box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 25%,transparent);animation:ping 2s ease-out infinite}
+@keyframes ping{50%{box-shadow:0 0 0 16px color-mix(in srgb,var(--ac) 0%,transparent)}}
+
+/* closing band */
+.band{background:var(--ac);color:var(--aci);border-radius:calc(var(--ra) + 14px);margin:0 16px;padding:90px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.band h2{font-size:clamp(44px,5.4vw,80px);max-width:14ch}
+.band h2 em{color:inherit;opacity:.75}
+.band .btn{background:var(--aci);color:var(--ac)}
+footer{padding:56px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .brand{font-size:20px;color:var(--ink)}
+
+/* mobile-only UI */
+.bar,.drawer{display:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .links,.nav-r .phone,.nav-r .btn{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav .wrap{height:58px}
+  .brand{font-size:19px}
+  .h-split{padding:20px 0 48px}
+  .h-split .grid{grid-template-columns:1fr;gap:28px}
+  .h-split .side{display:contents}
+  .h-split .photo{aspect-ratio:4/3.6;order:-1}
+  .h-split .pick{position:static;order:2}
+  .h-split h1{font-size:50px;margin:14px 0 14px}
+  .h-split .tag,.h-full .tag{font-size:16.5px}
+  .h-full{min-height:0;display:block;padding-top:420px}
+  .h-full .bgp{bottom:auto;height:560px}
+  .h-full .bgp::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,var(--hfade) 100%)}
+  .h-full .wrap{grid-template-columns:1fr;gap:28px;padding-bottom:44px;background:var(--hfade)}
+  .h-full h1{font-size:54px;margin:12px 0 14px}
+  .giant{font-size:31vw;margin-top:22px;white-space:normal;line-height:.84}
+  .giant span{display:block}
+  .h-giant .photo,.arch.h-giant .photo{width:80vw;margin-top:-12vw;border-width:6px}
+  .h-giant .row{grid-template-columns:1fr;gap:24px;margin-top:26px}
+  .h-giant h1{font-size:38px}
+  .h-giant .acts{justify-content:flex-start}
+  .h-giant .top .rt{display:none}
+  .pick,.h-giant .pick{max-width:none}
+  .marquee-track{font-size:18px}
+  .sec{padding:72px 0}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .sec-head h2{font-size:44px}
+  .filters{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:none}
+  .grid4{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .card-info{flex-direction:column;gap:2px}
+  .card-info h3{font-size:16px}
+  .add{opacity:1;transform:none;height:34px;padding:0 12px}
+  .feature,.band{margin:0 10px}
+  .feature-grid{grid-template-columns:1fr;min-height:0}
+  .feature-art{min-height:300px}
+  .feature-copy{padding:40px 24px 44px}
+  .feature h2{font-size:40px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px;gap:10px;margin-top:28px}
+  .gal div:first-child{grid-row:auto;grid-column:1/3}
+  .gal div:nth-child(4){grid-column:1/3}
+  .visit{grid-template-columns:1fr;gap:28px}
+  .map{min-height:260px}
+  .band{padding:56px 0}
+  .band .wrap{flex-direction:column;align-items:flex-start}
+  .band h2{font-size:46px}
+  footer{padding-bottom:120px}
+  .bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-radius:calc(var(--ra) + 6px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--lc);box-shadow:0 14px 34px -14px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .bar.show{transform:none}
+  .bar .who{flex:1;min-width:0;font-size:12.5px;color:var(--muted);line-height:1.3}
+  .bar .who b{display:block;color:var(--ink);font-size:14px}
+  .bar .btn{height:44px;padding:0 16px;font-size:14px}
+  .drawer{display:flex;flex-direction:column;position:fixed;inset:0;z-index:40;background:var(--bg);padding:16px 20px 28px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .drawer.open{transform:none}
+  .drawer .top{display:flex;justify-content:space-between;align-items:center;height:42px}
+  .drawer nav{display:flex;flex-direction:column;margin-top:28px}
+  .drawer nav a{font-family:var(--df);font-weight:var(--dw);text-transform:var(--dtt,none);font-size:40px;letter-spacing:var(--dls,-.03em);padding:10px 0;border-bottom:1px solid var(--lc)}
+  .drawer .btn{margin-top:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+  function U(id, w, h){ return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&h=' + h + '&q=75'; }
+
+  var SITES = {
+    bakery: {
+      name:"Rosa's Bakery", font:'Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400', df:"'Fraunces',Georgia,serif", dw:400,
+      v:{bg:'#F6F0E6',card:'#FFFBF4',ink:'#2A211B',ac:'#9C4F24',aci:'#FFF8EE',ac2:'#F0B57C',soft:'#EADFCC',muted:'#76695D',lc:'rgba(42,33,27,.13)',dark:'#2A211B',darkink:'#F6F0E6',road:'#FFFBF4',hfade:'#2A211B',r:'999px',ra:'22px'},
+      promo:'Fresh sourdough out of the oven at <b>7:30am</b>, Tuesday to Sunday',
+      links:['Menu','Order ahead','Cakes','Visit'], phone:'(785) 555-0142',
+      hero:'split', open:'Open today 7am to 3pm', h:'Fresh bread, <em>baked every morning.</em>',
+      tag:'A neighborhood bakery on Main Street. Loaves, pastries and custom cakes, made by hand before sunrise.',
+      cta:'Order ahead', cta2:'See the menu', heroImg:'1604908552986-eb22824b2150',
+      floats:[['Out of the oven','Sourdough, 7:30am'],['Order by Thursday','Weekend cakes']],
+      pick:{title:'Order ahead for pickup', groups:[{label:'What',opts:[['Sourdough loaf',8],['4 cinnamon buns',16],['6 croissants',21]]},{label:'Pick up',opts:[['Friday',0],['Saturday',0],['Sunday',0]]}], btn:'Reserve it', note:'Pay when you pick up. Ready from 8am.'},
+      marquee:['Sourdough','Cinnamon buns','Butter croissants','Custom cakes','Rye','Focaccia'],
+      listH:'Popular this week', listP:'Baked fresh every morning. When it sells out, it sells out.', filters:['All','Bread','Pastry','Cakes'], addLabel:'Add',
+      items:[['Sourdough loaf','Two-day ferment, crackly crust','$8','Bread','1590301157172-7ba48dd1c2b2','Bestseller'],['Cinnamon buns','Brown butter, cream cheese glaze','$4','Pastry','1764281469526-e1c378515e6f'],['Butter croissant','Laminated by hand every night','$3.50','Pastry','1623334044303-241021148842'],['Custom cakes','Order three days ahead','from $45','Cakes','1628661477251-7938a1a967cd','Made to order']],
+      fEyebrow:'How we bake', fH:'Started at 4am. <em>Gone by noon.</em>', fP:'Every loaf is shaped by hand the night before and baked while the street is still asleep. Come early for the best pick.', fImg:'1613396874083-2d5fbe59ae79',
+      facts:[['Ovens on','4:00am'],['Bread out','7:30am'],['Order ahead','Up to 3 days'],['Custom cakes',"3 days' notice"]], fBtn:'Order ahead',
+      galH:'From the counter', gal:['1775637659246-a508a5baa4eb','1763297014734-e2ac58a6f3c0','1763207291707-e2cf471ed72b','1762754104628-cb53c14d79b7'],
+      visitH:'Come say <em>hello.</em>', addr:'Main Street, next to the library', hours:[['Monday','Closed'],['Tuesday','7am to 3pm'],['Wednesday','7am to 3pm'],['Thursday','7am to 3pm'],['Friday','7am to 3pm'],['Saturday','7am to 3pm'],['Sunday','8am to 1pm']],
+      bandH:'Bread is out at <em>7:30.</em>'
+    },
+    barber: {
+      name:'Northside Barber Co.', font:'Oswald:wght@500;600', df:"'Oswald',Impact,sans-serif", dw:600, dtt:'uppercase', dls:'-.01em', emst:'normal',
+      v:{bg:'#141412',card:'#1D1C1A',ink:'#EEEAE2',ac:'#C9A46A',aci:'#141412',ac2:'#E3C48E',soft:'#24231F',muted:'#A29C90',lc:'rgba(238,234,226,.13)',dark:'#0B0B0A',darkink:'#EEEAE2',road:'#33312C',hfade:'#141412',r:'4px',ra:'8px'},
+      promo:'Walk-ins welcome until <b>6pm</b> · Book online to skip the wait',
+      links:['Services','Barbers','Book','Visit'], phone:'(785) 555-0187',
+      hero:'full', open:'Open today 9am to 7pm', h:'Classic cuts. <em>Walk-ins welcome.</em>',
+      tag:'Haircuts, fades and hot-towel shaves on the corner of Oak and 3rd.', cta:'Book a chair', cta2:'See prices', heroImg:'1585747860715-2ba37e788b70',
+      pick:{title:'Book a chair', groups:[{label:'Service',opts:[['Haircut',30],['Skin fade',35],['Beard trim',18],['Cut and shave',45]]},{label:'Today',opts:[['3:30pm',0],['4:15pm',0],['5:00pm',0],['5:45pm',0]]}], btn:'Book it', note:'Free to cancel up to an hour before.'},
+      marquee:['Haircuts','Skin fades','Beard trims','Hot-towel shaves','Kids cuts','Walk-ins welcome'],
+      listH:'Services', listP:'Every cut finishes with a hot towel and a straight-razor neck shave.', filters:['All','Hair','Beard'], addLabel:'Book',
+      items:[['Haircut','Scissor or clipper, hot towel finish','$30','Hair','1593702275687-f8b402bf1fb5','Most booked'],['Skin fade','Bald to blended, sharp line-up','$35','Hair','1618049049816-43a00d5b0c3d'],['Beard trim','Shape, line-up and oil','$18','Beard','1599011176306-4a96f1516d4d'],['Cut and shave','Haircut plus a hot-towel shave','$45','Beard','1517832606299-7ae9b720a186']],
+      fEyebrow:'The chair', fH:'Every cut ends with a <em>hot towel.</em>', fP:"Four chairs, no rush. Sit down, say what you want, and leave looking like you meant it.", fImg:'1657105052497-f996284ffff8',
+      facts:[['Walk-ins','Until 6pm'],['Booking','Online or by phone'],['Payment','Card or cash'],['Parking','Free, behind the shop']], fBtn:'Book a chair',
+      galH:'Inside the shop', gal:['1773904215697-e6c21fc27ac2','1599351431613-18ef1fdd27e1','1567894340315-735d7c361db0','1647140655214-e4a2d914971f'],
+      visitH:'Find <em>the shop.</em>', addr:'Corner of Oak and 3rd', hours:[['Monday','9am to 7pm'],['Tuesday','9am to 7pm'],['Wednesday','9am to 7pm'],['Thursday','9am to 7pm'],['Friday','9am to 7pm'],['Saturday','9am to 5pm'],['Sunday','Closed']],
+      bandH:'Your chair is <em>ready.</em>'
+    },
+    florist: {
+      name:'Petal & Stem', font:'Cormorant+Garamond:ital,wght@0,500;1,500', df:"'Cormorant Garamond',Georgia,serif", dw:500, dls:'-.02em',
+      v:{bg:'#F5F1EC',card:'#FFFDFA',ink:'#2F332C',ac:'#5B6B55',aci:'#F5F1EC',ac2:'#E8B4B0',soft:'#E7E2D8',muted:'#6A6F64',lc:'rgba(47,51,44,.13)',dark:'#2B302A',darkink:'#F5F1EC',road:'#FFFDFA',hfade:'#2B302A',r:'999px',ra:'18px'},
+      promo:'Same-day local delivery when you order by <b>1pm</b>',
+      links:['Bouquets','Weddings','Plants','Delivery'], phone:'(785) 555-0119',
+      hero:'giant arch', giant:'Bloom', open:'Open today 10am to 6pm', topRight:'<b>Seasonal flowers</b><br>Picked at the market twice a week',
+      h:'Flowers for <em>every occasion.</em>', tag:'Seasonal bouquets, wedding flowers and same-day local delivery.', cta:'Order flowers', cta2:'Weddings', heroImg:'1523693916903-027d144a2b7d',
+      pick:{title:'Build a bouquet', groups:[{label:'Size',opts:[['Petite',35],['Classic',55],['Grand',85]]},{label:'Get it by',opts:[['Pick up',0],['Local delivery',10]]}], btn:'Order this bouquet', note:'Add a card message at checkout.'},
+      marquee:['Market bouquets','Garden roses','Orchids','Wedding flowers','Same-day delivery','Dried bunches'],
+      listH:'This week', listP:'What came in fresh from the market, arranged by hand in the shop.', filters:['All','Bouquets','Plants','Weddings'], addLabel:'Add',
+      items:[['Market bouquet',"The florist's pick of the week",'$35','Bouquets','1780892057871-a58ab617718f','Bestseller'],['Potted orchid','Ceramic pot, lasts for months','$42','Plants','1583846712268-a77d97b7fd68'],['Wedding flowers','Free consultation','Ask us','Weddings','1523694576729-dc99e9c0f9b4'],['Wrapped bunches','Grab-and-go, wrapped in paper','from $20','Bouquets','1565695951564-007d8f297e48']],
+      fEyebrow:'Our flowers', fH:'Picked at the market <em>every Tuesday and Friday.</em>', fP:'We buy what looks best that morning, not what a catalog says. Every bouquet is a little different, and that is the point.', fImg:'1642751652611-bb9a7cad58a3',
+      facts:[['Delivery','Same day, order by 1pm'],['Delivery area','Across town'],['Weddings','Free consultation'],['Care card','In every bouquet']], fBtn:'Order flowers',
+      galH:'In the shop', gal:['1558861122-40aa75d3a841','1582794543139-8ac9cb0f7b11','1776193550326-fb87ffba0442','1589244159943-460088ed5c92'],
+      visitH:'Visit <em>the shop.</em>', addr:'Elm Street, across from the park', hours:[['Monday','10am to 6pm'],['Tuesday','10am to 6pm'],['Wednesday','10am to 6pm'],['Thursday','10am to 6pm'],['Friday','10am to 6pm'],['Saturday','10am to 6pm'],['Sunday','11am to 4pm']],
+      bandH:'Make someone\'s <em>day.</em>'
+    },
+    repair: {
+      name:'FixIt Phone Repair', font:'Inter+Tight:wght@600;700', df:"'Inter Tight','Geist',sans-serif", dw:700, dls:'-.045em', emst:'normal',
+      v:{bg:'#FFFFFF',card:'#FFFFFF',ink:'#111318',ac:'#1F4FD8',aci:'#FFFFFF',ac2:'#8FB0FF',soft:'#EFF1F5',muted:'#5C6370',lc:'rgba(17,19,24,.1)',dark:'#0E1116',darkink:'#F2F4F8',road:'#FFFFFF',hfade:'#0E1116',r:'10px',ra:'16px'},
+      promo:'Free diagnostics on every device · <b>Most repairs done same day</b>',
+      links:['Repairs','Prices','How it works','Visit'], phone:'(785) 555-0164',
+      hero:'split', open:'Open today 8am to 5pm', h:'Your phone, <em>fixed while you wait.</em>',
+      tag:'Screens, batteries and charging ports repaired in the shop. You get a price before we touch it.', cta:'Get a quote', cta2:'Directions', heroImg:'1639776738932-956082f0b704',
+      floats:[['Diagnostics','Free'],['Parts warranty','90 days']],
+      pick:{title:'Get a quote', groups:[{label:'Device',opts:[['iPhone',0],['Samsung',0],['Pixel',0],['iPad',20]]},{label:'Repair',opts:[['Screen',79],['Battery',59],['Charging port',49]]}], btn:'Book this repair', prefix:'from ', note:'Final price confirmed after a free check.'},
+      marquee:['Cracked screens','Battery swaps','Charging ports','Cameras','Water damage','Free diagnostics'],
+      listH:'Common fixes', listP:'Clear prices up front. If we cannot fix it, you do not pay.', filters:['All','Phones','Power'], addLabel:'Book',
+      items:[['Screen repair','Cracked or dead display','from $79','Phones','1583413230174-426a12d5585b','Most common'],['Battery swap','Back to a full day of charge','$59','Power','1611396000732-f8c9a933424f'],['Charging port','Loose or slow charging','$49','Power','1746005514011-ea00280f3b6e'],['Diagnostics','Find out what is wrong first','Free','Phones','1550041473-d296a3a8a18a']],
+      fEyebrow:'How it works', fH:'Fixed in front of you, <em>not in a back room.</em>', fP:'Bring it in, get a price, grab a coffee. Most repairs are done before you finish it.', fImg:'1566728595333-75a1d7cae961',
+      facts:[['Diagnostics','Free'],['Most repairs','Same day'],['Parts warranty','90 days'],['Your data','Stays on your phone']], fBtn:'Get a quote',
+      galH:'At the bench', gal:['1617299516258-eb06985065ff','1769085794153-54fd3d57efaf','1721332154191-ba5f1534266e','1588515603140-81bd9f7d1db0'],
+      visitH:'Drop in <em>any time.</em>', addr:'Market Square, unit 4', hours:[['Monday','8am to 5pm'],['Tuesday','8am to 5pm'],['Wednesday','8am to 5pm'],['Thursday','8am to 5pm'],['Friday','8am to 5pm'],['Saturday','9am to 3pm'],['Sunday','Closed']],
+      bandH:'Cracked screen? <em>Bring it in.</em>'
+    },
+    cafe: {
+      name:'Corner Cup Café', font:'DM+Serif+Display:ital@0;1', df:"'DM Serif Display',Georgia,serif", dw:400, dls:'-.025em',
+      v:{bg:'#F1EAE0',card:'#FBF6EF',ink:'#33261B',ac:'#B5532E',aci:'#FFF7EE',ac2:'#F2B08C',soft:'#E5D9C8',muted:'#75685B',lc:'rgba(51,38,27,.13)',dark:'#2C2018',darkink:'#F1EAE0',road:'#FBF6EF',hfade:'#2C2018',r:'999px',ra:'24px'},
+      promo:'Order ahead and skip the line · <b>Ready in about 5 minutes</b>',
+      links:['Menu','Order ahead','About','Visit'], phone:'(785) 555-0128',
+      hero:'giant', giant:'Corner Cup', open:'Open today 6:30am to 4pm', topRight:'<b>5th and Pine</b><br>Espresso, pastries, slow mornings',
+      h:'Good coffee, <em>and a seat by the window.</em>', tag:'Espresso, pastries and slow mornings on the corner of 5th and Pine.', cta:'Order ahead', cta2:'See the menu', heroImg:'1598959652545-c0230cdbb01f',
+      pick:{title:'Order for pickup', groups:[{label:'Drink',opts:[['Latte',5],['Cold brew',5.5],['Cappuccino',4.5]]},{label:'Size',opts:[['Small',0],['Large',1]]}], btn:'Order now', note:'Ready in about 5 minutes. Pay at the counter.'},
+      marquee:['Lattes','Cold brew','Breakfast sandwiches','Seasonal pastries','Pour-over','Oat milk, no charge'],
+      listH:'Favorites', listP:'Made to order, all day. Ask about the seasonal special.', filters:['All','Coffee','Food'], addLabel:'Add',
+      items:[['Latte','Double shot, steamed whole or oat','$5','Coffee','1760175445000-0e01e193d1cd','Most ordered'],['Cold brew','Steeped 18 hours','$5.50','Coffee','1781663904565-cfdf6a21a9d9'],['Breakfast sandwich','Egg, cheddar, toasted brioche','$9','Food','1786490034626-1b8482bdf211'],['Seasonal pastry','From the bakery down the street','$4','Food','1515823662972-da6a2e4d3002']],
+      fEyebrow:'The coffee', fH:'Pulled slow, <em>served warm.</em>', fP:'A short menu we make well. Grab a seat by the window, or order ahead and be on your way in five minutes.', fImg:'1541167760496-1628856ab772',
+      facts:[['Wi-Fi','Free'],['Oat milk','No charge'],['Order ahead','Ready in 5 minutes'],['Seats','By the window']], fBtn:'See the menu',
+      galH:'Around the café', gal:['1778142375628-73010ebde16a','1497636577773-f1231844b336','1705972018470-a89eda1c6ce4','1528699633788-424224dc89b5'],
+      visitH:'Pull up <em>a chair.</em>', addr:'Corner of 5th and Pine', hours:[['Monday','6:30am to 4pm'],['Tuesday','6:30am to 4pm'],['Wednesday','6:30am to 4pm'],['Thursday','6:30am to 4pm'],['Friday','6:30am to 4pm'],['Saturday','7am to 4pm'],['Sunday','7am to 2pm']],
+      bandH:'Coffee\'s on. <em>Come on in.</em>'
+    },
+    lawn: {
+      name:'Greenline Lawn Care', font:'Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800', df:"'Bricolage Grotesque','Geist',sans-serif", dw:800, dls:'-.045em', emst:'normal',
+      v:{bg:'#F2F4EE',card:'#FFFFFF',ink:'#18231A',ac:'#2F6B3A',aci:'#FFFFFF',ac2:'#B6E08A',soft:'#DDE5D6',muted:'#5E6A5C',lc:'rgba(24,35,26,.12)',dark:'#15201A',darkink:'#EEF3E8',road:'#FFFFFF',hfade:'#15201A',r:'10px',ra:'16px'},
+      promo:'Now booking spring cleanups · <b>Free quotes in 24 hours</b>',
+      links:['Services','Pricing','Areas','Get a quote'], phone:'(785) 555-0176',
+      hero:'full', open:'Booking this week', h:'A tidy lawn <em>without the weekend work.</em>',
+      tag:'Mowing, edging and seasonal cleanups for homes across town.', cta:'Get a quote', cta2:'Services', heroImg:'1764969370921-7c8df49171cd',
+      pick:{title:'Get a quick quote', groups:[{label:'Yard size',opts:[['Small',40],['Medium',55],['Large',75]]},{label:'How often',opts:[['Every week',0],['Every 2 weeks',10],['One time',25]]}], btn:'Book a visit', prefix:'from ', suffix:' a visit', note:'Exact price after a free look at your yard.'},
+      marquee:['Weekly mowing','Edging','Spring cleanups','Leaf removal','Hedge trimming','Free quotes'],
+      listH:'Services', listP:'One crew, one price, and the same people every visit.', filters:['All','Mowing','Cleanup'], addLabel:'Quote',
+      items:[['Weekly mowing','Mow, edge and blow, every week','from $40','Mowing','1690068023694-053da714f95f','Most booked'],['Edging and trimming','Clean lines along every path','from $25','Mowing','1689728318937-17d24bc0a65c'],['Spring cleanup','Beds, branches and debris hauled away','from $120','Cleanup','1734079692160-fcbe4be6ab96'],['Leaf removal','Raked, bagged and gone','from $90','Cleanup','1634081727680-fa43e3237d5a']],
+      fEyebrow:'How it works', fH:'Same crew, <em>same day, every week.</em>', fP:'Tell us your yard size, pick a day, and we take it from there. You will get a text when we are on the way.', fImg:'1779636489740-6077a4198be6',
+      facts:[['Quotes','Free, within 24 hours'],['Schedule','Same day every week'],['Heads-up','Text before we arrive'],['Contracts','None, cancel any time']], fBtn:'Get a quote',
+      galH:'Recent yards', gal:['1782594700873-bbeefef37e11','1623358519330-00f61d89396b','1780419748459-075ce111534a','1704367630677-d7273f2cbb89'],
+      visitH:'Where <em>we work.</em>', addr:'Homes across town and nearby', hours:[['Monday','7am to 6pm'],['Tuesday','7am to 6pm'],['Wednesday','7am to 6pm'],['Thursday','7am to 6pm'],['Friday','7am to 6pm'],['Saturday','8am to 2pm'],['Sunday','Closed']],
+      bandH:'Get your weekends <em>back.</em>'
+    }
+  };
+
+  var m = /[?&]s=([a-z]+)/.exec(location.search);
+  var s = SITES[m && SITES[m[1]] ? m[1] : 'bakery'];
+  var root = document.documentElement;
+  Object.keys(s.v).forEach(function(k){ root.style.setProperty('--' + k, s.v[k]); });
+  root.style.setProperty('--df', s.df); root.style.setProperty('--dw', s.dw);
+  if (s.dtt) root.style.setProperty('--dtt', s.dtt);
+  if (s.dls) root.style.setProperty('--dls', s.dls);
+  if (s.emst) root.style.setProperty('--emst', s.emst);
+  var fl = document.createElement('link'); fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=' + s.font + '&display=swap'; document.head.appendChild(fl);
+  document.title = s.name + ' · Sample site';
+
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function plain(h){ return h.replace(/<[^>]+>/g, ''); }
+  function money(n){ return '$' + (n % 1 ? n.toFixed(2) : n); }
+
+  var pick = s.pick, sel = pick.groups.map(function(){ return 0; });
+  function pickHTML(){
+    return '<div class="pick" id="pick"><h3>' + esc(pick.title) + '</h3>' +
+      pick.groups.map(function(g, gi){
+        return '<div class="lab">' + esc(g.label) + '</div><div class="chips" role="group" aria-label="' + esc(g.label) + '">' +
+          g.opts.map(function(o, oi){ return '<button class="chip" type="button" data-g="' + gi + '" data-o="' + oi + '" aria-pressed="' + (oi === 0) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>';
+      }).join('') +
+      '<div class="total"><span id="pick-sum"></span><b id="pick-total"></b></div>' +
+      '<a class="btn main" href="#">' + esc(pick.btn) + '</a><p class="note">' + esc(pick.note) + '</p></div>';
+  }
+
+  var heroImg = '<img src="' + U(s.heroImg, 1400, 1500) + '" alt="" fetchpriority="high">';
+  var acts = '<div class="acts"><a class="btn main" href="#">' + esc(s.cta) + '</a><a class="btn line" href="#">' + esc(s.cta2) + '</a></div>';
+  var hero;
+  if (s.hero === 'split') {
+    hero = '<section class="hero h-split"><div class="wrap grid"><div class="copy reveal"><span class="open">' + esc(s.open) + '</span><h1>' + s.h + '</h1><p class="tag">' + esc(s.tag) + '</p>' + acts +
+      '</div><div class="side reveal"><div class="photo">' + heroImg + (s.floats || []).slice(1).map(function(f){ return '<div class="float f2"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' + pickHTML() + '</div></div></section>';
+  } else if (s.hero === 'full') {
+    hero = '<section class="hero h-full"><div class="bgp">' + heroImg + '</div><div class="wrap"><div class="reveal"><span class="open">' + esc(s.open) + '</span><h1>' + s.h + '</h1><p class="tag">' + esc(s.tag) + '</p>' + acts + '</div><div class="reveal">' + pickHTML() + '</div></div></section>';
+  } else {
+    var words = s.giant.split(' ').map(function(w, i){ return '<span style="animation-delay:' + (i * .12) + 's">' + esc(w) + '</span>'; }).join(' ');
+    hero = '<section class="hero h-giant ' + s.hero.replace('giant', '').trim() + '"><div class="wrap"><div class="top"><span class="open">' + esc(s.open) + '</span><p class="rt" style="text-align:right">' + s.topRight + '</p></div>' +
+      '<div class="giant" aria-hidden="true">' + words + '</div><div class="photo">' + heroImg + '</div>' +
+      '<div class="row"><div class="reveal"><h1>' + s.h + '</h1><p class="tag">' + esc(s.tag) + '</p></div><div class="reveal">' + pickHTML() + '</div><div class="reveal">' + acts + '</div></div></div></section>';
+  }
+
+  var mq = s.marquee.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
+  var dayIdx = (new Date().getDay() + 6) % 7;
+
+  document.getElementById('app').innerHTML =
+    '<div class="promo">' + s.promo + '</div>' +
+    '<header class="nav"><div class="wrap"><a class="brand" href="#">' + esc(s.name) + '</a><nav class="links">' + s.links.map(function(l){ return '<a href="#">' + esc(l) + '</a>'; }).join('') + '</nav>' +
+      '<div class="nav-r"><span class="phone">' + esc(s.phone) + '</span><a class="btn main sm" href="#">' + esc(s.cta) + '</a><button class="menu-btn" type="button" id="menu-open">Menu</button></div></div></header>' +
+    hero +
+    '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + mq + mq + '</div></div>' +
+    '<section class="sec"><div class="wrap"><div class="sec-head reveal"><div><h2>' + esc(s.listH) + '</h2><p>' + esc(s.listP) + '</p></div>' +
+      '<div class="filters" role="group" aria-label="Filter">' + s.filters.map(function(f, i){ return '<button class="chip" type="button" data-f="' + esc(f) + '" aria-pressed="' + (i === 0) + '">' + esc(f) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="grid4">' + s.items.map(function(it, i){
+        return '<article class="card reveal" data-cat="' + esc(it[3]) + '" style="transition-delay:' + (i * .07) + 's"><div class="card-art">' + (it[5] ? '<span class="badge">' + esc(it[5]) + '</span>' : '') +
+          '<img src="' + U(it[4], 700, 875) + '" alt="' + esc(it[0]) + '" loading="lazy"><button class="add" type="button">' + esc(s.addLabel) + '</button></div>' +
+          '<div class="card-info"><div><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></div><b>' + esc(it[2]) + '</b></div></article>';
+      }).join('') + '</div></div></section>' +
+    '<section class="feature reveal"><div class="feature-grid"><div class="feature-art"><img src="' + U(s.fImg, 1200, 1300) + '" alt="" loading="lazy"></div>' +
+      '<div class="feature-copy"><span class="eyebrow">' + esc(s.fEyebrow) + '</span><h2>' + s.fH + '</h2><p>' + esc(s.fP) + '</p><ul class="facts">' +
+      s.facts.map(function(f){ return '<li><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></li>'; }).join('') + '</ul><a class="btn" href="#">' + esc(s.fBtn) + '</a></div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="sec-head reveal"><h2>' + esc(s.galH) + '</h2></div><div class="gal">' +
+      s.gal.map(function(g, i){ return '<div class="reveal" style="transition-delay:' + (i * .08) + 's"><img src="' + U(g, i === 0 ? 900 : 800, i === 0 ? 1100 : 600) + '" alt="" loading="lazy"></div>'; }).join('') + '</div></div></section>' +
+    '<section class="sec" style="padding-top:0"><div class="wrap visit"><div class="reveal"><h2>' + s.visitH + '</h2><p class="addr">' + esc(s.addr) + '</p><p style="color:var(--muted);margin-top:6px">' + esc(s.phone) + '</p><ul class="hours">' +
+      s.hours.map(function(h, i){ return '<li' + (i === dayIdx ? ' class="today"' : '') + '><span>' + esc(h[0]) + '</span><span>' + esc(h[1]) + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="acts"><a class="btn main" href="#">Get directions</a><a class="btn line" href="#">Call ' + esc(s.phone) + '</a></div></div>' +
+      '<div class="map reveal" aria-hidden="true"><div class="park"></div><div class="pin"><b>' + esc(s.name) + '</b><i></i></div></div></div></section>' +
+    '<section class="band reveal"><div class="wrap"><h2>' + s.bandH + '</h2><a class="btn" href="#">' + esc(s.cta) + '</a></div></section>' +
+    '<footer><div class="wrap"><span><span class="brand">' + esc(s.name) + '</span><br>' + esc(s.addr) + '</span><span>Sample site · Website by Ember &amp; Hue</span></div></footer>' +
+    '<div class="bar" id="bar"><div class="who"><b>' + esc(s.name) + '</b>' + esc(s.open) + '</div><a class="btn line" href="#">Call</a><a class="btn main" href="#">' + esc(s.cta) + '</a></div>' +
+    '<div class="drawer" id="drawer" aria-hidden="true"><div class="top"><span class="brand">' + esc(s.name) + '</span><button class="menu-btn" type="button" id="menu-close">Close</button></div>' +
+      '<nav>' + s.links.map(function(l){ return '<a href="#">' + esc(l) + '</a>'; }).join('') + '</nav><a class="btn main" href="#">' + esc(s.cta) + '</a></div>';
+
+  // order / quote card
+  function renderPick(){
+    var total = 0, names = [];
+    pick.groups.forEach(function(g, gi){ var o = g.opts[sel[gi]]; total += o[1]; names.push(o[0]); });
+    document.getElementById('pick-sum').textContent = names.join(' · ');
+    document.getElementById('pick-total').textContent = (pick.prefix || '') + money(total) + (pick.suffix || '');
+  }
+  document.getElementById('pick').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    sel[+b.dataset.g] = +b.dataset.o;
+    b.parentNode.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    renderPick();
+    var t = document.getElementById('pick-total'); t.animate && t.animate([{transform:'translateY(6px)',opacity:.3},{transform:'none',opacity:1}], {duration:260, easing:'cubic-bezier(.2,.7,.2,1)'});
+  });
+  renderPick();
+
+  // filters
+  document.querySelector('.filters').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    this.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    var f = b.dataset.f;
+    document.querySelectorAll('.card').forEach(function(c){ c.classList.toggle('hide', f !== 'All' && c.dataset.cat !== f); });
+  });
+  document.querySelectorAll('.add').forEach(function(b){
+    var label = b.textContent;
+    b.addEventListener('click', function(){ b.classList.add('done'); b.textContent = 'Added'; setTimeout(function(){ b.classList.remove('done'); b.textContent = label; }, 1600); });
+  });
+
+  // mobile bar + drawer
+  var bar = document.getElementById('bar');
+  addEventListener('scroll', function(){ bar.classList.toggle('show', scrollY > 420); }, {passive:true});
+  var drawer = document.getElementById('drawer');
+  document.getElementById('menu-open').addEventListener('click', function(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); });
+  function closeD(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('menu-close').addEventListener('click', closeD);
+  drawer.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', closeD); });
+
+  // reveal on scroll
+  var io = 'IntersectionObserver' in window && new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+
+  // sample links go nowhere
+  document.addEventListener('click', function(e){ var a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+
+  // live customizing from the Ember & Hue page (template pop-out)
+  var heroH = document.querySelector('.hero h1'), heroPic = document.querySelector('.hero img'), origH = heroH.innerHTML;
+  function inkFor(hex){
+    var n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#1A1714' : '#FFFFFF';
+  }
+  addEventListener('message', function(e){
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'eh-custom') return;
+    var d = e.data;
+    if (typeof d.name === 'string') {
+      var nm = d.name.trim() || s.name;
+      document.querySelectorAll('.brand, .pin b, .bar .who b').forEach(function(el){ el.textContent = nm; });
+      document.title = nm + ' · Sample site';
+    }
+    if (typeof d.headline === 'string') heroH.innerHTML = d.headline.trim() ? esc(d.headline.trim()) : origH;
+    if (d.color && /^#[0-9a-f]{6}$/i.test(d.color)) {
+      root.style.setProperty('--ac', d.color);
+      root.style.setProperty('--ac2', 'color-mix(in srgb,' + d.color + ' 55%,#fff)');
+      root.style.setProperty('--aci', inkFor(d.color));
+    }
+    if (d.color === null) ['ac', 'ac2', 'aci'].forEach(function(k){ root.style.setProperty('--' + k, s.v[k]); });
+    if (d.photo && /^[0-9a-f-]+$/i.test(d.photo)) heroPic.src = U(d.photo, 1400, 1500);
+  });
+  if (parent !== window) {
+    var photos = [s.heroImg].concat(s.items.map(function(it){ return it[4]; }), s.gal || []).filter(function(p, i, a){ return p && a.indexOf(p) === i; }).slice(0, 6);
+    parent.postMessage({type:'eh-ready', name:s.name, headline:plain(s.h), color:s.v.ac, photos:photos}, location.origin === 'null' ? '*' : location.origin);
+  }
+})();
+</script>
+</body>
+</html>
