@@ -34,3 +34,20 @@ notes, the four stamp fields with By/At, who).
 - Every email carries the mailing address and the "reply no thanks" opt-out.
 - If someone replies "no thanks", set their status to `optout` and note it in the HQ.
 - Don't use Composio.
+
+## Daily pitches into elijah@emberandhue.com (from Dec 16)
+Duet (the Claude Duet project coordinator) runs the weekday pitch routine: it finds leads, builds a
+homepage mockup per business as a private artifact, and writes the pitch. For each new pitch it adds
+a record to the HQ artifact's `elijah_drafts` collection:
+`{date, business, to, subject, text, mockupSlug, status: "ready"}`.
+
+A second weekday run in the `ember-and-hue-website` cloud environment then:
+1. Lists `elijah_drafts` records with status `ready`.
+2. Downloads each mockup's files (claude-artifacts `read_file` with `paths`) into a folder.
+3. Runs `python3 outreach/elijah_drafts.py jobs.json`. It renders each mockup to a one-page PDF
+   (`outreach/mockup_pdf.js`) and saves a draft in Elijah's Drafts folder via the Hostinger Mail API,
+   skipping any (to, subject) already in Drafts or Sent.
+4. Sets each record to `status: "drafted"` with the draft uid, or `"error"` with the reason.
+
+Nothing is sent automatically. The team opens Elijah's Drafts and sends them.
+The Mail API token lives only as a network secret for api.mail.hostinger.com in that environment.
