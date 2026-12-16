@@ -41,13 +41,16 @@ homepage mockup per business as a private artifact, and writes the pitch. For ea
 a record to the HQ artifact's `elijah_drafts` collection:
 `{date, business, to, subject, text, mockupSlug, status: "ready"}`.
 
-A second weekday run in the `ember-and-hue-website` cloud environment then:
-1. Lists `elijah_drafts` records with status `ready`.
-2. Downloads each mockup's files (claude-artifacts `read_file` with `paths`) into a folder.
-3. Runs `python3 outreach/elijah_drafts.py jobs.json`. It renders each mockup to a one-page PDF
-   (`outreach/mockup_pdf.js`) and saves a draft in Elijah's Drafts folder via the Hostinger Mail API,
-   skipping any (to, subject) already in Drafts or Sent.
-4. Sets each record to `status: "drafted"` with the draft uid, or `"error"` with the reason.
+A second weekday run ("Ember & Hue: drafts into elijah@", cloud environment `ember-and-hue-mail`) then:
+1. Makes a short-lived Mail API token for Elijah's mailbox with the Hostinger connector
+   (`mail_api-tokens_create`, scoped to that one mailbox) and keeps it in a private temp file.
+2. `python3 outreach/elijah_drafts.py sync <date>`: what Elijah's mailbox sent and received, which
+   it records on the `elijah_drafts` records (status `sent`, replies) for Duet's report.
+3. Downloads each `ready` pitch's mockup files (claude-artifacts `read_file` with `paths`).
+4. `python3 outreach/elijah_drafts.py drafts jobs.json`: renders each mockup to a one-page PDF
+   (`outreach/mockup_pdf.js`) and saves a draft in Elijah's Drafts, skipping any (to, subject)
+   already in Drafts or Sent. Follow-up records (`kind: "followup"`) get no attachment.
+5. Sets each record to `status: "drafted"` with the draft uid, or `"error"` with the reason.
+6. Revokes the token (`mail_api-tokens_revoke`) and deletes the temp file, even if a step failed.
 
 Nothing is sent automatically. The team opens Elijah's Drafts and sends them.
-The Mail API token lives only as a network secret for api.mail.hostinger.com in that environment.
